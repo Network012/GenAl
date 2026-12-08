@@ -7,199 +7,124 @@
   <link rel="icon" href="data:," />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .lab-shell { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 960px) { .lab-shell { grid-template-columns: 1fr; } }
-    .exp-item { width: 100%; text-align: left; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 12px; padding: 10px 12px; transition: all 0.15s ease; cursor: pointer; }
-    .exp-item:hover { border-color: #38bdf8; transform: translateY(-1px); }
-    .exp-item.active { border-color: #0284c7; background: rgba(2, 132, 199, 0.14); }
-    .filter-btn { padding: 6px 12px; border-radius: 999px; font-size: 13px; border: 1px solid rgba(148, 163, 184, 0.35); cursor: pointer; transition: all 0.15s ease; }
-    .filter-btn.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
-    .formula-box { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: rgba(15, 23, 42, 0.75); color: #e2e8f0; border-radius: 12px; padding: 14px 16px; border: 1px solid rgba(148, 163, 184, 0.25); font-size: 15px; }
-  </style>
 </head>
-<body class="min-h-screen antialiased">
-  <header class="border-b border-slate-700/40 backdrop-blur sticky top-0 z-20">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3 font-bold text-lg">
-        <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-sm">GA</span>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-badge">GA</span>
         <span>GenAl — Optika Laboratoriyasi (30 ta tajriba)</span>
       </a>
-      <nav class="flex flex-wrap items-center gap-2 text-sm">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Bosh sahifa</a>
-        <a href="mexanika.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Mexanika</a>
-        <a href="molekulyar.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Molekulyar</a>
-        <a href="elektr.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Elektr</a>
-        <a href="optika.html" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white">Optika</a>
-        <a href="atom.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Atom</a>
-        <a href="formulalar.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Formulalar</a>
-        <a href="biz-haqimizda.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Biz haqimizda</a>
+      <nav class="site-nav">
+        <a href="index.html" class="nav-link">Bosh sahifa</a>
+        <a href="mexanika.html" class="nav-link">Mexanika</a>
+        <a href="molekulyar.html" class="nav-link">Molekulyar</a>
+        <a href="elektr.html" class="nav-link">Elektr</a>
+        <a href="optika.html" class="nav-link">Optika</a>
+        <a href="atom.html" class="nav-link">Atom</a>
+        <a href="formulalar.html" class="nav-link">Formulalar</a>
+        <a href="biz-haqimizda.html" class="nav-link">Biz haqimizda</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 py-6">
-    <section class="mb-6">
-      <h1 class="text-2xl md:text-3xl font-bold mb-2">Optika bo‘yicha 30 ta interaktiv tajriba</h1>
-      <p class="opacity-85 max-w-3xl">Geometrik optika, linzalar, qaytish va sinish, interferensiya, difraksiya, fotometriya va to‘lqin optikasi bo‘yicha 30 ta tajriba.</p>
+  <main class="lab-main">
+    <section class="lab-hero">
+      <h1>Optika bo‘yicha 30 ta interaktiv tajriba</h1>
+      <p>
+        Qaytish va sinish, linzalar, to‘lqin optikasi, fotometriya hamda kvant optikasi bo‘yicha 30 ta tajriba.
+      </p>
     </section>
 
-    <section class="mb-5 flex flex-wrap items-center justify-between gap-3">
-      <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
-      <input id="searchInput" type="text" placeholder="Tajriba yoki formula qidirish..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-500/40 bg-transparent text-sm outline-none focus:border-sky-500" />
+    <section class="lab-toolbar">
+      <div id="categoryFilters" class="category-filters"></div>
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Tajriba yoki formula bo‘yicha qidirish..."
+        class="search-input"
+      />
     </section>
 
     <div class="lab-shell">
-      <aside class="rounded-2xl border border-slate-500/30 p-3 max-h-[75vh] overflow-y-auto">
-        <div id="experimentList" class="space-y-2"></div>
+      <aside class="lab-sidebar">
+        <div id="experimentList" class="exp-list"></div>
       </aside>
-      <section id="workspace" class="rounded-2xl border border-slate-500/30 p-5 md:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span id="expBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/15 text-sky-400"></span>
-          <span id="expNumber" class="text-xs opacity-70"></span>
+
+      <section id="workspace" class="lab-workspace">
+        <div class="exp-top-row">
+          <span id="expBadge" class="exp-badge"></span>
+          <span id="expNumber" class="exp-counter"></span>
         </div>
-        <h2 id="expTitle" class="text-xl md:text-2xl font-bold mb-2"></h2>
-        <p id="expDesc" class="opacity-85 text-sm md:text-base mb-4"></p>
-        <div class="mb-5">
-          <div class="text-xs uppercase tracking-wider opacity-70 mb-1.5">Asosiy formula</div>
-          <div id="expFormula" class="formula-box"></div>
+
+        <h2 id="expTitle" class="exp-title"></h2>
+        <p id="expDesc" class="exp-desc"></p>
+
+        <div class="formula-label">Asosiy formula</div>
+        <div id="expFormula" class="formula-box"></div>
+
+        <div id="inputsGrid" class="inputs-grid"></div>
+
+        <div class="actions-row">
+          <button id="calcBtn" type="button" class="btn-primary">Hisoblash</button>
+          <button id="resetBtn" type="button" class="btn-secondary">Standart qiymatlar</button>
         </div>
-        <div id="inputsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5"></div>
-        <div class="flex flex-wrap gap-3 mb-6">
-          <button id="calcBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-medium text-sm cursor-pointer">Hisoblash</button>
-          <button id="resetBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-500/40 hover:border-sky-500 text-sm cursor-pointer">Standart qiymatlar</button>
-        </div>
-        <div class="rounded-2xl border border-sky-500/40 bg-sky-500/10 p-4 md:p-5">
-          <div class="text-xs uppercase tracking-wider opacity-75 mb-1">Hisoblangan natija</div>
-          <div id="resultMain" class="text-2xl font-bold text-sky-400 mb-2"></div>
-          <div id="resultSteps" class="text-sm opacity-90 space-y-1"></div>
+
+        <div id="resultCard" class="result-card">
+          <div class="result-label">Hisoblangan natija</div>
+          <div id="resultMain" class="result-main"></div>
+          <div id="resultSteps" class="result-steps"></div>
         </div>
       </section>
     </div>
   </main>
 
-  <script src="app.js"></script>
   <script>
-    const C_LIGHT = 3e8;
+    (() => {
+      const C_LIGHT = 3e8;
 
-    const experiments = [
-      // 1. QAYTISH VA SINISH (1-6)
-      { id: 1, category: "Qaytish va sinish", title: "Muhitning absolut sindirish ko‘rsatkichi", formula: "n = c / v", description: "Vakuumdagi yorug‘lik tezligi c va muhitdagi tezlik v bo‘yicha sindirish ko‘rsatkichi.", inputs: [{ key: "v", label: "Muhitdagi tezlik v (10⁸ m/s)", value: 2, step: 0.05 }], calc: ({ v }) => { const n = 3 / v; return { main: `n = ${n.toFixed(3)}`, steps: [`n = (3×10⁸) / (${v}×10⁸) = ${n.toFixed(3)}`] }; } },
-      { id: 2, category: "Qaytish va sinish", title: "Yorug‘likning muhitdagi tezligi", formula: "v = c / n", description: "Sindirish ko‘rsatkichi n bo‘lgan muhitda yorug‘lik tezligini hisoblash.", inputs: [{ key: "n", label: "Sindirish ko‘rsatkichi n", value: 1.5, step: 0.05 }], calc: ({ n }) => { const v = C_LIGHT / n; return { main: `v = ${(v / 1e8).toFixed(3)} × 10⁸ m/s`, steps: [`v = 3×10⁸ / ${n} = ${v.toExponential(3)} m/s`] }; } },
-      { id: 3, category: "Qaytish va sinish", title: "Snellius qonuni (sinish burchagi)", formula: "sin(β) = (n₁ / n₂) · sin(α)", description: "Tushish burchagi α va muhitlarning sindirish ko‘rsatkichlari bo‘yicha sinish burchagi β.", inputs: [{ key: "n1", label: "Birinchi muhit n₁", value: 1, step: 0.05 }, { key: "n2", label: "Ikkinchi muhit n₂", value: 1.5, step: 0.05 }, { key: "alpha", label: "Tushish burchagi α (°)", value: 30, step: 2 }], calc: ({ n1, n2, alpha }) => { const val = (n1 / n2) * Math.sin((alpha * Math.PI) / 180); if (val > 1) return { main: "To‘liq ichki qaytish", steps: [`(n₁/n₂)sin(α) = ${val.toFixed(3)} > 1, nur sinmaydi`] }; const beta = (Math.asin(val) * 180) / Math.PI; return { main: `β = ${beta.toFixed(2)}°`, steps: [`sin(β) = ${val.toFixed(4)}`, `β = ${beta.toFixed(2)}°`] }; } },
-      { id: 4, category: "Qaytish va sinish", title: "To‘liq ichki qaytish kritik burchagi", formula: "sin(α_kr) = n₂ / n₁", description: "Optik zich muhitdan (n₁) kam zich muhitga (n₂) o‘tishda kritik burchak (n₁ > n₂).", inputs: [{ key: "n1", label: "Zich muhit n₁", value: 1.5, step: 0.05 }, { key: "n2", label: "Kam zich muhit n₂", value: 1, step: 0.05 }], calc: ({ n1, n2 }) => { if (n2 >= n1) return { main: "Aniqlanmaydi (n₂ ≥ n₁)", steps: ["Kritik burchak faqat n₁ > n₂ bo‘lganda mavjud."] }; const kr = (Math.asin(n2 / n1) * 180) / Math.PI; return { main: `α_kr = ${kr.toFixed(2)}°`, steps: [`sin(α_kr) = ${n2} / ${n1} = ${(n2 / n1).toFixed(4)}`, `α_kr = ${kr.toFixed(2)}°`] }; } },
-      { id: 5, category: "Qaytish va sinish", title: "Yassi ko‘zguda tasvir siljishi", formula: "Δs = 2 · Δx", description: "Yassi ko‘zgu Δx masofaga siljiganda undagi tasvirning siljish masofasi.", inputs: [{ key: "dx", label: "Ko‘zgu siljishi Δx (cm)", value: 8, step: 1 }], calc: ({ dx }) => { return { main: `Δs = ${(2 * dx).toFixed(1)} cm`, steps: [`Δs = 2 × ${dx} = ${(2 * dx).toFixed(1)} cm`] }; } },
-      { id: 6, category: "Qaytish va sinish", title: "Ikki ko‘zgu orasidagi tasvirlar soni", formula: "N = (360 / θ) - 1", description: "θ burchak ostida joylashgan ikki yassi ko‘zguda hosil bo‘ladigan tasvirlar soni.", inputs: [{ key: "theta", label: "Ko‘zgular orasidagi burchak θ (°)", value: 60, step: 5 }], calc: ({ theta }) => { const n = Math.max(0, Math.round(360 / theta - 1)); return { main: `N = ${n} ta tasvir`, steps: [`360 / ${theta} - 1 = ${(360 / theta - 1).toFixed(2)}`] }; } },
+      window.LAB_EXPERIMENTS = [
+        // 1. QAYTISH VA SINISH (1-6)
+        { id: 1, category: "Qaytish va sinish", title: "Muhitning absolut sindirish ko‘rsatkichi", formula: "n = c / v", description: "Vakuumdagi yorug‘lik tezligi c va muhitdagi tezlik v bo‘yicha sindirish ko‘rsatkichi.", inputs: [{ key: "v", label: "Muhitdagi tezlik v (10⁸ m/s)", value: 2, step: 0.05 }], calc: ({ v }) => { const n = 3 / v; return { main: `n = ${n.toFixed(3)}`, steps: [`n = (3×10⁸) / (${v}×10⁸) = ${n.toFixed(3)}`] }; } },
+        { id: 2, category: "Qaytish va sinish", title: "Yorug‘likning muhitdagi tezligi", formula: "v = c / n", description: "Sindirish ko‘rsatkichi n bo‘lgan muhitda yorug‘lik tezligini hisoblash.", inputs: [{ key: "n", label: "Sindirish ko‘rsatkichi n", value: 1.5, step: 0.05 }], calc: ({ n }) => { const v = C_LIGHT / n; return { main: `v = ${(v / 1e8).toFixed(3)} × 10⁸ m/s`, steps: [`v = 3×10⁸ / ${n} = ${v.toExponential(3)} m/s`] }; } },
+        { id: 3, category: "Qaytish va sinish", title: "Snellius qonuni (sinish burchagi)", formula: "sin(β) = (n₁ / n₂) · sin(α)", description: "Tushish burchagi α va muhitlarning sindirish ko‘rsatkichlari bo‘yicha sinish burchagi β.", inputs: [{ key: "n1", label: "Birinchi muhit n₁", value: 1, step: 0.05 }, { key: "n2", label: "Ikkinchi muhit n₂", value: 1.5, step: 0.05 }, { key: "alpha", label: "Tushish burchagi α (°)", value: 30, step: 2 }], calc: ({ n1, n2, alpha }) => { const val = (n1 / n2) * Math.sin((alpha * Math.PI) / 180); if (val > 1) return { main: "To‘liq ichki qaytish", steps: [`(n₁/n₂)sin(α) = ${val.toFixed(3)} > 1, nur sinmaydi`] }; const beta = (Math.asin(val) * 180) / Math.PI; return { main: `β = ${beta.toFixed(2)}°`, steps: [`sin(β) = ${val.toFixed(4)}`, `β = ${beta.toFixed(2)}°`] }; } },
+        { id: 4, category: "Qaytish va sinish", title: "To‘liq ichki qaytish kritik burchagi", formula: "sin(α_kr) = n₂ / n₁", description: "Optik zich muhitdan (n₁) kam zich muhitga (n₂) o‘tishda kritik burchak (n₁ > n₂).", inputs: [{ key: "n1", label: "Zich muhit n₁", value: 1.5, step: 0.05 }, { key: "n2", label: "Kam zich muhit n₂", value: 1, step: 0.05 }], calc: ({ n1, n2 }) => { if (n2 >= n1) return { main: "Aniqlanmaydi (n₂ ≥ n₁)", steps: ["Kritik burchak faqat n₁ > n₂ bo‘lganda mavjud."] }; const kr = (Math.asin(n2 / n1) * 180) / Math.PI; return { main: `α_kr = ${kr.toFixed(2)}°`, steps: [`sin(α_kr) = ${n2} / ${n1} = ${(n2 / n1).toFixed(4)}`, `α_kr = ${kr.toFixed(2)}°`] }; } },
+        { id: 5, category: "Qaytish va sinish", title: "Yassi ko‘zguda tasvir siljishi", formula: "Δs = 2 · Δx", description: "Yassi ko‘zgu Δx masofaga siljiganda undagi tasvirning siljish masofasi.", inputs: [{ key: "dx", label: "Ko‘zgu siljishi Δx (cm)", value: 8, step: 1 }], calc: ({ dx }) => { return { main: `Δs = ${(2 * dx).toFixed(1)} cm`, steps: [`Δs = 2 × ${dx} = ${(2 * dx).toFixed(1)} cm`] }; } },
+        { id: 6, category: "Qaytish va sinish", title: "Ikki ko‘zgu orasidagi tasvirlar soni", formula: "N = (360 / θ) - 1", description: "θ burchak ostida joylashgan ikki yassi ko‘zguda hosil bo‘ladigan tasvirlar soni.", inputs: [{ key: "theta", label: "Ko‘zgular orasidagi burchak θ (°)", value: 60, step: 5 }], calc: ({ theta }) => { const n = Math.max(0, Math.round(360 / theta - 1)); return { main: `N = ${n} ta tasvir`, steps: [`360 / ${theta} - 1 = ${(360 / theta - 1).toFixed(2)}`] }; } },
 
-      // 2. LINZALAR VA OPTIK ASBOBLAR (7-12)
-      { id: 7, category: "Linzalar", title: "Yupqa linza formulasi (tasvir masofasi f)", formula: "1/f = 1/F - 1/d", description: "Fokus masofasi F va buyum masofasi d bo‘yicha tasvir masofasini hisoblash (cm da).", inputs: [{ key: "F", label: "Fokus masofasi F (cm)", value: 20, step: 1 }, { key: "d", label: "Buyum masofasi d (cm)", value: 30, step: 1 }], calc: ({ F, d }) => { const denom = d - F; if (Math.abs(denom) < 1e-6) return { main: "Tasvir cheksizlikda", steps: ["d = F bo‘lganda nurlar parallel chiqadi."] }; const f = (F * d) / denom; return { main: `f = ${f.toFixed(2)} cm`, steps: [`f = (F × d) / (d - F) = (${F} × ${d}) / (${d} - ${F}) = ${f.toFixed(2)} cm`] }; } },
-      { id: 8, category: "Linzalar", title: "Linzaning optik kuchi", formula: "D = 1 / F (metrda)", description: "Fokus masofasi F (cm da) bo‘yicha linzaning optik kuchini dioptriyada (dptr) topish.", inputs: [{ key: "Fcm", label: "Fokus masofasi F (cm)", value: 25, step: 1 }], calc: ({ Fcm }) => { const D = 100 / Fcm; return { main: `D = ${D.toFixed(2)} dptr`, steps: [`F = ${(Fcm / 100).toFixed(2)} m`, `D = 1 / ${(Fcm / 100).toFixed(2)} = ${D.toFixed(2)} dptr`] }; } },
-      { id: 9, category: "Linzalar", title: "Linzaning chiziqli kattalashtirishi", formula: "Γ = |f| / d", description: "Tasvir masofasi f va buyum masofasi d bo‘yicha chiziqli kattalashtirish.", inputs: [{ key: "f", label: "Tasvir masofasi f (cm)", value: 45, step: 1 }, { key: "d", label: "Buyum masofasi d (cm)", value: 15, step: 1 }], calc: ({ f, d }) => { const gamma = Math.abs(f) / d; return { main: `Γ = ${gamma.toFixed(2)} marta`, steps: [`Γ = ${Math.abs(f)} / ${d} = ${gamma.toFixed(2)}`] }; } },
-      { id: 10, category: "Linzalar", title: "Tasvir balandligi", formula: "h' = Γ · h", description: "Buyum balandligi h va kattalashtirish Γ bo‘yicha tasvir balandligi.", inputs: [{ key: "h", label: "Buyum balandligi h (cm)", value: 4, step: 0.5 }, { key: "gamma", label: "Kattalashtirish Γ", value: 2.5, step: 0.1 }], calc: ({ h, gamma }) => { const hp = h * gamma; return { main: `h' = ${hp.toFixed(2)} cm`, steps: [`h' = ${h} × ${gamma} = ${hp.toFixed(2)} cm`] }; } },
-      { id: 11, category: "Linzalar", title: "Lupa kattalashtirishi", formula: "Γ_lupa = 25 / F (cm da)", description: "Me’yoriy ko‘rish masofasi (25 cm) uchun lupaning kattalashtirishi.", inputs: [{ key: "Fcm", label: "Lupa fokus masofasi F (cm)", value: 5, step: 0.5 }], calc: ({ Fcm }) => { const gl = 25 / Fcm; return { main: `Γ_lupa = ${gl.toFixed(2)}×`, steps: [`Γ_lupa = 25 / ${Fcm} = ${gl.toFixed(2)} marta`] }; } },
-      { id: 12, category: "Linzalar", title: "Ikki linza tizimining optik kuchi", formula: "D_um = D₁ + D₂", description: "Bir-biriga yaqin joylashgan ikki yupqa linzaning umumiy optik kuchi.", inputs: [{ key: "D1", label: "Birinchi linza D₁ (dptr)", value: 4, step: 0.5 }, { key: "D2", label: "Ikkinchi linza D₂ (dptr)", value: -1.5, step: 0.5 }], calc: ({ D1, D2 }) => { const Dum = D1 + D2; return { main: `D_um = ${Dum.toFixed(2)} dptr`, steps: [`D_um = ${D1} + (${D2}) = ${Dum.toFixed(2)} dptr`] }; } },
+        // 2. LINZALAR VA OPTIK ASBOBLAR (7-12)
+        { id: 7, category: "Linzalar", title: "Yupqa linza formulasi (tasvir masofasi f)", formula: "1/f = 1/F - 1/d", description: "Fokus masofasi F va buyum masofasi d bo‘yicha tasvir masofasini hisoblash (cm da).", inputs: [{ key: "F", label: "Fokus masofasi F (cm)", value: 20, step: 1 }, { key: "d", label: "Buyum masofasi d (cm)", value: 30, step: 1 }], calc: ({ F, d }) => { const denom = d - F; if (Math.abs(denom) < 1e-6) return { main: "Tasvir cheksizlikda", steps: ["d = F bo‘lganda nurlar parallel chiqadi."] }; const f = (F * d) / denom; return { main: `f = ${f.toFixed(2)} cm`, steps: [`f = (F × d) / (d - F) = (${F} × ${d}) / (${d} - ${F}) = ${f.toFixed(2)} cm`] }; } },
+        { id: 8, category: "Linzalar", title: "Linzaning optik kuchi", formula: "D = 1 / F (metrda)", description: "Fokus masofasi F (cm da) bo‘yicha linzaning optik kuchini dioptriyada (dptr) topish.", inputs: [{ key: "Fcm", label: "Fokus masofasi F (cm)", value: 25, step: 1 }], calc: ({ Fcm }) => { const D = 100 / Fcm; return { main: `D = ${D.toFixed(2)} dptr`, steps: [`F = ${(Fcm / 100).toFixed(2)} m`, `D = 1 / ${(Fcm / 100).toFixed(2)} = ${D.toFixed(2)} dptr`] }; } },
+        { id: 9, category: "Linzalar", title: "Linzaning chiziqli kattalashtirishi", formula: "Γ = |f| / d", description: "Tasvir masofasi f va buyum masofasi d bo‘yicha chiziqli kattalashtirish.", inputs: [{ key: "f", label: "Tasvir masofasi f (cm)", value: 45, step: 1 }, { key: "d", label: "Buyum masofasi d (cm)", value: 15, step: 1 }], calc: ({ f, d }) => { const gamma = Math.abs(f) / d; return { main: `Γ = ${gamma.toFixed(2)} marta`, steps: [`Γ = ${Math.abs(f)} / ${d} = ${gamma.toFixed(2)}`] }; } },
+        { id: 10, category: "Linzalar", title: "Tasvir balandligi", formula: "h' = Γ · h", description: "Buyum balandligi h va kattalashtirish Γ bo‘yicha tasvir balandligi.", inputs: [{ key: "h", label: "Buyum balandligi h (cm)", value: 4, step: 0.5 }, { key: "gamma", label: "Kattalashtirish Γ", value: 2.5, step: 0.1 }], calc: ({ h, gamma }) => { const hp = h * gamma; return { main: `h' = ${hp.toFixed(2)} cm`, steps: [`h' = ${h} × ${gamma} = ${hp.toFixed(2)} cm`] }; } },
+        { id: 11, category: "Linzalar", title: "Lupa kattalashtirishi", formula: "Γ_lupa = 25 / F (cm da)", description: "Me’yoriy ko‘rish masofasi (25 cm) uchun lupaning kattalashtirishi.", inputs: [{ key: "Fcm", label: "Lupa fokus masofasi F (cm)", value: 5, step: 0.5 }], calc: ({ Fcm }) => { const gl = 25 / Fcm; return { main: `Γ_lupa = ${gl.toFixed(2)}×`, steps: [`Γ_lupa = 25 / ${Fcm} = ${gl.toFixed(2)} marta`] }; } },
+        { id: 12, category: "Linzalar", title: "Ikki linza tizimining optik kuchi", formula: "D_um = D₁ + D₂", description: "Bir-biriga yaqin joylashgan ikki yupqa linzaning umumiy optik kuchi.", inputs: [{ key: "D1", label: "Birinchi linza D₁ (dptr)", value: 4, step: 0.5 }, { key: "D2", label: "Ikkinchi linza D₂ (dptr)", value: -1.5, step: 0.5 }], calc: ({ D1, D2 }) => { const Dum = D1 + D2; return { main: `D_um = ${Dum.toFixed(2)} dptr`, steps: [`D_um = ${D1} + (${D2}) = ${Dum.toFixed(2)} dptr`] }; } },
 
-      // 3. TO'LQIN OPTIKASI: INTERFERENSIYA VA DIFRAKSIYA (13-18)
-      { id: 13, category: "To‘lqin optikasi", title: "To‘lqin uzunligi (chastota orqali)", formula: "λ = c / ν", description: "Yorug‘lik chastotasi ν (THz = 10¹² Hz) bo‘yicha vakuumdagi to‘lqin uzunligi.", inputs: [{ key: "nuTHz", label: "Chastota ν (THz = 10¹² Hz)", value: 500, step: 10 }], calc: ({ nuTHz }) => { const lamNm = (C_LIGHT / (nuTHz * 1e12)) * 1e9; return { main: `λ = ${lamNm.toFixed(1)} nm`, steps: [`λ = (3×10⁸) / (${nuTHz}×10¹²) = ${(lamNm * 1e-9).toExponential(3)} m = ${lamNm.toFixed(1)} nm`] }; } },
-      { id: 14, category: "To‘lqin optikasi", title: "Yorug‘lik chastotasi (to‘lqin uzunligi orqali)", formula: "ν = c / λ", description: "To‘lqin uzunligi λ (nm da) bo‘yicha yorug‘lik chastotasi.", inputs: [{ key: "lamNm", label: "To‘lqin uzunligi λ (nm)", value: 600, step: 10 }], calc: ({ lamNm }) => { const nuTHz = (C_LIGHT / (lamNm * 1e-9)) / 1e12; return { main: `ν = ${nuTHz.toFixed(2)} THz`, steps: [`λ = ${(lamNm * 1e-9).toExponential(2)} m`, `ν = ${nuTHz.toFixed(2)} × 10¹² Hz`] }; } },
-      { id: 15, category: "To‘lqin optikasi", title: "Optik yo‘l uzunligi", formula: "L_opt = n · l", description: "Geometrik uzunlik l va sindirish ko‘rsatkichi n bo‘yicha optik yo‘l.", inputs: [{ key: "n", label: "Sindirish ko‘rsatkichi n", value: 1.5, step: 0.05 }, { key: "lUm", label: "Geometrik yo‘l l (μm)", value: 2, step: 0.1 }], calc: ({ n, lUm }) => { const lopt = n * lUm; return { main: `L_opt = ${lopt.toFixed(3)} μm`, steps: [`L_opt = ${n} × ${lUm} = ${lopt.toFixed(3)} μm`] }; } },
-      { id: 16, category: "To‘lqin optikasi", title: "Difraksion panjara davri", formula: "d = 1 / N_mm (mm da)", description: "1 mm dagi shtrixlar soni N_mm bo‘yicha difraksion panjara doimiysi.", inputs: [{ key: "Nmm", label: "1 mm dagi shtrixlar soni", value: 500, step: 50 }], calc: ({ Nmm }) => { const dMicron = 1000 / Nmm; return { main: `d = ${dMicron.toFixed(2)} μm`, steps: [`d = 1 mm / ${Nmm} = ${(1 / Nmm).toFixed(5)} mm = ${dMicron.toFixed(2)} μm`] }; } },
-      { id: 17, category: "To‘lqin optikasi", title: "Difraksion maksimum burchagi", formula: "sin(φ_k) = (k · λ) / d", description: "k-tartibli bosh maksimum burchagi (λ nm, d μm da).", inputs: [{ key: "k", label: "Tartib k", value: 2, step: 1 }, { key: "lamNm", label: "To‘lqin uzunligi λ (nm)", value: 550, step: 10 }, { key: "dUm", label: "Panjaraning davri d (μm)", value: 4, step: 0.2 }], calc: ({ k, lamNm, dUm }) => { const sinPhi = (k * (lamNm * 1e-9)) / (dUm * 1e-6); if (sinPhi > 1) return { main: "Maksimum mavjud emas (sin φ > 1)", steps: [`sin(φ) = ${sinPhi.toFixed(3)} > 1`] }; const phi = (Math.asin(sinPhi) * 180) / Math.PI; return { main: `φ_${k} = ${phi.toFixed(2)}°`, steps: [`sin(φ) = ${sinPhi.toFixed(4)}`, `φ = ${phi.toFixed(2)}°`] }; } },
-      { id: 18, category: "To‘lqin optikasi", title: "Qutblanishda Bryuster burchagi", formula: "tan(θ_B) = n", description: "Dielektrik sirtidan qaytgan nur to‘liq qutblanadigan tushish burchagi.", inputs: [{ key: "n", label: "Muhit sindirish ko‘rsatkichi n", value: 1.5, step: 0.05 }], calc: ({ n }) => { const deg = (Math.atan(n) * 180) / Math.PI; return { main: `θ_B = ${deg.toFixed(2)}°`, steps: [`tan(θ_B) = ${n}`, `θ_B = arctan(${n}) = ${deg.toFixed(2)}°`] }; } },
+        // 3. TO'LQIN OPTIKASI: INTERFERENSIYA VA DIFRAKSIYA (13-18)
+        { id: 13, category: "To‘lqin optikasi", title: "To‘lqin uzunligi (chastota orqali)", formula: "λ = c / ν", description: "Yorug‘lik chastotasi ν (THz = 10¹² Hz) bo‘yicha vakuumdagi to‘lqin uzunligi.", inputs: [{ key: "nuTHz", label: "Chastota ν (THz = 10¹² Hz)", value: 500, step: 10 }], calc: ({ nuTHz }) => { const lamNm = (C_LIGHT / (nuTHz * 1e12)) * 1e9; return { main: `λ = ${lamNm.toFixed(1)} nm`, steps: [`λ = (3×10⁸) / (${nuTHz}×10¹²) = ${(lamNm * 1e-9).toExponential(3)} m = ${lamNm.toFixed(1)} nm`] }; } },
+        { id: 14, category: "To‘lqin optikasi", title: "Yorug‘lik chastotasi (to‘lqin uzunligi orqali)", formula: "ν = c / λ", description: "To‘lqin uzunligi λ (nm da) bo‘yicha yorug‘lik chastotasi.", inputs: [{ key: "lamNm", label: "To‘lqin uzunligi λ (nm)", value: 600, step: 10 }], calc: ({ lamNm }) => { const nuTHz = (C_LIGHT / (lamNm * 1e-9)) / 1e12; return { main: `ν = ${nuTHz.toFixed(2)} THz`, steps: [`λ = ${(lamNm * 1e-9).toExponential(2)} m`, `ν = ${nuTHz.toFixed(2)} × 10¹² Hz`] }; } },
+        { id: 15, category: "To‘lqin optikasi", title: "Optik yo‘l uzunligi", formula: "L_opt = n · l", description: "Geometrik uzunlik l va sindirish ko‘rsatkichi n bo‘yicha optik yo‘l.", inputs: [{ key: "n", label: "Sindirish ko‘rsatkichi n", value: 1.5, step: 0.05 }, { key: "lUm", label: "Geometrik yo‘l l (μm)", value: 2, step: 0.1 }], calc: ({ n, lUm }) => { const lopt = n * lUm; return { main: `L_opt = ${lopt.toFixed(3)} μm`, steps: [`L_opt = ${n} × ${lUm} = ${lopt.toFixed(3)} μm`] }; } },
+        { id: 16, category: "To‘lqin optikasi", title: "Difraksion panjara davri", formula: "d = 1 / N_mm (mm da)", description: "1 mm dagi shtrixlar soni N_mm bo‘yicha difraksion panjara doimiysi.", inputs: [{ key: "Nmm", label: "1 mm dagi shtrixlar soni", value: 500, step: 50 }], calc: ({ Nmm }) => { const dMicron = 1000 / Nmm; return { main: `d = ${dMicron.toFixed(2)} μm`, steps: [`d = 1 mm / ${Nmm} = ${(1 / Nmm).toFixed(5)} mm = ${dMicron.toFixed(2)} μm`] }; } },
+        { id: 17, category: "To‘lqin optikasi", title: "Difraksion maksimum burchagi", formula: "sin(φ_k) = (k · λ) / d", description: "k-tartibli bosh maksimum burchagi (λ nm, d μm da).", inputs: [{ key: "k", label: "Tartib k", value: 2, step: 1 }, { key: "lamNm", label: "To‘lqin uzunligi λ (nm)", value: 550, step: 10 }, { key: "dUm", label: "Panjaraning davri d (μm)", value: 4, step: 0.2 }], calc: ({ k, lamNm, dUm }) => { const sinPhi = (k * (lamNm * 1e-9)) / (dUm * 1e-6); if (sinPhi > 1) return { main: "Maksimum mavjud emas (sin φ > 1)", steps: [`sin(φ) = ${sinPhi.toFixed(3)} > 1`] }; const phi = (Math.asin(sinPhi) * 180) / Math.PI; return { main: `φ_${k} = ${phi.toFixed(2)}°`, steps: [`sin(φ) = ${sinPhi.toFixed(4)}`, `φ = ${phi.toFixed(2)}°`] }; } },
+        { id: 18, category: "To‘lqin optikasi", title: "Qutblanishda Bryuster burchagi", formula: "tan(θ_B) = n", description: "Dielektrik sirtidan qaytgan nur to‘liq qutblanadigan tushish burchagi.", inputs: [{ key: "n", label: "Muhit sindirish ko‘rsatkichi n", value: 1.5, step: 0.05 }], calc: ({ n }) => { const deg = (Math.atan(n) * 180) / Math.PI; return { main: `θ_B = ${deg.toFixed(2)}°`, steps: [`tan(θ_B) = ${n}`, `θ_B = arctan(${n}) = ${deg.toFixed(2)}°`] }; } },
 
-      // 4. FOTOMETRIYA (19-24)
-      { id: 19, category: "Fotometriya", title: "Yoritilganlik (nuqtaviy manba)", formula: "E = (I · cos(α)) / r²", description: "Yorug‘lik kuchi I, masofa r va normal burchak α bo‘yicha yoritilganlik (lk).", inputs: [{ key: "I", label: "Yorug‘lik kuchi I (kd)", value: 200, step: 10 }, { key: "r", label: "Masofa r (m)", value: 2, step: 0.2 }, { key: "alpha", label: "Burchak α (°)", value: 0, step: 5 }], calc: ({ I, r, alpha }) => { const cosA = Math.cos((alpha * Math.PI) / 180); const E = (I * cosA) / (r * r); return { main: `E = ${E.toFixed(2)} lk`, steps: [`cos(${alpha}°) = ${cosA.toFixed(4)}`, `E = (${I} × ${cosA.toFixed(4)}) / ${r}² = ${E.toFixed(2)} lk`] }; } },
-      { id: 20, category: "Fotometriya", title: "Yorug‘lik oqimi (izotrop manba)", formula: "Φ = 4π · I", description: "Barcha yo‘nalishda bir xil yorug‘lik kuchi I ga ega manbaning to‘liq yorug‘lik oqimi (lm).", inputs: [{ key: "I", label: "Yorug‘lik kuchi I (kd)", value: 100, step: 5 }], calc: ({ I }) => { const phi = 4 * Math.PI * I; return { main: `Φ = ${phi.toFixed(1)} lm`, steps: [`Φ = 4π × ${I} = ${phi.toFixed(1)} lyumen`] }; } },
-      { id: 21, category: "Fotometriya", title: "Yoritilganlik va yorug‘lik oqimi", formula: "E = Φ / S", description: "S yuzaga tushuvchi yorug‘lik oqimi Φ bo‘yicha o‘rtacha yoritilganlik.", inputs: [{ key: "phi", label: "Yorug‘lik oqimi Φ (lm)", value: 1200, step: 50 }, { key: "S", label: "Yuza S (m²)", value: 6, step: 0.5 }], calc: ({ phi, S }) => { const E = phi / S; return { main: `E = ${E.toFixed(1)} lk`, steps: [`E = ${phi} / ${S} = ${E.toFixed(1)} lk`] }; } },
-      { id: 22, category: "Fotometriya", title: "Foton energiyasi", formula: "E_f = (h · c) / λ", description: "To‘lqin uzunligi λ (nm da) bo‘yicha bitta foton energiyasi (eV da).", inputs: [{ key: "lamNm", label: "To‘lqin uzunligi λ (nm)", value: 500, step: 10 }], calc: ({ lamNm }) => { const eV = 1240 / lamNm; const J = (6.626e-34 * C_LIGHT) / (lamNm * 1e-9); return { main: `E_f = ${eV.toFixed(3)} eV`, steps: [`E_f ≈ 1240 / ${lamNm} = ${eV.toFixed(3)} eV`, `E_f = ${J.toExponential(3)} J`] }; } },
-      { id: 23, category: "Fotometriya", title: "Foton impulsi", formula: "p_f = h / λ", description: "To‘lqin uzunligi λ (nm da) bo‘yicha foton impulsini hisoblash.", inputs: [{ key: "lamNm", label: "To‘lqin uzunligi λ (nm)", value: 620, step: 10 }], calc: ({ lamNm }) => { const p = 6.626e-34 / (lamNm * 1e-9); return { main: `p_f = ${p.toExponential(3)} kg·m/s`, steps: [`p_f = 6.626×10⁻³⁴ / ${(lamNm * 1e-9).toExponential(2)} = ${p.toExponential(3)} kg·m/s`] }; } },
-      { id: 24, category: "Fotometriya", title: "Qizil chegara to‘lqin uzunligi", formula: "λ_qizil = (h · c) / A_chiq", description: "Chiqish ishi A_chiq (eV da) bo‘yicha fotoeffektning qizil chegarasi (nm).", inputs: [{ key: "Aev", label: "Chiqish ishi A_chiq (eV)", value: 2.5, step: 0.1 }], calc: ({ Aev }) => { const lam = 1240 / Aev; return { main: `λ_qizil = ${lam.toFixed(1)} nm`, steps: [`λ_qizil ≈ 1240 / ${Aev} = ${lam.toFixed(1)} nm`] }; } },
+        // 4. FOTOMETRIYA (19-24)
+        { id: 19, category: "Fotometriya", title: "Yoritilganlik (nuqtaviy manba)", formula: "E = (I · cos(α)) / r²", description: "Yorug‘lik kuchi I, masofa r va normal burchak α bo‘yicha yoritilganlik (lk).", inputs: [{ key: "I", label: "Yorug‘lik kuchi I (kd)", value: 200, step: 10 }, { key: "r", label: "Masofa r (m)", value: 2, step: 0.2 }, { key: "alpha", label: "Burchak α (°)", value: 0, step: 5 }], calc: ({ I, r, alpha }) => { const cosA = Math.cos((alpha * Math.PI) / 180); const E = (I * cosA) / (r * r); return { main: `E = ${E.toFixed(2)} lk`, steps: [`cos(${alpha}°) = ${cosA.toFixed(4)}`, `E = (${I} × ${cosA.toFixed(4)}) / ${r}² = ${E.toFixed(2)} lk`] }; } },
+        { id: 20, category: "Fotometriya", title: "Yorug‘lik oqimi (izotrop manba)", formula: "Φ = 4π · I", description: "Barcha yo‘nalishda bir xil yorug‘lik kuchi I ga ega manbaning to‘liq yorug‘lik oqimi (lm).", inputs: [{ key: "I", label: "Yorug‘lik kuchi I (kd)", value: 100, step: 5 }], calc: ({ I }) => { const phi = 4 * Math.PI * I; return { main: `Φ = ${phi.toFixed(1)} lm`, steps: [`Φ = 4π × ${I} = ${phi.toFixed(1)} lyumen`] }; } },
+        { id: 21, category: "Fotometriya", title: "Yoritilganlik va yorug‘lik oqimi", formula: "E = Φ / S", description: "S yuzaga tushuvchi yorug‘lik oqimi Φ bo‘yicha o‘rtacha yoritilganlik.", inputs: [{ key: "phi", label: "Yorug‘lik oqimi Φ (lm)", value: 1200, step: 50 }, { key: "S", label: "Yuza S (m²)", value: 6, step: 0.5 }], calc: ({ phi, S }) => { const E = phi / S; return { main: `E = ${E.toFixed(1)} lk`, steps: [`E = ${phi} / ${S} = ${E.toFixed(1)} lk`] }; } },
+        { id: 22, category: "Fotometriya", title: "Foton energiyasi", formula: "E_f = (h · c) / λ", description: "To‘lqin uzunligi λ (nm da) bo‘yicha bitta foton energiyasi (eV da).", inputs: [{ key: "lamNm", label: "To‘lqin uzunligi λ (nm)", value: 500, step: 10 }], calc: ({ lamNm }) => { const eV = 1240 / lamNm; const J = (6.626e-34 * C_LIGHT) / (lamNm * 1e-9); return { main: `E_f = ${eV.toFixed(3)} eV`, steps: [`E_f ≈ 1240 / ${lamNm} = ${eV.toFixed(3)} eV`, `E_f = ${J.toExponential(3)} J`] }; } },
+        { id: 23, category: "Fotometriya", title: "Foton impulsi", formula: "p_f = h / λ", description: "To‘lqin uzunligi λ (nm da) bo‘yicha foton impulsini hisoblash.", inputs: [{ key: "lamNm", label: "To‘lqin uzunligi λ (nm)", value: 620, step: 10 }], calc: ({ lamNm }) => { const p = 6.626e-34 / (lamNm * 1e-9); return { main: `p_f = ${p.toExponential(3)} kg·m/s`, steps: [`p_f = 6.626×10⁻³⁴ / ${(lamNm * 1e-9).toExponential(2)} = ${p.toExponential(3)} kg·m/s`] }; } },
+        { id: 24, category: "Fotometriya", title: "Qizil chegara to‘lqin uzunligi", formula: "λ_qizil = (h · c) / A_chiq", description: "Chiqish ishi A_chiq (eV da) bo‘yicha fotoeffektning qizil chegarasi (nm).", inputs: [{ key: "Aev", label: "Chiqish ishi A_chiq (eV)", value: 2.5, step: 0.1 }], calc: ({ Aev }) => { const lam = 1240 / Aev; return { main: `λ_qizil = ${lam.toFixed(1)} nm`, steps: [`λ_qizil ≈ 1240 / ${Aev} = ${lam.toFixed(1)} nm`] }; } },
 
-      // 5. FOTOEFFEKT VA KVANT OPTIKASI (25-30)
-      { id: 25, category: "Kvant optikasi", title: "Eynshteyn fotoeffekt tenglamasi (E_k,max)", formula: "E_k,max = E_f - A_chiq", description: "Foton energiyasi E_f va chiqish ishi A_chiq (eV da) bo‘yicha fotoelektron maksimal kinetik energiyasi.", inputs: [{ key: "Ef", label: "Foton energiyasi E_f (eV)", value: 4.2, step: 0.1 }, { key: "A", label: "Chiqish ishi A_chiq (eV)", value: 2.3, step: 0.1 }], calc: ({ Ef, A }) => { const Ek = Ef - A; return { main: `E_k,max = ${Ek.toFixed(2)} eV`, steps: [`E_k,max = ${Ef} - ${A} = ${Ek.toFixed(2)} eV`, `Joul hisobida: ${(Ek * 1.602e-19).toExponential(3)} J`] }; } },
-      { id: 26, category: "Kvant optikasi", title: "To‘xtatuvchi kuchlanish", formula: "U_to‘x = E_k,max / e", description: "Maksimal kinetik energiya (eV da) bo‘yicha to‘xtatuvchi potensiallar farqi (V).", inputs: [{ key: "EkEv", label: "E_k,max (eV)", value: 1.8, step: 0.1 }], calc: ({ EkEv }) => { return { main: `U_to‘x = ${EkEv.toFixed(2)} V`, steps: [`e·U_to‘x = E_k,max`, `U_to‘x = ${EkEv.toFixed(2)} V`] }; } },
-      { id: 27, category: "Kvant optikasi", title: "Fotoelektronning maksimal tezligi", formula: "v_max = √(2 · E_k / m_e)", description: "E_k (eV da) energiyali elektronning tezligi (m_e = 9.109×10⁻³¹ kg).", inputs: [{ key: "EkEv", label: "Kinetik energiya E_k (eV)", value: 2, step: 0.2 }], calc: ({ EkEv }) => { const EkJ = EkEv * 1.602e-19; const v = Math.sqrt((2 * EkJ) / 9.109e-31); return { main: `v_max = ${(v / 1e5).toFixed(2)} × 10⁵ m/s`, steps: [`E_k = ${EkJ.toExponential(3)} J`, `v_max = ${v.toExponential(3)} m/s`] }; } },
-      { id: 28, category: "Kvant optikasi", title: "Yorug‘lik bosimi (to‘liq yutilishda)", formula: "p_yor = I_nur / c", description: "Yorug‘lik nurlanish intensivligi I_nur (W/m²) bo‘yicha yutiluvchi yuzaga bosim.", inputs: [{ key: "Inur", label: "Intensivlik I_nur (W/m²)", value: 1360, step: 50 }], calc: ({ Inur }) => { const p = Inur / C_LIGHT; return { main: `p_yor = ${p.toExponential(3)} Pa`, steps: [`p_yor = ${Inur} / (3×10⁸) = ${p.toExponential(3)} Pa`] }; } },
-      { id: 29, category: "Kvant optikasi", title: "Yorug‘lik bosimi (to‘liq qaytishda)", formula: "p_qayt = (2 · I_nur) / c", description: "Ko‘zgu sirtidan to‘liq qaytuvchi yorug‘lik bosimi.", inputs: [{ key: "Inur", label: "Intensivlik I_nur (W/m²)", value: 1000, step: 50 }], calc: ({ Inur }) => { const p = (2 * Inur) / C_LIGHT; return { main: `p_qayt = ${p.toExponential(3)} Pa`, steps: [`p_qayt = (2 × ${Inur}) / (3×10⁸) = ${p.toExponential(3)} Pa`] }; } },
-      { id: 30, category: "Kvant optikasi", title: "Sferik ko‘zgu fokus masofasi", formula: "F = R / 2", description: "Egrilik radiusi R bo‘lgan sferik ko‘zguning fokus masofasi.", inputs: [{ key: "Rcm", label: "Egrilik radiusi R (cm)", value: 40, step: 2 }], calc: ({ Rcm }) => { return { main: `F = ${(Rcm / 2).toFixed(1)} cm`, steps: [`F = ${Rcm} / 2 = ${(Rcm / 2).toFixed(1)} cm`] }; } }
-    ];
-
-    const categories = ["Barchasi", ...new Set(experiments.map((e) => e.category))];
-    let selectedCategory = "Barchasi";
-    let activeExpId = experiments[0].id;
-    const categoryFiltersEl = document.getElementById("categoryFilters");
-    const experimentListEl = document.getElementById("experimentList");
-    const searchInputEl = document.getElementById("searchInput");
-
-    function renderFilters() {
-      categoryFiltersEl.innerHTML = "";
-      categories.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = cat;
-        btn.className = `filter-btn ${selectedCategory === cat ? "active" : ""}`;
-        btn.addEventListener("click", () => { selectedCategory = cat; renderFilters(); renderList(); });
-        categoryFiltersEl.appendChild(btn);
-      });
-    }
-    function getFilteredExperiments() {
-      const q = searchInputEl.value.trim().toLowerCase();
-      return experiments.filter((exp) => {
-        const matchCat = selectedCategory === "Barchasi" || exp.category === selectedCategory;
-        const matchQuery = !q || exp.title.toLowerCase().includes(q) || exp.formula.toLowerCase().includes(q) || exp.category.toLowerCase().includes(q) || String(exp.id) === q;
-        return matchCat && matchQuery;
-      });
-    }
-    function renderList() {
-      const list = getFilteredExperiments();
-      experimentListEl.innerHTML = "";
-      if (!list.length) { experimentListEl.innerHTML = '<div class="p-4 text-sm opacity-75">Mos tajriba topilmadi.</div>'; return; }
-      if (!list.some((e) => e.id === activeExpId)) activeExpId = list[0].id;
-      list.forEach((exp) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `exp-item ${exp.id === activeExpId ? "active" : ""}`;
-        btn.innerHTML = `<div class="text-xs opacity-70">${exp.id}-tajriba · ${exp.category}</div><div class="font-semibold text-sm mt-0.5">${exp.title}</div><div class="text-xs opacity-75 mt-1">${exp.formula}</div>`;
-        btn.addEventListener("click", () => { activeExpId = exp.id; renderList(); renderWorkspace(); });
-        experimentListEl.appendChild(btn);
-      });
-    }
-    function getInputValues(exp) {
-      const vals = {};
-      exp.inputs.forEach((inp) => { const el = document.getElementById(`inp_${inp.key}`); vals[inp.key] = el ? parseFloat(el.value) || 0 : inp.value; });
-      return vals;
-    }
-    function renderResult(exp) {
-      const res = exp.calc(getInputValues(exp));
-      document.getElementById("resultMain").textContent = res.main;
-      document.getElementById("resultSteps").innerHTML = res.steps.map((s) => `<div>• ${s}</div>`).join("");
-    }
-    function renderWorkspace() {
-      const exp = experiments.find((e) => e.id === activeExpId) || experiments[0];
-      document.getElementById("expBadge").textContent = exp.category;
-      document.getElementById("expNumber").textContent = `${exp.id} / ${experiments.length} tajriba`;
-      document.getElementById("expTitle").textContent = exp.title;
-      document.getElementById("expDesc").textContent = exp.description;
-      document.getElementById("expFormula").textContent = exp.formula;
-      const inputsGrid = document.getElementById("inputsGrid");
-      inputsGrid.innerHTML = "";
-      exp.inputs.forEach((inp) => {
-        const wrap = document.createElement("div");
-        wrap.innerHTML = `<label for="inp_${inp.key}" class="block text-sm font-medium mb-1">${inp.label}</label><input id="inp_${inp.key}" type="number" step="${inp.step}" value="${inp.value}" class="w-full px-3.5 py-2 rounded-xl border border-slate-500/40 bg-transparent text-sm outline-none focus:border-sky-500" />`;
-        inputsGrid.appendChild(wrap);
-        wrap.querySelector("input").addEventListener("input", () => renderResult(exp));
-      });
-      document.getElementById("calcBtn").onclick = () => renderResult(exp);
-      document.getElementById("resetBtn").onclick = () => { exp.inputs.forEach((inp) => { const el = document.getElementById(`inp_${inp.key}`); if (el) el.value = inp.value; }); renderResult(exp); };
-      renderResult(exp);
-    }
-    searchInputEl.addEventListener("input", () => { renderList(); renderWorkspace(); });
-    renderFilters(); renderList(); renderWorkspace();
-  </script>
-  <script>
-    window.LAB_EXPERIMENTS = [
-      // shu bo'limdagi 30 ta tajriba massivi
-    ];
+        // 5. FOTOEFFEKT VA KVANT OPTIKASI (25-30)
+        { id: 25, category: "Kvant optikasi", title: "Eynshteyn fotoeffekt tenglamasi (E_k,max)", formula: "E_k,max = E_f - A_chiq", description: "Foton energiyasi E_f va chiqish ishi A_chiq (eV da) bo‘yicha fotoelektron maksimal kinetik energiyasi.", inputs: [{ key: "Ef", label: "Foton energiyasi E_f (eV)", value: 4.2, step: 0.1 }, { key: "A", label: "Chiqish ishi A_chiq (eV)", value: 2.3, step: 0.1 }], calc: ({ Ef, A }) => { const Ek = Ef - A; return { main: `E_k,max = ${Ek.toFixed(2)} eV`, steps: [`E_k,max = ${Ef} - ${A} = ${Ek.toFixed(2)} eV`, `Joul hisobida: ${(Ek * 1.602e-19).toExponential(3)} J`] }; } },
+        { id: 26, category: "Kvant optikasi", title: "To‘xtatuvchi kuchlanish", formula: "U_to‘x = E_k,max / e", description: "Maksimal kinetik energiya (eV da) bo‘yicha to‘xtatuvchi potensiallar farqi (V).", inputs: [{ key: "EkEv", label: "E_k,max (eV)", value: 1.8, step: 0.1 }], calc: ({ EkEv }) => { return { main: `U_to‘x = ${EkEv.toFixed(2)} V`, steps: [`e·U_to‘x = E_k,max`, `U_to‘x = ${EkEv.toFixed(2)} V`] }; } },
+        { id: 27, category: "Kvant optikasi", title: "Fotoelektronning maksimal tezligi", formula: "v_max = √(2 · E_k / m_e)", description: "E_k (eV da) energiyali elektronning tezligi (m_e = 9.109×10⁻³¹ kg).", inputs: [{ key: "EkEv", label: "Kinetik energiya E_k (eV)", value: 2, step: 0.2 }], calc: ({ EkEv }) => { const EkJ = EkEv * 1.602e-19; const v = Math.sqrt((2 * EkJ) / 9.109e-31); return { main: `v_max = ${(v / 1e5).toFixed(2)} × 10⁵ m/s`, steps: [`E_k = ${EkJ.toExponential(3)} J`, `v_max = ${v.toExponential(3)} m/s`] }; } },
+        { id: 28, category: "Kvant optikasi", title: "Yorug‘lik bosimi (to‘liq yutilishda)", formula: "p_yor = I_nur / c", description: "Yorug‘lik nurlanish intensivligi I_nur (W/m²) bo‘yicha yutiluvchi yuzaga bosim.", inputs: [{ key: "Inur", label: "Intensivlik I_nur (W/m²)", value: 1360, step: 50 }], calc: ({ Inur }) => { const p = Inur / C_LIGHT; return { main: `p_yor = ${p.toExponential(3)} Pa`, steps: [`p_yor = ${Inur} / (3×10⁸) = ${p.toExponential(3)} Pa`] }; } },
+        { id: 29, category: "Kvant optikasi", title: "Yorug‘lik bosimi (to‘liq qaytishda)", formula: "p_qayt = (2 · I_nur) / c", description: "Ko‘zgu sirtidan to‘liq qaytuvchi yorug‘lik bosimi.", inputs: [{ key: "Inur", label: "Intensivlik I_nur (W/m²)", value: 1000, step: 50 }], calc: ({ Inur }) => { const p = (2 * Inur) / C_LIGHT; return { main: `p_qayt = ${p.toExponential(3)} Pa`, steps: [`p_qayt = (2 × ${Inur}) / (3×10⁸) = ${p.toExponential(3)} Pa`] }; } },
+        { id: 30, category: "Kvant optikasi", title: "Sferik ko‘zgu fokus masofasi", formula: "F = R / 2", description: "Egrilik radiusi R bo‘lgan sferik ko‘zguning fokus masofasi.", inputs: [{ key: "Rcm", label: "Egrilik radiusi R (cm)", value: 40, step: 2 }], calc: ({ Rcm }) => { return { main: `F = ${(Rcm / 2).toFixed(1)} cm`, steps: [`F = ${Rcm} / 2 = ${(Rcm / 2).toFixed(1)} cm`] }; } }
+      ];
+    })();
   </script>
   <script src="app.js"></script>
 </body>
