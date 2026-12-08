@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elektr va Magnetizm — GenAl (Generation Alpha)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="electric" class="min-h-screen flex flex-col">
+
+  <!-- Yuqori navigatsiya paneli -->
+  <header class="bg-slate-950/95 border-b border-slate-800 sticky top-0 z-30 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg shadow-sky-500/20">
+          GA
+        </div>
+        <div>
+          <span class="font-extrabold text-xl text-white">GenAl</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 ml-1">Generation Alpha</span>
+          <p class="text-[11px] text-slate-400">03-Bo‘lim • Elektr Toki, Om Qonuni va Elektromagnetizm</p>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800 overflow-x-auto no-scrollbar text-xs">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Bosh sahifa</a>
+        <a href="mexanika.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Mexanika</a>
+        <a href="molekulyar.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Molekulyar & Termo</a>
+        <a href="elektr.html" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold whitespace-nowrap">Elektr & Magnetizm</a>
+        <a href="optika.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Optika</a>
+        <a href="atom.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Atom & Yadro</a>
+        <a href="formulalar.html" class="px-3 py-1.5 rounded-lg text-amber-400 hover:bg-slate-800 font-semibold whitespace-nowrap transition">📘 Formulalar</a>
+        <a href="biz-haqimizda.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Biz haqimizda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Chap tomon: Simulyatsiya + Batafsil Nazariya -->
+    <div class="lg:col-span-8 space-y-6">
+
+      <!-- Interaktiv Canvas Simulyator -->
+      <div class="relative bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
+        <div id="live-stats" class="absolute top-3 left-3 right-3 flex flex-wrap gap-2 pointer-events-none z-10"></div>
+        <canvas id="simCanvas" class="w-full h-[440px] block"></canvas>
+
+        <div class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="elecState.closed = !elecState.closed"
+              class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-lg shadow-emerald-500/20">
+              ⚡ Kalitni ulash / uzish
+            </button>
+            <button id="btn-pause" onclick="togglePause()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition">
+              ⏸ Pauza
+            </button>
+          </div>
+          <span class="text-xs text-slate-400">Kuchlanish (U) va qarshilik (R) ni o‘zgartirib tok kuchini kuzating</span>
+        </div>
+      </div>
+
+      <!-- To'liq va chuqur nazariy qism -->
+      <article class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+        <div class="border-b border-slate-800 pb-4">
+          <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Nazariy asoslar</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            3. Elektr va Magnetizm: O‘zgarmas tok, Om va Joul — Lens qonunlari
+          </h1>
+        </div>
+
+        <p class="text-sm text-slate-300 leading-relaxed">
+          <strong>Elektr va magnetizm</strong> bo‘limi elektr zaryadlarining o‘zaro ta’siri, elektr va magnit maydonlarning xossalari, elektr tokining hosil bo‘lish shartlari hamda elektr energiyasining boshqa energiya turlariga aylanish qonuniyatlarini o‘rganadi. Elektr maydon ta’sirida zaryadlangan zarralarning tartibli harakati <strong>elektr toki</strong> deyiladi.
+        </p>
+
+        <div class="space-y-2.5">
+          <h2 class="text-base sm:text-lg font-bold text-amber-400">Tok kuchi, Kuchlanish, Qarshilik va Om qonuni</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            O‘tkazgichning ko‘ndalang kesimidan birlik vaqt ichida o‘tgan elektr zaryadi miqdori <strong>tok kuchi (I)</strong> deb ataladi: <code class="text-amber-300">I = q / t</code>. Xalqaro birliklar tizimida (SI) tok kuchi <strong>Amper (A)</strong> da o‘lchanadi. Zanjirda uzluksiz tok oqishi uchun zaryad tashuvchilar manbai, yopiq zanjir va zarralarga yo‘naltirilgan ta’sir ko‘rsatuvchi elektr maydon (kuchlanish, <strong>U</strong>, birligi — <strong>Volt, V</strong>) bo‘lishi zarur.
+          </p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            O‘tkazgichning tokka qarshilik ko‘rsatish xususiyati <strong>elektr qarshilik (R)</strong> (birligi — <strong>Om, Ω</strong>) bilan tavsiflanadi. Bir jinsli silindrik o‘tkazgichning qarshiligi uning solishtirma qarshiligi (<strong>ρ</strong>) va uzunligiga (<strong>l</strong>) to‘g‘ri, ko‘ndalang kesim yuzasiga (<strong>S</strong>) esa teskari proporsional: <code class="text-sky-300">R = ρ · (l / S)</code>.
+          </p>
+        </div>
+
+        <ul class="list-disc list-inside text-sm text-slate-300 space-y-2 bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
+          <li>
+            <strong>Zanjirning bir qismi uchun Om qonuni:</strong> O‘zgarmas haroratda bir jinsli o‘tkazgichdan o‘tayotgan tok kuchi uning uchlaridagi kuchlanishga to‘g‘ri, qarshiligiga esa teskari proporsionaldir: <code class="text-emerald-300">I = U / R</code>. Kuchlanish ortganda yoki qarshilik kamayganda tok kuchi oshadi va lampochka yorqinroq yonadi.
+          </li>
+          <li>
+            <strong>To‘liq zanjir uchun Om qonuni:</strong> Agar tok manbai elektr yurituvchi kuchga (<strong>ε</strong>) va ichki qarshilikka (<strong>r</strong>) ega bo‘lsa, tashqi qarshiligi <strong>R</strong> bo‘lgan to‘liq zanjirdagi tok kuchi <code class="text-sky-300">I = ε / (R + r)</code> formula bilan aniqlanadi.
+          </li>
+          <li>
+            <strong>Elektr quvvati va Joul — Lens qonuni:</strong> Elektr tokining quvvati <code class="text-amber-300">P = U · I = I² · R = U² / R</code> (birligi — <strong>Vatt, W</strong>). Tok o‘tganda o‘tkazgichda ajralib chiqadigan issiqlik miqdori tok kuchining kvadrati, qarshilik va vaqt ko‘paytmasiga teng: <code class="text-rose-300">Q = I² · R · t</code>.
+          </li>
+          <li>
+            <strong>Magnit maydon va Elektromagnit induksiya:</strong> Harakatlanuvchi zaryadlar va tokli o‘tkazgichlar atrofida magnit maydon hosil bo‘ladi. O‘zgaruvchan magnit oqimi (<strong>Φ</strong>) yopiq konturda induksion elektr yurituvchi kuch hosil qiladi (Faradey qonuni: <code class="text-sky-300">ε_i = -ΔΦ / Δt</code>).
+          </li>
+        </ul>
+
+        <!-- Asosiy formulalar kartochkalari -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-amber-300">
+          <div class="formula-pill">
+            I = U / R
+            <div class="text-slate-400 text-[11px] font-sans mt-1">Om qonuni (A = V / Ω)</div>
+          </div>
+          <div class="formula-pill">
+            P = U · I = I² · R
+            <div class="text-slate-400 text-[11px] font-sans mt-1">Elektr toki quvvati (W)</div>
+          </div>
+          <div class="formula-pill">
+            Q = I² · R · t
+            <div class="text-slate-400 text-[11px] font-sans mt-1">Joul — Lens issiqlik qonuni (J)</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- O'ng panel: Parametrlar + Mini-Kalkulyator + Nazorat savoli -->
+    <aside class="lg:col-span-4 space-y-5">
+
+      <!-- Zanjir parametrlari -->
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <h2 class="text-sm font-bold text-white flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          Zanjir parametrlari
+        </h2>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">Manba kuchlanishi (U)</span>
+            <strong class="text-rose-400" id="lbl-u">12 V</strong>
+          </div>
+          <input type="range" min="2" max="24" step="1" value="12" class="w-full"
+            oninput="elecState.voltage=+this.value; document.getElementById('lbl-u').textContent=this.value+' V';">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">Zanjir qarshiligi (R)</span>
+            <strong class="text-amber-400" id="lbl-r">15 Ω</strong>
+          </div>
+          <input type="range" min="5" max="50" step="1" value="15" class="w-full"
+            oninput="elecState.resistance=+this.value; document.getElementById('lbl-r').textContent=this.value+' Ω';">
+        </div>
+      </div>
+
+      <!-- Mini-Kalkulyator -->
+      <div class="glass-card rounded-2xl p-5 border-sky-500/40 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">🧮 GenAl Mini-Kalkulyator</h2>
+          <div class="flex bg-slate-800 p-0.5 rounded-lg text-[11px]">
+            <button id="calc-mode-phys" onclick="switchCalcMode('physics')" class="px-2.5 py-1 rounded-md bg-sky-500 text-slate-950 font-bold">Formula</button>
+            <button id="calc-mode-std" onclick="switchCalcMode('standard')" class="px-2.5 py-1 rounded-md text-slate-300">Oddiy</button>
+          </div>
+        </div>
+
+        <!-- Formula kalkulyatori -->
+        <div id="calc-physics-box" class="space-y-2.5 text-xs">
+          <p class="text-slate-400">Tok kuchi (I) va Quvvat (P = U·I):</p>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Kuchlanish U (V)</label>
+              <input id="c-u" type="number" value="12" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Qarshilik R (Ω)</label>
+              <input id="c-r" type="number" value="15" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+            </div>
+          </div>
+          <button onclick="const u=+document.getElementById('c-u').value, r=+document.getElementById('c-r').value; const i=u/r; document.getElementById('c-el-out').textContent='I = '+i.toFixed(2)+' A | P = '+(u*i).toFixed(2)+' W';"
+            class="w-full py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition">
+            Tok va Quvvatni hisoblash
+          </button>
+          <div id="c-el-out" class="bg-slate-950 p-2.5 rounded-lg text-center font-mono text-emerald-400 font-bold">
+            I = 0.80 A | P = 9.60 W
+          </div>
+        </div>
+
+        <!-- Oddiy kalkulyator -->
+        <div id="calc-standard-box" class="hidden space-y-2">
+          <input id="std-calc-display" type="text" readonly value="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-right font-mono text-sky-400 font-bold" />
+          <div class="grid grid-cols-4 gap-1 text-xs font-bold">
+            <button onclick="stdCalcInput('C')" class="p-2 rounded bg-rose-500/20 text-rose-400">C</button>
+            <button onclick="stdCalcInput('(')" class="p-2 rounded bg-slate-800">(</button>
+            <button onclick="stdCalcInput(')')" class="p-2 rounded bg-slate-800">)</button>
+            <button onclick="stdCalcInput('/')" class="p-2 rounded bg-sky-500/20 text-sky-400">÷</button>
+            <button onclick="stdCalcInput('7')" class="p-2 rounded bg-slate-800">7</button>
+            <button onclick="stdCalcInput('8')" class="p-2 rounded bg-slate-800">8</button>
+            <button onclick="stdCalcInput('9')" class="p-2 rounded bg-slate-800">9</button>
+            <button onclick="stdCalcInput('*')" class="p-2 rounded bg-sky-500/20 text-sky-400">×</button>
+            <button onclick="stdCalcInput('4')" class="p-2 rounded bg-slate-800">4</button>
+            <button onclick="stdCalcInput('5')" class="p-2 rounded bg-slate-800">5</button>
+            <button onclick="stdCalcInput('6')" class="p-2 rounded bg-slate-800">6</button>
+            <button onclick="stdCalcInput('-')" class="p-2 rounded bg-sky-500/20 text-sky-400">−</button>
+            <button onclick="stdCalcInput('1')" class="p-2 rounded bg-slate-800">1</button>
+            <button onclick="stdCalcInput('2')" class="p-2 rounded bg-slate-800">2</button>
+            <button onclick="stdCalcInput('3')" class="p-2 rounded bg-slate-800">3</button>
+            <button onclick="stdCalcInput('+')" class="p-2 rounded bg-sky-500/20 text-sky-400">+</button>
+            <button onclick="stdCalcInput('0')" class="col-span-2 p-2 rounded bg-slate-800">0</button>
+            <button onclick="stdCalcInput('.')" class="p-2 rounded bg-slate-800">.</button>
+            <button onclick="stdCalcInput('=')" class="p-2 rounded bg-emerald-500 text-slate-950">=</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mustaqil tekshiruv savoli -->
+      <div class="glass-card rounded-2xl p-5 space-y-3">
+        <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">🧠 Bilimni tekshirish</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          O‘zgarmas kuchlanishda zanjir qarshiligi 2 marta orttirilsa, tok kuchi qanday o‘zgaradi?
+        </p>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <button onclick="document.getElementById('q-ans-el').textContent='To‘g‘ri! Om qonuniga ko‘ra qarshilik 2 marta ortsa, tok kuchi 2 marta kamayadi.'; document.getElementById('q-ans-el').className='text-xs text-emerald-400 font-semibold';" class="py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/40 border border-slate-700">2 marta kamayadi</button>
+          <button onclick="document.getElementById('q-ans-el').textContent='Noto‘g‘ri. Qarshilik ortishi tok oqishini qiyinlashtiradi.'; document.getElementById('q-ans-el').className='text-xs text-rose-400';" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">2 marta ortadi</button>
+          <button onclick="document.getElementById('q-ans-el').textContent='Noto‘g‘ri. Tok kuchi qarshilikka teskari bog‘liq.'; document.getElementById('q-ans-el').className='text-xs text-rose-400';" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">O‘zgarmaydi</button>
+        </div>
+        <p id="q-ans-el" class="text-xs text-slate-400 min-h-[16px]"></p>
+      </div>
+
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
