@@ -3,237 +3,700 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mexanika — GenAl (Generation Alpha) Virtual Laboratoriyasi</title>
+  <title>Mexanika — 30 ta Virtual Tajriba | GenAl</title>
+  <link rel="icon" href="data:," />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .lab-shell {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .lab-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+    .exp-item {
+      width: 100%;
+      text-align: left;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .exp-item:hover {
+      border-color: #38bdf8;
+      transform: translateY(-1px);
+    }
+    .exp-item.active {
+      border-color: #0284c7;
+      background: rgba(2, 132, 199, 0.14);
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+    .formula-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(15, 23, 42, 0.75);
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      font-size: 15px;
+    }
+  </style>
 </head>
-<body data-page="mechanics" class="min-h-screen flex flex-col">
-
-  <!-- Yuqori navigatsiya paneli -->
-  <header class="bg-slate-950/95 border-b border-slate-800 sticky top-0 z-30 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg shadow-sky-500/20">
-          GA
-        </div>
-        <div>
-          <span class="font-extrabold text-xl text-white">GenAl</span>
-          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 ml-1">Generation Alpha</span>
-          <p class="text-[11px] text-slate-400">01-Bo‘lim • Kinematika va Dinamika Laboratoriyasi</p>
-        </div>
+<body class="min-h-screen antialiased">
+  <header class="border-b border-slate-700/40 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3 font-bold text-lg">
+        <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-sm">GA</span>
+        <span>GenAl — Mexanika Laboratoriyasi (30 ta tajriba)</span>
       </a>
-
-      <nav class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800 overflow-x-auto no-scrollbar text-xs">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Bosh sahifa</a>
-        <a href="mexanika.html" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold whitespace-nowrap">Mexanika</a>
-        <a href="molekulyar.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Molekulyar & Termo</a>
-        <a href="elektr.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Elektr & Magnetizm</a>
-        <a href="optika.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Optika</a>
-        <a href="atom.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Atom & Yadro</a>
-        <a href="formulalar.html" class="px-3 py-1.5 rounded-lg text-amber-400 hover:bg-slate-800 font-semibold whitespace-nowrap transition">📘 Formulalar</a>
-        <a href="biz-haqimizda.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Biz haqimizda</a>
+      <nav class="flex flex-wrap items-center gap-2 text-sm">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Bosh sahifa</a>
+        <a href="mexanika.html" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white">Mexanika</a>
+        <a href="molekulyar.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Molekulyar</a>
+        <a href="elektr.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Elektr</a>
+        <a href="optika.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Optika</a>
+        <a href="atom.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Atom</a>
+        <a href="formulalar.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Formulalar</a>
+        <a href="biz-haqimizda.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Biz haqimizda</a>
       </nav>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <section class="mb-6">
+      <h1 class="text-2xl md:text-3xl font-bold mb-2">Mexanika bo‘yicha 30 ta interaktiv tajriba</h1>
+      <p class="opacity-85 max-w-3xl">
+        Chap ro‘yxatdan 1 dan 30 gacha bo‘lgan tajribani tanlang, kirish qiymatlarini o‘zgartiring va fizik kattalikni real vaqtda hisoblang.
+      </p>
+    </section>
 
-    <!-- Chap tomon: Simulyatsiya + Batafsil Nazariya -->
-    <div class="lg:col-span-8 space-y-6">
+    <section class="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Tajriba yoki formula bo‘yicha qidirish..."
+        class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-500/40 bg-transparent text-sm outline-none focus:border-sky-500"
+      />
+    </section>
 
-      <!-- Interaktiv Canvas Simulyator -->
-      <div class="relative bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
-        <div id="live-stats" class="absolute top-3 left-3 right-3 flex flex-wrap gap-2 pointer-events-none z-10"></div>
-        <canvas id="simCanvas" class="w-full h-[440px] block"></canvas>
+    <div class="lab-shell">
+      <aside class="rounded-2xl border border-slate-500/30 p-3 max-h-[75vh] overflow-y-auto">
+        <div id="experimentList" class="space-y-2"></div>
+      </aside>
 
-        <div class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="fireProjectile()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-lg shadow-emerald-500/20">
-              🚀 Snaryadni otish
-            </button>
-            <button id="btn-pause" onclick="togglePause()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition">
-              ⏸ Pauza
-            </button>
-            <button onclick="mechState.projectiles = []" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-400 font-medium text-xs transition">
-              ↺ Trayektoriyani tozalash
-            </button>
-          </div>
-          <span class="text-xs text-slate-400">Parametrlarni o‘zgartirib, nishonga tegishini tekshiring</span>
-        </div>
-      </div>
-
-      <!-- To'liq va chuqur nazariy qism -->
-      <article class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
-        <div class="border-b border-slate-800 pb-4">
-          <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">Nazariy asoslar</span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
-            1. Mexanika: Gorizontga burchak ostida otilgan jism harakati
-          </h1>
+      <section id="workspace" class="rounded-2xl border border-slate-500/30 p-5 md:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="expBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/15 text-sky-400"></span>
+          <span id="expNumber" class="text-xs opacity-70"></span>
         </div>
 
-        <p class="text-sm text-slate-300 leading-relaxed">
-          <strong>Mexanika</strong> — jismlarning fazodagi vaziyatining vaqt o‘tishi bilan o‘zgarishini (mexanik harakat) hamda bu harakatga sabab bo‘luvchi o‘zaro ta’sirlarni o‘rganuvchi fundamental fizika bo‘limidir. Klassik mexanika <strong>kinematika</strong> (harakatni geometrik va vaqtinchalik xususiyatlarini kuchlarni tahlil qilmasdan tavsiflaydi), <strong>dinamika</strong> (kuch, massa va harakat qonunlarini o‘rganadi) hamda <strong>statika</strong> (jismlarning muvozanat shartlarini tadqiq etadi) qismlaridan tashkil topadi.
-        </p>
+        <h2 id="expTitle" class="text-xl md:text-2xl font-bold mb-2"></h2>
+        <p id="expDesc" class="opacity-85 text-sm md:text-base mb-4"></p>
 
-        <div class="space-y-2.5">
-          <h2 class="text-base sm:text-lg font-bold text-sky-400">Harakatning superpozitsiya prinsipi va traektoriya shakli</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Havo qarshiligi inobatga olinmagan ideal muhitda (vakuumda yoki yengil snaryad uchun taxminiy holda) gorizontga nisbatan <strong>α</strong> burchak ostida <strong>v₀</strong> boshlang‘ich tezlik bilan otilgan jismga faqat vertikal pastga yo‘nalgan og‘irlik kuchi <strong>F_og‘ = m·g</strong> ta’sir etadi. Nyutonning ikkinchi qonuniga binoan, jism faqat vertikal yo‘nalishda <strong>g</strong> tezlanishga ega bo‘ladi.
-          </p>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Shu bois burchak ostida otilgan jismning murakkab parabolik harakatini ikkita o‘zaro perpendikulyar (mustaqil) yo‘nalishdagi harakatlar yig‘indisi sifatida qarash mumkin:
-          </p>
+        <div class="mb-5">
+          <div class="text-xs uppercase tracking-wider opacity-70 mb-1.5">Asosiy formula</div>
+          <div id="expFormula" class="formula-box"></div>
         </div>
 
-        <ul class="list-disc list-inside text-sm text-slate-300 space-y-2 bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
-          <li>
-            <strong>Gorizontal (OX) o‘q bo‘ylab harakat:</strong> Gorizontal yo‘nalishda kuchning proyeksiyasi nolga teng (Fₓ = 0, aₓ = 0). Demak, tezlikning gorizontal tashkil etuvchisi harakat davomida o‘zgarmas qoladi: <code class="text-sky-300">vₓ = v₀ · cos(α)</code>. Vaqt <strong>t</strong> o‘tganda jismning gorizontal koordinatasi <code class="text-sky-300">x(t) = v₀ · cos(α) · t</code> formula bilan aniqlanadi.
-          </li>
-          <li>
-            <strong>Vertikal (OY) o‘q bo‘ylab harakat:</strong> Vertikal yo‘nalishda jismga erkin tushish tezlanishi <strong>g</strong> ta’sir qiladi (yuqoriga yo‘nalish musbat olinsa, aᵧ = -g). Ixtiyoriy <strong>t</strong> paytdagi vertikal tezlik <code class="text-amber-300">vᵧ(t) = v₀ · sin(α) - g · t</code>, balandlik esa <code class="text-amber-300">y(t) = v₀ · sin(α) · t - ½ · g · t²</code> ko‘rinishida ifodalanadi.
-          </li>
-          <li>
-            <strong>Harakatning eng yuqori nuqtasi:</strong> Jism ko‘tarilishdan tushishga o‘tadigan eng yuqori nuqtada vertikal tezlik nolga tenglashadi (vᵧ = 0). Bu paytga ketgan vaqt <code class="text-emerald-300">t_ko't = (v₀ · sin(α)) / g</code> ga teng bo‘ladi. Agar boshlang‘ich va oxirgi sath bir xil gorizontal chiziqda yotsa, tushish vaqti ham shunga teng bo‘lib, to‘liq uchish vaqti ikki hissa ortadi.
-          </li>
-          <li>
-            <strong>Eng katta uchish uzoqligi sharti:</strong> <code class="text-sky-300">L = (v₀² · sin(2α)) / g</code> formulasidan ko‘rinadiki, berilgan <strong>v₀</strong> va <strong>g</strong> qiymatlarida <strong>sin(2α)</strong> eng katta qiymati (ya’ni 1) ga erishganda masofa maksimal bo‘ladi. Bu <strong>2α = 90°</strong>, ya’ni <strong>α = 45°</strong> da yuz beradi. Shuningdek, yig‘indisi 90° ga teng bo‘lgan burchaklar (masalan, 30° va 60°) bir xil uchish uzoqligini beradi.
-          </li>
-        </ul>
+        <div id="inputsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5"></div>
 
-        <!-- Asosiy formulalar kartochkalari -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-sky-300">
-          <div class="formula-pill">
-            L = (v₀² · sin(2α)) / g
-            <div class="text-slate-400 text-[11px] font-sans mt-1">Gorizontal uchish uzoqligi (m)</div>
-          </div>
-          <div class="formula-pill">
-            H_max = (v₀² · sin²α) / (2g)
-            <div class="text-slate-400 text-[11px] font-sans mt-1">Maksimal ko‘tarilish balandligi (m)</div>
-          </div>
-          <div class="formula-pill">
-            T_uch = (2 · v₀ · sinα) / g
-            <div class="text-slate-400 text-[11px] font-sans mt-1">To‘liq parvoz vaqti (s)</div>
-          </div>
-        </div>
-      </article>
-
-    </div>
-
-    <!-- O'ng panel: Parametrlar + Mini-Kalkulyator + Nazorat savoli -->
-    <aside class="lg:col-span-4 space-y-5">
-
-      <!-- Tajriba parametrlari -->
-      <div class="glass-card rounded-2xl p-5 space-y-4">
-        <h2 class="text-sm font-bold text-white flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-          Tajriba parametrlari
-        </h2>
-
-        <div>
-          <div class="flex justify-between text-xs mb-1">
-            <span class="text-slate-300">Boshlang‘ich tezlik (v₀)</span>
-            <strong class="text-sky-400" id="lbl-v0">28 m/s</strong>
-          </div>
-          <input type="range" min="10" max="42" value="28" class="w-full"
-            oninput="mechState.v0=+this.value; document.getElementById('lbl-v0').textContent=this.value+' m/s';">
-        </div>
-
-        <div>
-          <div class="flex justify-between text-xs mb-1">
-            <span class="text-slate-300">Otish burchagi (α)</span>
-            <strong class="text-sky-400" id="lbl-ang">45°</strong>
-          </div>
-          <input type="range" min="15" max="80" value="45" class="w-full"
-            oninput="mechState.angle=+this.value; document.getElementById('lbl-ang').textContent=this.value+'°';">
-        </div>
-
-        <div>
-          <div class="flex justify-between text-xs mb-1">
-            <span class="text-slate-300">Nishon masofasi (X_nishon)</span>
-            <strong class="text-rose-400" id="lbl-tar">80 m</strong>
-          </div>
-          <input type="range" min="25" max="115" value="80" class="w-full"
-            oninput="mechState.targetX=+this.value; document.getElementById('lbl-tar').textContent=this.value+' m';">
-        </div>
-      </div>
-
-      <!-- Mini-Kalkulyator -->
-      <div class="glass-card rounded-2xl p-5 border-sky-500/40 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-white">🧮 GenAl Mini-Kalkulyator</h2>
-          <div class="flex bg-slate-800 p-0.5 rounded-lg text-[11px]">
-            <button id="calc-mode-phys" onclick="switchCalcMode('physics')" class="px-2.5 py-1 rounded-md bg-sky-500 text-slate-950 font-bold">Formula</button>
-            <button id="calc-mode-std" onclick="switchCalcMode('standard')" class="px-2.5 py-1 rounded-md text-slate-300">Oddiy</button>
-          </div>
-        </div>
-
-        <!-- Formula kalkulyatori -->
-        <div id="calc-physics-box" class="space-y-2.5 text-xs">
-          <p class="text-slate-400">Uchish uzoqligi (L), Balandlik (H) va Vaqt (T):</p>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">Tezlik v₀ (m/s)</label>
-              <input id="c-v0" type="number" value="28" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
-            </div>
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">Burchak α (°)</label>
-              <input id="c-ang" type="number" value="45" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
-            </div>
-          </div>
-          <button onclick="const v=+document.getElementById('c-v0').value, a=+document.getElementById('c-ang').value*Math.PI/180, g=9.81; const L=(v*v*Math.sin(2*a))/g; const H=(v*v*Math.pow(Math.sin(a),2))/(2*g); const T=(2*v*Math.sin(a))/g; document.getElementById('c-out').innerHTML='L = '+L.toFixed(2)+' m &nbsp;|&nbsp; H = '+H.toFixed(2)+' m<br><span class=\'text-sky-400\'>To‘liq uchish vaqti: T = '+T.toFixed(2)+' s</span>';"
-            class="w-full py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition">
-            Hisoblash (g = 9.81 m/s²)
+        <div class="flex flex-wrap gap-3 mb-6">
+          <button
+            id="calcBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-medium text-sm cursor-pointer"
+          >
+            Hisoblash
           </button>
-          <div id="c-out" class="bg-slate-950 p-2.5 rounded-lg text-center font-mono text-emerald-400 font-bold leading-relaxed">
-            L = 79.92 m &nbsp;|&nbsp; H = 19.98 m<br>
-            <span class="text-sky-400">To‘liq uchish vaqti: T = 4.04 s</span>
-          </div>
+          <button
+            id="resetBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl border border-slate-500/40 hover:border-sky-500 text-sm cursor-pointer"
+          >
+            Standart qiymatlar
+          </button>
         </div>
 
-        <!-- Oddiy kalkulyator -->
-        <div id="calc-standard-box" class="hidden space-y-2">
-          <input id="std-calc-display" type="text" readonly value="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-right font-mono text-sky-400 font-bold" />
-          <div class="grid grid-cols-4 gap-1 text-xs font-bold">
-            <button onclick="stdCalcInput('C')" class="p-2 rounded bg-rose-500/20 text-rose-400">C</button>
-            <button onclick="stdCalcInput('(')" class="p-2 rounded bg-slate-800">(</button>
-            <button onclick="stdCalcInput(')')" class="p-2 rounded bg-slate-800">)</button>
-            <button onclick="stdCalcInput('/')" class="p-2 rounded bg-sky-500/20 text-sky-400">÷</button>
-            <button onclick="stdCalcInput('7')" class="p-2 rounded bg-slate-800">7</button>
-            <button onclick="stdCalcInput('8')" class="p-2 rounded bg-slate-800">8</button>
-            <button onclick="stdCalcInput('9')" class="p-2 rounded bg-slate-800">9</button>
-            <button onclick="stdCalcInput('*')" class="p-2 rounded bg-sky-500/20 text-sky-400">×</button>
-            <button onclick="stdCalcInput('4')" class="p-2 rounded bg-slate-800">4</button>
-            <button onclick="stdCalcInput('5')" class="p-2 rounded bg-slate-800">5</button>
-            <button onclick="stdCalcInput('6')" class="p-2 rounded bg-slate-800">6</button>
-            <button onclick="stdCalcInput('-')" class="p-2 rounded bg-sky-500/20 text-sky-400">−</button>
-            <button onclick="stdCalcInput('1')" class="p-2 rounded bg-slate-800">1</button>
-            <button onclick="stdCalcInput('2')" class="p-2 rounded bg-slate-800">2</button>
-            <button onclick="stdCalcInput('3')" class="p-2 rounded bg-slate-800">3</button>
-            <button onclick="stdCalcInput('+')" class="p-2 rounded bg-sky-500/20 text-sky-400">+</button>
-            <button onclick="stdCalcInput('0')" class="col-span-2 p-2 rounded bg-slate-800">0</button>
-            <button onclick="stdCalcInput('.')" class="p-2 rounded bg-slate-800">.</button>
-            <button onclick="stdCalcInput('=')" class="p-2 rounded bg-emerald-500 text-slate-950">=</button>
-          </div>
+        <div id="resultCard" class="rounded-2xl border border-sky-500/40 bg-sky-500/10 p-4 md:p-5">
+          <div class="text-xs uppercase tracking-wider opacity-75 mb-1">Hisoblangan natija</div>
+          <div id="resultMain" class="text-2xl font-bold text-sky-400 mb-2"></div>
+          <div id="resultSteps" class="text-sm opacity-90 space-y-1"></div>
         </div>
-      </div>
-
-      <!-- Mustaqil tekshiruv savoli -->
-      <div class="glass-card rounded-2xl p-5 space-y-3">
-        <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">🧠 Bilimni tekshirish</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Jism eng yuqori ko‘tarilish nuqtasiga yetgan paytda uning vertikal tezligi (vᵧ) nechaga teng bo‘ladi?
-        </p>
-        <div class="grid grid-cols-3 gap-2 text-xs">
-          <button onclick="document.getElementById('q-ans-m').textContent='To‘g‘ri! Eng yuqori nuqtada vertikal tezlik 0 ga tenglashadi.'; document.getElementById('q-ans-m').className='text-xs text-emerald-400 font-semibold';" class="py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/40 border border-slate-700">0 m/s</button>
-          <button onclick="document.getElementById('q-ans-m').textContent='Noto‘g‘ri. Maksimal tezlik boshlang‘ich paytda yoki yerga tushishda bo‘ladi.'; document.getElementById('q-ans-m').className='text-xs text-rose-400';" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">v₀ ga teng</button>
-          <button onclick="document.getElementById('q-ans-m').textContent='Noto‘g‘ri. g — tezlanish birligi, tezlik emas.'; document.getElementById('q-ans-m').className='text-xs text-rose-400';" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">g ga teng</button>
-        </div>
-        <p id="q-ans-m" class="text-xs text-slate-400 min-h-[16px]"></p>
-      </div>
-
-    </aside>
+      </section>
+    </div>
   </main>
 
   <script src="app.js"></script>
+  <script>
+    const G = 9.81;
+    const BIG_G = 6.6743e-11;
+
+    const experiments = [
+      // 1. KINEMATIKA (1-6)
+      {
+        id: 1, category: "Kinematika", title: "Tekis to‘g‘ri chiziqli harakatda yo‘l",
+        formula: "s = v · t",
+        description: "O‘zgarmas tezlik bilan harakatlanayotgan jismning ma’lum vaqt ichida bosib o‘tgan yo‘lini hisoblash.",
+        inputs: [
+          { key: "v", label: "Tezlik v (m/s)", value: 15, step: 0.1 },
+          { key: "t", label: "Vaqt t (s)", value: 12, step: 0.1 }
+        ],
+        calc: ({ v, t }) => {
+          const s = v * t;
+          return { main: `s = ${s.toFixed(3)} m`, steps: [`s = ${v} × ${t} = ${s.toFixed(3)} m`] };
+        }
+      },
+      {
+        id: 2, category: "Kinematika", title: "Tekis tezlanuvchan harakatda tezlik",
+        formula: "v = v₀ + a · t",
+        description: "Boshlang‘ich tezlik va o‘zgarmas tezlanish berilganda t vaqt oxiridagi tezlikni topish.",
+        inputs: [
+          { key: "v0", label: "Boshlang‘ich tezlik v₀ (m/s)", value: 4, step: 0.1 },
+          { key: "a", label: "Tezlanish a (m/s²)", value: 2.5, step: 0.1 },
+          { key: "t", label: "Vaqt t (s)", value: 6, step: 0.1 }
+        ],
+        calc: ({ v0, a, t }) => {
+          const v = v0 + a * t;
+          return { main: `v = ${v.toFixed(3)} m/s`, steps: [`v = ${v0} + (${a} × ${t}) = ${v.toFixed(3)} m/s`] };
+        }
+      },
+      {
+        id: 3, category: "Kinematika", title: "Tekis tezlanuvchan harakatda ko‘chish",
+        formula: "s = v₀·t + (a·t²) / 2",
+        description: "Tekis tezlanuvchan harakatlanuvchi jismning t vaqt davomidagi ko‘chishini hisoblash.",
+        inputs: [
+          { key: "v0", label: "Boshlang‘ich tezlik v₀ (m/s)", value: 5, step: 0.1 },
+          { key: "a", label: "Tezlanish a (m/s²)", value: 3, step: 0.1 },
+          { key: "t", label: "Vaqt t (s)", value: 4, step: 0.1 }
+        ],
+        calc: ({ v0, a, t }) => {
+          const s = v0 * t + 0.5 * a * t * t;
+          return { main: `s = ${s.toFixed(3)} m`, steps: [`s = ${v0}×${t} + 0.5×${a}×${t}² = ${s.toFixed(3)} m`] };
+        }
+      },
+      {
+        id: 4, category: "Kinematika", title: "Erkin tushish balandligi va tezligi",
+        formula: "h = (g · t²) / 2,   v = g · t",
+        description: "Boshlang‘ich tezliksiz erkin tushayotgan jism tushgan balandlik va yerga urilish tezligi.",
+        inputs: [
+          { key: "t", label: "Tushish vaqti t (s)", value: 3, step: 0.1 },
+          { key: "g", label: "Erkin tushish tezlanishi g (m/s²)", value: G, step: 0.01 }
+        ],
+        calc: ({ t, g }) => {
+          const h = 0.5 * g * t * t;
+          const v = g * t;
+          return { main: `h = ${h.toFixed(3)} m`, steps: [`h = 0.5 × ${g} × ${t}² = ${h.toFixed(3)} m`, `v = ${g} × ${t} = ${v.toFixed(3)} m/s`] };
+        }
+      },
+      {
+        id: 5, category: "Kinematika", title: "Burchak ostida otilgan jism parvoz uzoqligi",
+        formula: "R = (v₀² · sin(2α)) / g",
+        description: "Gorizontga α burchak ostida v₀ tezlik bilan otilgan jismning maksimal gorizontal masofasi.",
+        inputs: [
+          { key: "v0", label: "Boshlang‘ich tezlik v₀ (m/s)", value: 20, step: 0.5 },
+          { key: "deg", label: "Otilish burchagi α (gradus)", value: 45, step: 1 },
+          { key: "g", label: "Erkin tushish tezlanishi g (m/s²)", value: G, step: 0.01 }
+        ],
+        calc: ({ v0, deg, g }) => {
+          const rad = (deg * Math.PI) / 180;
+          const R = (v0 * v0 * Math.sin(2 * rad)) / g;
+          const hMax = (v0 * v0 * Math.pow(Math.sin(rad), 2)) / (2 * g);
+          return { main: `R = ${R.toFixed(3)} m`, steps: [`sin(2×${deg}°) = ${Math.sin(2 * rad).toFixed(4)}`, `R = ${R.toFixed(3)} m`, `Maksimal balandlik H_max = ${hMax.toFixed(3)} m`] };
+        }
+      },
+      {
+        id: 6, category: "Kinematika", title: "Aylanma harakatda chiziqli tezlik",
+        formula: "v = ω · r",
+        description: "Aylana bo‘ylab harakatlanayotgan nuqtaning burchak tezligi va radiusi bo‘yicha chiziqli tezligi.",
+        inputs: [
+          { key: "w", label: "Burchak tezlik ω (rad/s)", value: 6, step: 0.1 },
+          { key: "r", label: "Radius r (m)", value: 0.5, step: 0.05 }
+        ],
+        calc: ({ w, r }) => {
+          const v = w * r;
+          return { main: `v = ${v.toFixed(3)} m/s`, steps: [`v = ${w} × ${r} = ${v.toFixed(3)} m/s`] };
+        }
+      },
+
+      // 2. DINAMIKA (7-12)
+      {
+        id: 7, category: "Dinamika", title: "Nyutonning II qonuni",
+        formula: "F = m · a",
+        description: "Jismga ta’sir etuvchi teng ta’sir etuvchi kuch, massa va tezlanish orasidagi bog‘lanish.",
+        inputs: [
+          { key: "m", label: "Massa m (kg)", value: 8, step: 0.1 },
+          { key: "a", label: "Tezlanish a (m/s²)", value: 3.5, step: 0.1 }
+        ],
+        calc: ({ m, a }) => {
+          const F = m * a;
+          return { main: `F = ${F.toFixed(3)} N`, steps: [`F = ${m} × ${a} = ${F.toFixed(3)} N`] };
+        }
+      },
+      {
+        id: 8, category: "Dinamika", title: "Og‘irlik kuchi",
+        formula: "P = m · g",
+        description: "Yerning tortishish kuchi ta’sirida jismning og‘irlik kuchini hisoblash.",
+        inputs: [
+          { key: "m", label: "Massa m (kg)", value: 12, step: 0.1 },
+          { key: "g", label: "Erkin tushish tezlanishi g (m/s²)", value: G, step: 0.01 }
+        ],
+        calc: ({ m, g }) => {
+          const P = m * g;
+          return { main: `P = ${P.toFixed(3)} N`, steps: [`P = ${m} × ${g} = ${P.toFixed(3)} N`] };
+        }
+      },
+      {
+        id: 9, category: "Dinamika", title: "Sirpanish ishqalanish kuchi",
+        formula: "F_ishq = μ · N",
+        description: "Ishqalanish koeffitsiyenti va tayanchning reaksiya kuchi bo‘yicha ishqalanish kuchini topish.",
+        inputs: [
+          { key: "mu", label: "Ishqalanish koeffitsiyenti μ", value: 0.25, step: 0.01 },
+          { key: "N", label: "Reaksiya kuchi N (N)", value: 100, step: 1 }
+        ],
+        calc: ({ mu, N }) => {
+          const f = mu * N;
+          return { main: `F_ishq = ${f.toFixed(3)} N`, steps: [`F_ishq = ${mu} × ${N} = ${f.toFixed(3)} N`] };
+        }
+      },
+      {
+        id: 10, category: "Dinamika", title: "Butun olam tortishish kuchi",
+        formula: "F = G · (m₁ · m₂) / r²",
+        description: "Ikki moddiy nuqta yoki sharsimon jism orasidagi gravitatsion tortishish kuchi.",
+        inputs: [
+          { key: "m1", label: "Birinchi massa m₁ (kg)", value: 500, step: 10 },
+          { key: "m2", label: "Ikkinchi massa m₂ (kg)", value: 800, step: 10 },
+          { key: "r", label: "Masofa r (m)", value: 10, step: 0.5 }
+        ],
+        calc: ({ m1, m2, r }) => {
+          const F = (BIG_G * m1 * m2) / (r * r);
+          return { main: `F = ${F.toExponential(3)} N`, steps: [`G ≈ 6.674×10⁻¹¹ N·m²/kg²`, `F = (6.674×10⁻¹¹ × ${m1} × ${m2}) / ${r}² = ${F.toExponential(3)} N`] };
+        }
+      },
+      {
+        id: 11, category: "Dinamika", title: "Markazga intilma tezlanish",
+        formula: "a_n = v² / r",
+        description: "Aylana bo‘ylab tekis harakatlanayotgan jismning markazga intilma tezlanishini hisoblash.",
+        inputs: [
+          { key: "v", label: "Chiziqli tezlik v (m/s)", value: 12, step: 0.2 },
+          { key: "r", label: "Radius r (m)", value: 4, step: 0.1 }
+        ],
+        calc: ({ v, r }) => {
+          const an = (v * v) / r;
+          return { main: `a_n = ${an.toFixed(3)} m/s²`, steps: [`a_n = ${v}² / ${r} = ${an.toFixed(3)} m/s²`] };
+        }
+      },
+      {
+        id: 12, category: "Dinamika", title: "Gorizontal sirtda ishqalanishli harakat tezlanishi",
+        formula: "a = (F - μ·m·g) / m",
+        description: "Gorizontal tortuvchi kuch va ishqalanish kuchi ta’siridagi jism tezlanishi.",
+        inputs: [
+          { key: "F", label: "Tortuvchi kuch F (N)", value: 60, step: 1 },
+          { key: "m", label: "Massa m (kg)", value: 10, step: 0.5 },
+          { key: "mu", label: "Ishqalanish koeffitsiyenti μ", value: 0.2, step: 0.01 }
+        ],
+        calc: ({ F, m, mu }) => {
+          const fIshq = mu * m * G;
+          const a = (F - fIshq) / m;
+          return { main: `a = ${a.toFixed(3)} m/s²`, steps: [`F_ishq = ${mu} × ${m} × ${G} = ${fIshq.toFixed(2)} N`, `a = (${F} - ${fIshq.toFixed(2)}) / ${m} = ${a.toFixed(3)} m/s²`] };
+        }
+      },
+
+      // 3. STATIKA VA GIDROSTATIKA (13-18)
+      {
+        id: 13, category: "Statika va gidrostatika", title: "Kuch momenti",
+        formula: "M = F · d",
+        description: "Kuch va uning aylanish o‘qigacha bo‘lgan yelkasi ko‘paytmasi.",
+        inputs: [
+          { key: "F", label: "Kuch F (N)", value: 45, step: 0.5 },
+          { key: "d", label: "Yelka d (m)", value: 0.8, step: 0.05 }
+        ],
+        calc: ({ F, d }) => {
+          const M = F * d;
+          return { main: `M = ${M.toFixed(3)} N·m`, steps: [`M = ${F} × ${d} = ${M.toFixed(3)} N·m`] };
+        }
+      },
+      {
+        id: 14, category: "Statika va gidrostatika", title: "Richag muvozanati (kuchni topish)",
+        formula: "F₂ = (F₁ · l₁) / l₂",
+        description: "Muvozanatdagi richagning ikkinchi yelkasiga ta’sir etuvchi kuchni aniqlash.",
+        inputs: [
+          { key: "F1", label: "Birinchi kuch F₁ (N)", value: 30, step: 1 },
+          { key: "l1", label: "Birinchi yelka l₁ (m)", value: 0.6, step: 0.05 },
+          { key: "l2", label: "Ikkinchi yelka l₂ (m)", value: 0.3, step: 0.05 }
+        ],
+        calc: ({ F1, l1, l2 }) => {
+          const F2 = (F1 * l1) / l2;
+          return { main: `F₂ = ${F2.toFixed(3)} N`, steps: [`F₂ = (${F1} × ${l1}) / ${l2} = ${F2.toFixed(3)} N`] };
+        }
+      },
+      {
+        id: 15, category: "Statika va gidrostatika", title: "Qattiq jism bosimi",
+        formula: "p = F / S",
+        description: "Yuzaga tik ta’sir etuvchi kuchning tayanch yuzasiga nisbati.",
+        inputs: [
+          { key: "F", label: "Kuch F (N)", value: 500, step: 5 },
+          { key: "S", label: "Yuza S (m²)", value: 0.25, step: 0.01 }
+        ],
+        calc: ({ F, S }) => {
+          const p = F / S;
+          return { main: `p = ${p.toFixed(2)} Pa`, steps: [`p = ${F} / ${S} = ${p.toFixed(2)} Pa (${(p / 1000).toFixed(2)} kPa)`] };
+        }
+      },
+      {
+        id: 16, category: "Statika va gidrostatika", title: "Gidrostatik bosim",
+        formula: "p = ρ · g · h",
+        description: "Suyuqlik ustuni chuqurligidagi bosimni hisoblash.",
+        inputs: [
+          { key: "rho", label: "Suyuqlik zichligi ρ (kg/m³)", value: 1000, step: 10 },
+          { key: "h", label: "Chuqurlik h (m)", value: 5, step: 0.1 }
+        ],
+        calc: ({ rho, h }) => {
+          const p = rho * G * h;
+          return { main: `p = ${p.toFixed(1)} Pa`, steps: [`p = ${rho} × ${G} × ${h} = ${p.toFixed(1)} Pa (${(p / 1000).toFixed(2)} kPa)`] };
+        }
+      },
+      {
+        id: 17, category: "Statika va gidrostatika", title: "Arximed kuchi",
+        formula: "F_A = ρ · g · V",
+        description: "Suyuqlikka botirilgan jismni itarib chiqaruvchi kuch.",
+        inputs: [
+          { key: "rho", label: "Suyuqlik zichligi ρ (kg/m³)", value: 1000, step: 10 },
+          { key: "V", label: "Botgan qism hajmi V (m³)", value: 0.02, step: 0.001 }
+        ],
+        calc: ({ rho, V }) => {
+          const FA = rho * G * V;
+          return { main: `F_A = ${FA.toFixed(3)} N`, steps: [`F_A = ${rho} × ${G} × ${V} = ${FA.toFixed(3)} N`] };
+        }
+      },
+      {
+        id: 18, category: "Statika va gidrostatika", title: "Suyuqlikdagi jismning ko‘rinmas og‘irligi",
+        formula: "P_suy = m·g - F_A",
+        description: "Suyuqlik ichida turgan jismning og‘irligi Arximed kuchiga kamayadi.",
+        inputs: [
+          { key: "m", label: "Jism massasi m (kg)", value: 15, step: 0.5 },
+          { key: "FA", label: "Arximed kuchi F_A (N)", value: 50, step: 1 }
+        ],
+        calc: ({ m, FA }) => {
+          const P0 = m * G;
+          const Psuy = P0 - FA;
+          return { main: `P_suy = ${Psuy.toFixed(2)} N`, steps: [`Havodagi og‘irlik P₀ = ${P0.toFixed(2)} N`, `P_suy = ${P0.toFixed(2)} - ${FA} = ${Psuy.toFixed(2)} N`] };
+        }
+      },
+
+      // 4. ISH, QUVVAT VA ENERGIYA (19-24)
+      {
+        id: 19, category: "Ish, quvvat va energiya", title: "Mexanik ish",
+        formula: "A = F · s · cos(α)",
+        description: "Kuch, ko‘chish va ular orasidagi burchak bo‘yicha bajarilgan mexanik ish.",
+        inputs: [
+          { key: "F", label: "Kuch F (N)", value: 80, step: 1 },
+          { key: "s", label: "Ko‘chish s (m)", value: 10, step: 0.5 },
+          { key: "deg", label: "Kuch va ko‘chish burchagi α (°)", value: 0, step: 5 }
+        ],
+        calc: ({ F, s, deg }) => {
+          const cosA = Math.cos((deg * Math.PI) / 180);
+          const A = F * s * cosA;
+          return { main: `A = ${A.toFixed(2)} J`, steps: [`cos(${deg}°) = ${cosA.toFixed(4)}`, `A = ${F} × ${s} × ${cosA.toFixed(4)} = ${A.toFixed(2)} J`] };
+        }
+      },
+      {
+        id: 20, category: "Ish, quvvat va energiya", title: "Mexanik quvvat",
+        formula: "N = A / t",
+        description: "Bajarilgan ishning shu ish bajarilgan vaqtga nisbati.",
+        inputs: [
+          { key: "A", label: "Ish A (J)", value: 2400, step: 50 },
+          { key: "t", label: "Vaqt t (s)", value: 12, step: 0.5 }
+        ],
+        calc: ({ A, t }) => {
+          const N = A / t;
+          return { main: `N = ${N.toFixed(2)} W`, steps: [`N = ${A} / ${t} = ${N.toFixed(2)} W (${(N / 1000).toFixed(3)} kW)`] };
+        }
+      },
+      {
+        id: 21, category: "Ish, quvvat va energiya", title: "Kinetik energiya",
+        formula: "E_k = (m · v²) / 2",
+        description: "Harakatlanayotgan jismning kinetik energiyasini hisoblash.",
+        inputs: [
+          { key: "m", label: "Massa m (kg)", value: 6, step: 0.2 },
+          { key: "v", label: "Tezlik v (m/s)", value: 10, step: 0.5 }
+        ],
+        calc: ({ m, v }) => {
+          const Ek = 0.5 * m * v * v;
+          return { main: `E_k = ${Ek.toFixed(2)} J`, steps: [`E_k = 0.5 × ${m} × ${v}² = ${Ek.toFixed(2)} J`] };
+        }
+      },
+      {
+        id: 22, category: "Ish, quvvat va energiya", title: "Potensial energiya",
+        formula: "E_p = m · g · h",
+        description: "Yer sirtidan h balandlikdagi jismning potensial energiyasi.",
+        inputs: [
+          { key: "m", label: "Massa m (kg)", value: 5, step: 0.2 },
+          { key: "h", label: "Balandlik h (m)", value: 8, step: 0.2 }
+        ],
+        calc: ({ m, h }) => {
+          const Ep = m * G * h;
+          return { main: `E_p = ${Ep.toFixed(2)} J`, steps: [`E_p = ${m} × ${G} × ${h} = ${Ep.toFixed(2)} J`] };
+        }
+      },
+      {
+        id: 23, category: "Ish, quvvat va energiya", title: "Prujina elastiklik potensial energiyasi",
+        formula: "E_pr = (k · x²) / 2",
+        description: "Bikrligi k bo‘lgan prujinaning x deformatsiyasidagi potensial energiyasi.",
+        inputs: [
+          { key: "k", label: "Prujina bikrligi k (N/m)", value: 400, step: 10 },
+          { key: "x", label: "Deformatsiya x (m)", value: 0.15, step: 0.01 }
+        ],
+        calc: ({ k, x }) => {
+          const Epr = 0.5 * k * x * x;
+          return { main: `E_pr = ${Epr.toFixed(3)} J`, steps: [`E_pr = 0.5 × ${k} × ${x}² = ${Epr.toFixed(3)} J`] };
+        }
+      },
+      {
+        id: 24, category: "Ish, quvvat va energiya", title: "Foydali ish koeffitsiyenti (FIK)",
+        formula: "η = (A_f / A_t) · 100%",
+        description: "Foydali ishning to‘liq sarflangan ishga foiz nisbati.",
+        inputs: [
+          { key: "Af", label: "Foydali ish A_f (J)", value: 900, step: 10 },
+          { key: "At", label: "To‘liq ish A_t (J)", value: 1200, step: 10 }
+        ],
+        calc: ({ Af, At }) => {
+          const eta = (Af / At) * 100;
+          return { main: `η = ${eta.toFixed(1)} %`, steps: [`η = (${Af} / ${At}) × 100% = ${eta.toFixed(1)} %`] };
+        }
+      },
+
+      // 5. IMPULS VA TEBRANISHLAR (25-30)
+      {
+        id: 25, category: "Impuls va tebranishlar", title: "Jism impulsi",
+        formula: "p = m · v",
+        description: "Jism massasi va tezligi ko‘paytmasi.",
+        inputs: [
+          { key: "m", label: "Massa m (kg)", value: 4, step: 0.1 },
+          { key: "v", label: "Tezlik v (m/s)", value: 12, step: 0.2 }
+        ],
+        calc: ({ m, v }) => {
+          const p = m * v;
+          return { main: `p = ${p.toFixed(2)} kg·m/s`, steps: [`p = ${m} × ${v} = ${p.toFixed(2)} kg·m/s`] };
+        }
+      },
+      {
+        id: 26, category: "Impuls va tebranishlar", title: "Kuch impulsi",
+        formula: "F · Δt = Δp",
+        description: "Kuchning ta’sir vaqtiga ko‘paytmasi (impuls o‘zgarishi).",
+        inputs: [
+          { key: "F", label: "Kuch F (N)", value: 50, step: 1 },
+          { key: "dt", label: "Ta’sir vaqti Δt (s)", value: 0.4, step: 0.05 }
+        ],
+        calc: ({ F, dt }) => {
+          const dp = F * dt;
+          return { main: `Δp = ${dp.toFixed(2)} N·s`, steps: [`Δp = ${F} × ${dt} = ${dp.toFixed(2)} N·s`] };
+        }
+      },
+      {
+        id: 27, category: "Impuls va tebranishlar", title: "Noelastik to‘qnashuv tezligi",
+        formula: "u = (m₁·v₁ + m₂·v₂) / (m₁ + m₂)",
+        description: "Bir o‘q bo‘ylab markaziy noelastik to‘qnashgan ikki jismning birgalikdagi tezligi.",
+        inputs: [
+          { key: "m1", label: "Massa m₁ (kg)", value: 3, step: 0.5 },
+          { key: "v1", label: "Tezlik v₁ (m/s)", value: 8, step: 0.5 },
+          { key: "m2", label: "Massa m₂ (kg)", value: 5, step: 0.5 },
+          { key: "v2", label: "Tezlik v₂ (m/s)", value: 0, step: 0.5 }
+        ],
+        calc: ({ m1, v1, m2, v2 }) => {
+          const u = (m1 * v1 + m2 * v2) / (m1 + m2);
+          return { main: `u = ${u.toFixed(3)} m/s`, steps: [`u = (${m1}×${v1} + ${m2}×${v2}) / (${m1} + ${m2}) = ${u.toFixed(3)} m/s`] };
+        }
+      },
+      {
+        id: 28, category: "Impuls va tebranishlar", title: "Prujinali mayatnik davri",
+        formula: "T = 2π · √(m / k)",
+        description: "Prujinaga osilgan yukning erkin tebranish davri.",
+        inputs: [
+          { key: "m", label: "Massa m (kg)", value: 0.5, step: 0.05 },
+          { key: "k", label: "Bikrlik k (N/m)", value: 200, step: 5 }
+        ],
+        calc: ({ m, k }) => {
+          const T = 2 * Math.PI * Math.sqrt(m / k);
+          return { main: `T = ${T.toFixed(3)} s`, steps: [`T = 2π × √(${m} / ${k}) = ${T.toFixed(3)} s`, `Chastota ν = ${(1 / T).toFixed(3)} Hz`] };
+        }
+      },
+      {
+        id: 29, category: "Impuls va tebranishlar", title: "Matematik mayatnik davri",
+        formula: "T = 2π · √(l / g)",
+        description: "Uzunligi l bo‘lgan ipga osilgan mayatnikning tebranish davri.",
+        inputs: [
+          { key: "l", label: "Ip uzunligi l (m)", value: 1, step: 0.05 },
+          { key: "g", label: "Erkin tushish tezlanishi g (m/s²)", value: G, step: 0.01 }
+        ],
+        calc: ({ l, g }) => {
+          const T = 2 * Math.PI * Math.sqrt(l / g);
+          return { main: `T = ${T.toFixed(3)} s`, steps: [`T = 2π × √(${l} / ${g}) = ${T.toFixed(3)} s`] };
+        }
+      },
+      {
+        id: 30, category: "Impuls va tebranishlar", title: "Tebranish chastotasi va davri",
+        formula: "ν = 1 / T,   ω = 2π · ν",
+        description: "Tebranish davri bo‘yicha chastota va davriy burchak tezlikni hisoblash.",
+        inputs: [
+          { key: "T", label: "Tebranish davri T (s)", value: 0.5, step: 0.01 }
+        ],
+        calc: ({ T }) => {
+          const nu = 1 / T;
+          const omega = 2 * Math.PI * nu;
+          return { main: `ν = ${nu.toFixed(3)} Hz`, steps: [`ν = 1 / ${T} = ${nu.toFixed(3)} Hz`, `ω = 2π × ${nu.toFixed(3)} = ${omega.toFixed(3)} rad/s`] };
+        }
+      }
+    ];
+
+    const categories = ["Barchasi", ...new Set(experiments.map((e) => e.category))];
+    let selectedCategory = "Barchasi";
+    let activeExpId = experiments[0].id;
+
+    const categoryFiltersEl = document.getElementById("categoryFilters");
+    const experimentListEl = document.getElementById("experimentList");
+    const searchInputEl = document.getElementById("searchInput");
+
+    function renderFilters() {
+      categoryFiltersEl.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = cat;
+        btn.className = `filter-btn ${selectedCategory === cat ? "active" : ""}`;
+        btn.addEventListener("click", () => {
+          selectedCategory = cat;
+          renderFilters();
+          renderList();
+        });
+        categoryFiltersEl.appendChild(btn);
+      });
+    }
+
+    function getFilteredExperiments() {
+      const q = searchInputEl.value.trim().toLowerCase();
+      return experiments.filter((exp) => {
+        const matchCat = selectedCategory === "Barchasi" || exp.category === selectedCategory;
+        const matchQuery =
+          !q ||
+          exp.title.toLowerCase().includes(q) ||
+          exp.formula.toLowerCase().includes(q) ||
+          exp.category.toLowerCase().includes(q) ||
+          String(exp.id) === q;
+        return matchCat && matchQuery;
+      });
+    }
+
+    function renderList() {
+      const list = getFilteredExperiments();
+      experimentListEl.innerHTML = "";
+      if (!list.length) {
+        experimentListEl.innerHTML = '<div class="p-4 text-sm opacity-75">Mos tajriba topilmadi.</div>';
+        return;
+      }
+      if (!list.some((e) => e.id === activeExpId)) {
+        activeExpId = list[0].id;
+      }
+      list.forEach((exp) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `exp-item ${exp.id === activeExpId ? "active" : ""}`;
+        btn.innerHTML = `
+          <div class="text-xs opacity-70">${exp.id}-tajriba · ${exp.category}</div>
+          <div class="font-semibold text-sm mt-0.5">${exp.title}</div>
+          <div class="text-xs opacity-75 mt-1">${exp.formula}</div>
+        `;
+        btn.addEventListener("click", () => {
+          activeExpId = exp.id;
+          renderList();
+          renderWorkspace();
+        });
+        experimentListEl.appendChild(btn);
+      });
+    }
+
+    function getInputValues(exp) {
+      const vals = {};
+      exp.inputs.forEach((inp) => {
+        const el = document.getElementById(`inp_${inp.key}`);
+        vals[inp.key] = el ? parseFloat(el.value) || 0 : inp.value;
+      });
+      return vals;
+    }
+
+    function renderResult(exp) {
+      const vals = getInputValues(exp);
+      const res = exp.calc(vals);
+      document.getElementById("resultMain").textContent = res.main;
+      document.getElementById("resultSteps").innerHTML = res.steps
+        .map((line) => `<div>• ${line}</div>`)
+        .join("");
+    }
+
+    function renderWorkspace() {
+      const exp = experiments.find((e) => e.id === activeExpId) || experiments[0];
+      document.getElementById("expBadge").textContent = exp.category;
+      document.getElementById("expNumber").textContent = `${exp.id} / ${experiments.length} tajriba`;
+      document.getElementById("expTitle").textContent = exp.title;
+      document.getElementById("expDesc").textContent = exp.description;
+      document.getElementById("expFormula").textContent = exp.formula;
+
+      const inputsGrid = document.getElementById("inputsGrid");
+      inputsGrid.innerHTML = "";
+      exp.inputs.forEach((inp) => {
+        const wrap = document.createElement("div");
+        wrap.innerHTML = `
+          <label for="inp_${inp.key}" class="block text-sm font-medium mb-1">${inp.label}</label>
+          <input
+            id="inp_${inp.key}"
+            type="number"
+            step="${inp.step}"
+            value="${inp.value}"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-500/40 bg-transparent text-sm outline-none focus:border-sky-500"
+          />
+        `;
+        inputsGrid.appendChild(wrap);
+        wrap.querySelector("input").addEventListener("input", () => renderResult(exp));
+      });
+
+      document.getElementById("calcBtn").onclick = () => renderResult(exp);
+      document.getElementById("resetBtn").onclick = () => {
+        exp.inputs.forEach((inp) => {
+          const el = document.getElementById(`inp_${inp.key}`);
+          if (el) el.value = inp.value;
+        });
+        renderResult(exp);
+      };
+
+      renderResult(exp);
+    }
+
+    searchInputEl.addEventListener("input", () => {
+      renderList();
+      renderWorkspace();
+    });
+
+    renderFilters();
+    renderList();
+    renderWorkspace();
+  </script>
 </body>
 </html>
