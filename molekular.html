@@ -7,196 +7,127 @@
   <link rel="icon" href="data:," />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .lab-shell { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 960px) { .lab-shell { grid-template-columns: 1fr; } }
-    .exp-item { width: 100%; text-align: left; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 12px; padding: 10px 12px; transition: all 0.15s ease; cursor: pointer; }
-    .exp-item:hover { border-color: #38bdf8; transform: translateY(-1px); }
-    .exp-item.active { border-color: #0284c7; background: rgba(2, 132, 199, 0.14); }
-    .filter-btn { padding: 6px 12px; border-radius: 999px; font-size: 13px; border: 1px solid rgba(148, 163, 184, 0.35); cursor: pointer; transition: all 0.15s ease; }
-    .filter-btn.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
-    .formula-box { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: rgba(15, 23, 42, 0.75); color: #e2e8f0; border-radius: 12px; padding: 14px 16px; border: 1px solid rgba(148, 163, 184, 0.25); font-size: 15px; }
-  </style>
 </head>
-<body class="min-h-screen antialiased">
-  <header class="border-b border-slate-700/40 backdrop-blur sticky top-0 z-20">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3 font-bold text-lg">
-        <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-sm">GA</span>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-badge">GA</span>
         <span>GenAl — Molekulyar Fizika (30 ta tajriba)</span>
       </a>
-      <nav class="flex flex-wrap items-center gap-2 text-sm">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Bosh sahifa</a>
-        <a href="mexanika.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Mexanika</a>
-        <a href="molekulyar.html" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white">Molekulyar</a>
-        <a href="elektr.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Elektr</a>
-        <a href="optika.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Optika</a>
-        <a href="atom.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Atom</a>
-        <a href="formulalar.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Formulalar</a>
-        <a href="biz-haqimizda.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Biz haqimizda</a>
+      <nav class="site-nav">
+        <a href="index.html" class="nav-link">Bosh sahifa</a>
+        <a href="mexanika.html" class="nav-link">Mexanika</a>
+        <a href="molekulyar.html" class="nav-link">Molekulyar</a>
+        <a href="elektr.html" class="nav-link">Elektr</a>
+        <a href="optika.html" class="nav-link">Optika</a>
+        <a href="atom.html" class="nav-link">Atom</a>
+        <a href="formulalar.html" class="nav-link">Formulalar</a>
+        <a href="biz-haqimizda.html" class="nav-link">Biz haqimizda</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 py-6">
-    <section class="mb-6">
-      <h1 class="text-2xl md:text-3xl font-bold mb-2">Molekulyar fizika va termodinamika (30 ta tajriba)</h1>
-      <p class="opacity-85 max-w-3xl">MKT, gaz qonunlari, termodinamikaning I qonuni, issiqlik dvigatellari va namlik/issiqlik almashinuvi bo‘yicha 30 ta tajriba.</p>
+  <main class="lab-main">
+    <section class="lab-hero">
+      <h1>Molekulyar fizika va termodinamika (30 ta tajriba)</h1>
+      <p>
+        MKT, gaz qonunlari, termodinamikaning I qonuni, issiqlik dvigatellari hamda issiqlik va namlik bo‘yicha 30 ta interaktiv tajriba.
+      </p>
     </section>
 
-    <section class="mb-5 flex flex-wrap items-center justify-between gap-3">
-      <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
-      <input id="searchInput" type="text" placeholder="Tajriba yoki formula qidirish..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-500/40 bg-transparent text-sm outline-none focus:border-sky-500" />
+    <section class="lab-toolbar">
+      <div id="categoryFilters" class="category-filters"></div>
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Tajriba yoki formula bo‘yicha qidirish..."
+        class="search-input"
+      />
     </section>
 
     <div class="lab-shell">
-      <aside class="rounded-2xl border border-slate-500/30 p-3 max-h-[75vh] overflow-y-auto">
-        <div id="experimentList" class="space-y-2"></div>
+      <aside class="lab-sidebar">
+        <div id="experimentList" class="exp-list"></div>
       </aside>
-      <section id="workspace" class="rounded-2xl border border-slate-500/30 p-5 md:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span id="expBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/15 text-sky-400"></span>
-          <span id="expNumber" class="text-xs opacity-70"></span>
+
+      <section id="workspace" class="lab-workspace">
+        <div class="exp-top-row">
+          <span id="expBadge" class="exp-badge"></span>
+          <span id="expNumber" class="exp-counter"></span>
         </div>
-        <h2 id="expTitle" class="text-xl md:text-2xl font-bold mb-2"></h2>
-        <p id="expDesc" class="opacity-85 text-sm md:text-base mb-4"></p>
-        <div class="mb-5">
-          <div class="text-xs uppercase tracking-wider opacity-70 mb-1.5">Asosiy formula</div>
-          <div id="expFormula" class="formula-box"></div>
+
+        <h2 id="expTitle" class="exp-title"></h2>
+        <p id="expDesc" class="exp-desc"></p>
+
+        <div class="formula-label">Asosiy formula</div>
+        <div id="expFormula" class="formula-box"></div>
+
+        <div id="inputsGrid" class="inputs-grid"></div>
+
+        <div class="actions-row">
+          <button id="calcBtn" type="button" class="btn-primary">Hisoblash</button>
+          <button id="resetBtn" type="button" class="btn-secondary">Standart qiymatlar</button>
         </div>
-        <div id="inputsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5"></div>
-        <div class="flex flex-wrap gap-3 mb-6">
-          <button id="calcBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-medium text-sm cursor-pointer">Hisoblash</button>
-          <button id="resetBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-500/40 hover:border-sky-500 text-sm cursor-pointer">Standart qiymatlar</button>
-        </div>
-        <div class="rounded-2xl border border-sky-500/40 bg-sky-500/10 p-4 md:p-5">
-          <div class="text-xs uppercase tracking-wider opacity-75 mb-1">Hisoblangan natija</div>
-          <div id="resultMain" class="text-2xl font-bold text-sky-400 mb-2"></div>
-          <div id="resultSteps" class="text-sm opacity-90 space-y-1"></div>
+
+        <div id="resultCard" class="result-card">
+          <div class="result-label">Hisoblangan natija</div>
+          <div id="resultMain" class="result-main"></div>
+          <div id="resultSteps" class="result-steps"></div>
         </div>
       </section>
     </div>
   </main>
 
-  <script src="app.js"></script>
   <script>
-    const R_GAS = 8.314;
-    const K_B = 1.38065e-23;
-    const N_A = 6.022e23;
+    (() => {
+      const R_GAS = 8.314;
+      const K_B = 1.38065e-23;
+      const N_A = 6.022e23;
 
-    const experiments = [
-      // 1. MKT ASOSLARI (1-6)
-      { id: 1, category: "MKT asoslari", title: "Modda miqdori (mol)", formula: "ν = m / M", description: "Massa m va molyar massa M bo‘yicha modda miqdorini topish.", inputs: [{ key: "m", label: "Massa m (g)", value: 56, step: 1 }, { key: "M", label: "Molyar massa M (g/mol)", value: 28, step: 1 }], calc: ({ m, M }) => { const nu = m / M; return { main: `ν = ${nu.toFixed(3)} mol`, steps: [`ν = ${m} / ${M} = ${nu.toFixed(3)} mol`, `Molekulalar soni N ≈ ${(nu * N_A).toExponential(2)}`] }; } },
-      { id: 2, category: "MKT asoslari", title: "Molekulalar soni", formula: "N = ν · N_A", description: "Modda miqdori va Avogadro soni (6.022×10²³ mol⁻¹) bo‘yicha molekulalar soni.", inputs: [{ key: "nu", label: "Modda miqdori ν (mol)", value: 2, step: 0.1 }], calc: ({ nu }) => { const N = nu * N_A; return { main: `N = ${N.toExponential(3)}`, steps: [`N = ${nu} × 6.022×10²³ = ${N.toExponential(3)}`] }; } },
-      { id: 3, category: "MKT asoslari", title: "Selsiydan Kelvinga o‘tish", formula: "T = t_C + 273.15", description: "Selsiy shkalasidagi haroratni absolut (Kelvin) haroratga o‘tkazish.", inputs: [{ key: "tC", label: "Harorat t (°C)", value: 27, step: 1 }], calc: ({ tC }) => { const T = tC + 273.15; return { main: `T = ${T.toFixed(2)} K`, steps: [`T = ${tC} + 273.15 = ${T.toFixed(2)} K`] }; } },
-      { id: 4, category: "MKT asoslari", title: "Molekulaning o‘rtacha kinetik energiyasi", formula: "E_k = (3/2) · k · T", description: "Absolut harorat T da bir atomli ideal gaz molekulasining o‘rtacha ilgarilanma kinetik energiyasi.", inputs: [{ key: "T", label: "Harorat T (K)", value: 300, step: 10 }], calc: ({ T }) => { const Ek = 1.5 * K_B * T; return { main: `E_k = ${Ek.toExponential(3)} J`, steps: [`E_k = 1.5 × 1.381×10⁻²³ × ${T} = ${Ek.toExponential(3)} J`] }; } },
-      { id: 5, category: "MKT asoslari", title: "MKT asosiy tenglamasi (bosim)", formula: "p = (1/3) · n · m₀ · v²", description: "Konsentratsiya n, molekula massasi m₀ va o‘rtacha kvadratik tezlik kvadrati bo‘yicha bosim.", inputs: [{ key: "n", label: "Konsentratsiya n (10²⁵ m⁻³)", value: 2, step: 0.2 }, { key: "m0", label: "Molekula massasi m₀ (10⁻²⁶ kg)", value: 4.65, step: 0.1 }, { key: "v2", label: "Tezlik kvadrati v² (10⁵ m²/s²)", value: 2.5, step: 0.2 }], calc: ({ n, m0, v2 }) => { const p = (1 / 3) * (n * 1e25) * (m0 * 1e-26) * (v2 * 1e5); return { main: `p = ${(p / 1000).toFixed(2)} kPa`, steps: [`p = (1/3) × ${(n * 1e25).toExponential(2)} × ${(m0 * 1e-26).toExponential(2)} × ${(v2 * 1e5).toExponential(2)} = ${p.toFixed(1)} Pa`] }; } },
-      { id: 6, category: "MKT asoslari", title: "Molekulaning o‘rtacha kvadratik tezligi", formula: "v_kv = √(3 · R · T / M)", description: "Molyar massa M (kg/mol) va harorat T bo‘yicha gaz molekulasining tezligi.", inputs: [{ key: "T", label: "Harorat T (K)", value: 300, step: 10 }, { key: "M", label: "Molyar massa M (g/mol)", value: 29, step: 1 }], calc: ({ T, M }) => { const v = Math.sqrt((3 * R_GAS * T) / (M * 1e-3)); return { main: `v_kv = ${v.toFixed(1)} m/s`, steps: [`M = ${(M * 1e-3).toFixed(4)} kg/mol`, `v_kv = √(3 × 8.314 × ${T} / ${(M * 1e-3).toFixed(4)}) = ${v.toFixed(1)} m/s`] }; } },
+      window.LAB_EXPERIMENTS = [
+        // 1. MKT ASOSLARI (1-6)
+        { id: 1, category: "MKT asoslari", title: "Modda miqdori (mol)", formula: "ν = m / M", description: "Massa m va molyar massa M bo‘yicha modda miqdorini topish.", inputs: [{ key: "m", label: "Massa m (g)", value: 56, step: 1 }, { key: "M", label: "Molyar massa M (g/mol)", value: 28, step: 1 }], calc: ({ m, M }) => { const nu = m / M; return { main: `ν = ${nu.toFixed(3)} mol`, steps: [`ν = ${m} / ${M} = ${nu.toFixed(3)} mol`, `Molekulalar soni N ≈ ${(nu * N_A).toExponential(2)}`] }; } },
+        { id: 2, category: "MKT asoslari", title: "Molekulalar soni", formula: "N = ν · N_A", description: "Modda miqdori va Avogadro soni (6.022×10²³ mol⁻¹) bo‘yicha molekulalar soni.", inputs: [{ key: "nu", label: "Modda miqdori ν (mol)", value: 2, step: 0.1 }], calc: ({ nu }) => { const N = nu * N_A; return { main: `N = ${N.toExponential(3)}`, steps: [`N = ${nu} × 6.022×10²³ = ${N.toExponential(3)}`] }; } },
+        { id: 3, category: "MKT asoslari", title: "Selsiydan Kelvinga o‘tish", formula: "T = t_C + 273.15", description: "Selsiy shkalasidagi haroratni absolut (Kelvin) haroratga o‘tkazish.", inputs: [{ key: "tC", label: "Harorat t (°C)", value: 27, step: 1 }], calc: ({ tC }) => { const T = tC + 273.15; return { main: `T = ${T.toFixed(2)} K`, steps: [`T = ${tC} + 273.15 = ${T.toFixed(2)} K`] }; } },
+        { id: 4, category: "MKT asoslari", title: "Molekulaning o‘rtacha kinetik energiyasi", formula: "E_k = (3/2) · k · T", description: "Absolut harorat T da bir atomli ideal gaz molekulasining o‘rtacha ilgarilanma kinetik energiyasi.", inputs: [{ key: "T", label: "Harorat T (K)", value: 300, step: 10 }], calc: ({ T }) => { const Ek = 1.5 * K_B * T; return { main: `E_k = ${Ek.toExponential(3)} J`, steps: [`E_k = 1.5 × 1.381×10⁻²³ × ${T} = ${Ek.toExponential(3)} J`] }; } },
+        { id: 5, category: "MKT asoslari", title: "MKT asosiy tenglamasi (bosim)", formula: "p = (1/3) · n · m₀ · v²", description: "Konsentratsiya n, molekula massasi m₀ va o‘rtacha kvadratik tezlik kvadrati bo‘yicha bosim.", inputs: [{ key: "n", label: "Konsentratsiya n (10²⁵ m⁻³)", value: 2, step: 0.2 }, { key: "m0", label: "Molekula massasi m₀ (10⁻²⁶ kg)", value: 4.65, step: 0.1 }, { key: "v2", label: "Tezlik kvadrati v² (10⁵ m²/s²)", value: 2.5, step: 0.2 }], calc: ({ n, m0, v2 }) => { const p = (1 / 3) * (n * 1e25) * (m0 * 1e-26) * (v2 * 1e5); return { main: `p = ${(p / 1000).toFixed(2)} kPa`, steps: [`p = (1/3) × ${(n * 1e25).toExponential(2)} × ${(m0 * 1e-26).toExponential(2)} × ${(v2 * 1e5).toExponential(2)} = ${p.toFixed(1)} Pa`] }; } },
+        { id: 6, category: "MKT asoslari", title: "Molekulaning o‘rtacha kvadratik tezligi", formula: "v_kv = √(3 · R · T / M)", description: "Molyar massa M (kg/mol) va harorat T bo‘yicha gaz molekulasining tezligi.", inputs: [{ key: "T", label: "Harorat T (K)", value: 300, step: 10 }, { key: "M", label: "Molyar massa M (g/mol)", value: 29, step: 1 }], calc: ({ T, M }) => { const v = Math.sqrt((3 * R_GAS * T) / (M * 1e-3)); return { main: `v_kv = ${v.toFixed(1)} m/s`, steps: [`M = ${(M * 1e-3).toFixed(4)} kg/mol`, `v_kv = √(3 × 8.314 × ${T} / ${(M * 1e-3).toFixed(4)}) = ${v.toFixed(1)} m/s`] }; } },
 
-      // 2. GAZ QONUNLARI (7-12)
-      { id: 7, category: "Gaz qonunlari", title: "Mendeleyev–Klapeyron tenglamasi (bosim)", formula: "p = (ν · R · T) / V", description: "Ideal gaz bosimini modda miqdori, harorat va hajm bo‘yicha hisoblash (V litrda).", inputs: [{ key: "nu", label: "Modda miqdori ν (mol)", value: 2, step: 0.2 }, { key: "T", label: "Harorat T (K)", value: 300, step: 10 }, { key: "V", label: "Hajm V (litr)", value: 40, step: 2 }], calc: ({ nu, T, V }) => { const p = (nu * R_GAS * T) / (V * 1e-3); return { main: `p = ${(p / 1000).toFixed(2)} kPa`, steps: [`V = ${(V * 1e-3).toFixed(4)} m³`, `p = ${p.toFixed(0)} Pa = ${(p / 1000).toFixed(2)} kPa`] }; } },
-      { id: 8, category: "Gaz qonunlari", title: "Boyl–Mariott qonuni (izotermik)", formula: "p₂ = (p₁ · V₁) / V₂", description: "O‘zgarmas haroratda hajm o‘zgargandagi yangi bosim.", inputs: [{ key: "p1", label: "Boshlang‘ich bosim p₁ (kPa)", value: 100, step: 5 }, { key: "V1", label: "Boshlang‘ich hajm V₁ (L)", value: 6, step: 0.5 }, { key: "V2", label: "Yangi hajm V₂ (L)", value: 3, step: 0.5 }], calc: ({ p1, V1, V2 }) => { const p2 = (p1 * V1) / V2; return { main: `p₂ = ${p2.toFixed(2)} kPa`, steps: [`p₂ = (${p1} × ${V1}) / ${V2} = ${p2.toFixed(2)} kPa`] }; } },
-      { id: 9, category: "Gaz qonunlari", title: "Gey-Lyussak qonuni (izobarik)", formula: "V₂ = V₁ · (T₂ / T₁)", description: "O‘zgarmas bosimda absolut harorat o‘zgargandagi yangi hajm.", inputs: [{ key: "V1", label: "Boshlang‘ich hajm V₁ (L)", value: 10, step: 1 }, { key: "T1", label: "Boshlang‘ich harorat T₁ (K)", value: 300, step: 10 }, { key: "T2", label: "Yangi harorat T₂ (K)", value: 450, step: 10 }], calc: ({ V1, T1, T2 }) => { const V2 = V1 * (T2 / T1); return { main: `V₂ = ${V2.toFixed(2)} L`, steps: [`V₂ = ${V1} × (${T2} / ${T1}) = ${V2.toFixed(2)} L`] }; } },
-      { id: 10, category: "Gaz qonunlari", title: "Sharl qonuni (izoxorik)", formula: "p₂ = p₁ · (T₂ / T₁)", description: "O‘zgarmas hajmda harorat o‘zgargandagi gaz bosimi.", inputs: [{ key: "p1", label: "Boshlang‘ich bosim p₁ (kPa)", value: 120, step: 5 }, { key: "T1", label: "Boshlang‘ich harorat T₁ (K)", value: 280, step: 10 }, { key: "T2", label: "Yangi harorat T₂ (K)", value: 350, step: 10 }], calc: ({ p1, T1, T2 }) => { const p2 = p1 * (T2 / T1); return { main: `p₂ = ${p2.toFixed(2)} kPa`, steps: [`p₂ = ${p1} × (${T2} / ${T1}) = ${p2.toFixed(2)} kPa`] }; } },
-      { id: 11, category: "Gaz qonunlari", title: "Ideal gaz zichligi", formula: "ρ = (p · M) / (R · T)", description: "Bosim (kPa), molyar massa (g/mol) va harorat (K) bo‘yicha gaz zichligi.", inputs: [{ key: "p", label: "Bosim p (kPa)", value: 101.3, step: 5 }, { key: "M", label: "Molyar massa M (g/mol)", value: 28, step: 1 }, { key: "T", label: "Harorat T (K)", value: 293, step: 5 }], calc: ({ p, M, T }) => { const rho = ((p * 1000) * (M * 1e-3)) / (R_GAS * T); return { main: `ρ = ${rho.toFixed(4)} kg/m³`, steps: [`ρ = (${p * 1000} × ${(M * 1e-3).toFixed(3)}) / (8.314 × ${T}) = ${rho.toFixed(4)} kg/m³`] }; } },
-      { id: 12, category: "Gaz qonunlari", title: "Birlashtirilgan gaz qonuni", formula: "T₂ = T₁ · (p₂·V₂) / (p₁·V₁)", description: "Bosim va hajm o‘zgarganda yakuniy absolut haroratni topish.", inputs: [{ key: "p1", label: "p₁ (kPa)", value: 100, step: 5 }, { key: "V1", label: "V₁ (L)", value: 4, step: 0.5 }, { key: "T1", label: "T₁ (K)", value: 300, step: 10 }, { key: "p2", label: "p₂ (kPa)", value: 200, step: 5 }, { key: "V2", label: "V₂ (L)", value: 3, step: 0.5 }], calc: ({ p1, V1, T1, p2, V2 }) => { const T2 = T1 * ((p2 * V2) / (p1 * V1)); return { main: `T₂ = ${T2.toFixed(2)} K`, steps: [`T₂ = ${T1} × (${p2}×${V2}) / (${p1}×${V1}) = ${T2.toFixed(2)} K`] }; } },
+        // 2. GAZ QONUNLARI (7-12)
+        { id: 7, category: "Gaz qonunlari", title: "Mendeleyev–Klapeyron tenglamasi (bosim)", formula: "p = (ν · R · T) / V", description: "Ideal gaz bosimini modda miqdori, harorat va hajm bo‘yicha hisoblash (V litrda).", inputs: [{ key: "nu", label: "Modda miqdori ν (mol)", value: 2, step: 0.2 }, { key: "T", label: "Harorat T (K)", value: 300, step: 10 }, { key: "V", label: "Hajm V (litr)", value: 40, step: 2 }], calc: ({ nu, T, V }) => { const p = (nu * R_GAS * T) / (V * 1e-3); return { main: `p = ${(p / 1000).toFixed(2)} kPa`, steps: [`V = ${(V * 1e-3).toFixed(4)} m³`, `p = ${p.toFixed(0)} Pa = ${(p / 1000).toFixed(2)} kPa`] }; } },
+        { id: 8, category: "Gaz qonunlari", title: "Boyl–Mariott qonuni (izotermik)", formula: "p₂ = (p₁ · V₁) / V₂", description: "O‘zgarmas haroratda hajm o‘zgargandagi yangi bosim.", inputs: [{ key: "p1", label: "Boshlang‘ich bosim p₁ (kPa)", value: 100, step: 5 }, { key: "V1", label: "Boshlang‘ich hajm V₁ (L)", value: 6, step: 0.5 }, { key: "V2", label: "Yangi hajm V₂ (L)", value: 3, step: 0.5 }], calc: ({ p1, V1, V2 }) => { const p2 = (p1 * V1) / V2; return { main: `p₂ = ${p2.toFixed(2)} kPa`, steps: [`p₂ = (${p1} × ${V1}) / ${V2} = ${p2.toFixed(2)} kPa`] }; } },
+        { id: 9, category: "Gaz qonunlari", title: "Gey-Lyussak qonuni (izobarik)", formula: "V₂ = V₁ · (T₂ / T₁)", description: "O‘zgarmas bosimda absolut harorat o‘zgargandagi yangi hajm.", inputs: [{ key: "V1", label: "Boshlang‘ich hajm V₁ (L)", value: 10, step: 1 }, { key: "T1", label: "Boshlang‘ich harorat T₁ (K)", value: 300, step: 10 }, { key: "T2", label: "Yangi harorat T₂ (K)", value: 450, step: 10 }], calc: ({ V1, T1, T2 }) => { const V2 = V1 * (T2 / T1); return { main: `V₂ = ${V2.toFixed(2)} L`, steps: [`V₂ = ${V1} × (${T2} / ${T1}) = ${V2.toFixed(2)} L`] }; } },
+        { id: 10, category: "Gaz qonunlari", title: "Sharl qonuni (izoxorik)", formula: "p₂ = p₁ · (T₂ / T₁)", description: "O‘zgarmas hajmda harorat o‘zgargandagi gaz bosimi.", inputs: [{ key: "p1", label: "Boshlang‘ich bosim p₁ (kPa)", value: 120, step: 5 }, { key: "T1", label: "Boshlang‘ich harorat T₁ (K)", value: 280, step: 10 }, { key: "T2", label: "Yangi harorat T₂ (K)", value: 350, step: 10 }], calc: ({ p1, T1, T2 }) => { const p2 = p1 * (T2 / T1); return { main: `p₂ = ${p2.toFixed(2)} kPa`, steps: [`p₂ = ${p1} × (${T2} / ${T1}) = ${p2.toFixed(2)} kPa`] }; } },
+        { id: 11, category: "Gaz qonunlari", title: "Ideal gaz zichligi", formula: "ρ = (p · M) / (R · T)", description: "Bosim (kPa), molyar massa (g/mol) va harorat (K) bo‘yicha gaz zichligi.", inputs: [{ key: "p", label: "Bosim p (kPa)", value: 101.3, step: 5 }, { key: "M", label: "Molyar massa M (g/mol)", value: 28, step: 1 }, { key: "T", label: "Harorat T (K)", value: 293, step: 5 }], calc: ({ p, M, T }) => { const rho = ((p * 1000) * (M * 1e-3)) / (R_GAS * T); return { main: `ρ = ${rho.toFixed(4)} kg/m³`, steps: [`ρ = (${p * 1000} × ${(M * 1e-3).toFixed(3)}) / (8.314 × ${T}) = ${rho.toFixed(4)} kg/m³`] }; } },
+        { id: 12, category: "Gaz qonunlari", title: "Birlashtirilgan gaz qonuni", formula: "T₂ = T₁ · (p₂·V₂) / (p₁·V₁)", description: "Bosim va hajm o‘zgarganda yakuniy absolut haroratni topish.", inputs: [{ key: "p1", label: "p₁ (kPa)", value: 100, step: 5 }, { key: "V1", label: "V₁ (L)", value: 4, step: 0.5 }, { key: "T1", label: "T₁ (K)", value: 300, step: 10 }, { key: "p2", label: "p₂ (kPa)", value: 200, step: 5 }, { key: "V2", label: "V₂ (L)", value: 3, step: 0.5 }], calc: ({ p1, V1, T1, p2, V2 }) => { const T2 = T1 * ((p2 * V2) / (p1 * V1)); return { main: `T₂ = ${T2.toFixed(2)} K`, steps: [`T₂ = ${T1} × (${p2}×${V2}) / (${p1}×${V1}) = ${T2.toFixed(2)} K`] }; } },
 
-      // 3. TERMODINAMIKA ASOSLARI (13-18)
-      { id: 13, category: "Termodinamika", title: "Bir atomli ideal gaz ichki energiyasi", formula: "U = (3/2) · ν · R · T", description: "Modda miqdori ν va absolut harorat T bo‘yicha ichki energiya.", inputs: [{ key: "nu", label: "Modda miqdori ν (mol)", value: 2, step: 0.5 }, { key: "T", label: "Harorat T (K)", value: 300, step: 10 }], calc: ({ nu, T }) => { const U = 1.5 * nu * R_GAS * T; return { main: `U = ${U.toFixed(1)} J`, steps: [`U = 1.5 × ${nu} × 8.314 × ${T} = ${U.toFixed(1)} J`] }; } },
-      { id: 14, category: "Termodinamika", title: "Ichki energiya o‘zgarishi", formula: "ΔU = (3/2) · ν · R · ΔT", description: "Harorat ΔT ga o‘zgarganda bir atomli ideal gaz ichki energiyasining o‘zgarishi.", inputs: [{ key: "nu", label: "Modda miqdori ν (mol)", value: 3, step: 0.5 }, { key: "dT", label: "Harorat o‘zgarishi ΔT (K)", value: 50, step: 5 }], calc: ({ nu, dT }) => { const dU = 1.5 * nu * R_GAS * dT; return { main: `ΔU = ${dU.toFixed(1)} J`, steps: [`ΔU = 1.5 × ${nu} × 8.314 × ${dT} = ${dU.toFixed(1)} J`] }; } },
-      { id: 15, category: "Termodinamika", title: "Izobarik jarayonda gaz bajargan ish", formula: "A = p · ΔV", description: "O‘zgarmas bosim p da hajm ΔV ga o‘zgarganda gazning ishi (p kPa, ΔV litrda).", inputs: [{ key: "p", label: "Bosim p (kPa)", value: 150, step: 10 }, { key: "dV", label: "Hajm o‘zgarishi ΔV (L)", value: 4, step: 0.5 }], calc: ({ p, dV }) => { const A = (p * 1000) * (dV * 1e-3); return { main: `A = ${A.toFixed(1)} J`, steps: [`A = ${p * 1000} Pa × ${(dV * 1e-3).toFixed(4)} m³ = ${A.toFixed(1)} J`] }; } },
-      { id: 16, category: "Termodinamika", title: "Termodinamikaning I qonuni (berilgan issiqlik)", formula: "Q = ΔU + A", description: "Ichki energiya o‘zgarishi va gaz bajargan ish yig‘indisi bo‘yicha issiqlik miqdori.", inputs: [{ key: "dU", label: "Ichki energiya o‘zgarishi ΔU (J)", value: 1200, step: 50 }, { key: "A", label: "Gaz bajargan ish A (J)", value: 800, step: 50 }], calc: ({ dU, A }) => { const Q = dU + A; return { main: `Q = ${Q.toFixed(1)} J`, steps: [`Q = ${dU} + ${A} = ${Q.toFixed(1)} J`] }; } },
-      { id: 17, category: "Termodinamika", title: "Izotermik jarayonda gaz ishi", formula: "A = ν · R · T · ln(V₂ / V₁)", description: "O‘zgarmas haroratda gazning V₁ dan V₂ gacha kengayish ishi.", inputs: [{ key: "nu", label: "Modda miqdori ν (mol)", value: 2, step: 0.5 }, { key: "T", label: "Harorat T (K)", value: 300, step: 10 }, { key: "V1", label: "Boshlang‘ich hajm V₁ (L)", value: 2, step: 0.5 }, { key: "V2", label: "Yakuniy hajm V₂ (L)", value: 6, step: 0.5 }], calc: ({ nu, T, V1, V2 }) => { const A = nu * R_GAS * T * Math.log(V2 / V1); return { main: `A = ${A.toFixed(1)} J`, steps: [`ln(${V2}/${V1}) = ${Math.log(V2 / V1).toFixed(4)}`, `A = ${A.toFixed(1)} J`] }; } },
-      { id: 18, category: "Termodinamika", title: "Izobarik jarayonda issiqlik miqdori", formula: "Q = (5/2) · ν · R · ΔT", description: "Bir atomli ideal gazga izobarik isitishda beriladigan issiqlik miqdori.", inputs: [{ key: "nu", label: "Modda miqdori ν (mol)", value: 2, step: 0.5 }, { key: "dT", label: "Harorat o‘zgarishi ΔT (K)", value: 40, step: 5 }], calc: ({ nu, dT }) => { const Q = 2.5 * nu * R_GAS * dT; return { main: `Q = ${Q.toFixed(1)} J`, steps: [`Q = 2.5 × ${nu} × 8.314 × ${dT} = ${Q.toFixed(1)} J`] }; } },
+        // 3. TERMODINAMIKA ASOSLARI (13-18)
+        { id: 13, category: "Termodinamika", title: "Bir atomli ideal gaz ichki energiyasi", formula: "U = (3/2) · ν · R · T", description: "Modda miqdori ν va absolut harorat T bo‘yicha ichki energiya.", inputs: [{ key: "nu", label: "Modda miqdori ν (mol)", value: 2, step: 0.5 }, { key: "T", label: "Harorat T (K)", value: 300, step: 10 }], calc: ({ nu, T }) => { const U = 1.5 * nu * R_GAS * T; return { main: `U = ${U.toFixed(1)} J`, steps: [`U = 1.5 × ${nu} × 8.314 × ${T} = ${U.toFixed(1)} J`] }; } },
+        { id: 14, category: "Termodinamika", title: "Ichki energiya o‘zgarishi", formula: "ΔU = (3/2) · ν · R · ΔT", description: "Harorat ΔT ga o‘zgarganda bir atomli ideal gaz ichki energiyasining o‘zgarishi.", inputs: [{ key: "nu", label: "Modda miqdori ν (mol)", value: 3, step: 0.5 }, { key: "dT", label: "Harorat o‘zgarishi ΔT (K)", value: 50, step: 5 }], calc: ({ nu, dT }) => { const dU = 1.5 * nu * R_GAS * dT; return { main: `ΔU = ${dU.toFixed(1)} J`, steps: [`ΔU = 1.5 × ${nu} × 8.314 × ${dT} = ${dU.toFixed(1)} J`] }; } },
+        { id: 15, category: "Termodinamika", title: "Izobarik jarayonda gaz bajargan ish", formula: "A = p · ΔV", description: "O‘zgarmas bosim p da hajm ΔV ga o‘zgarganda gazning ishi (p kPa, ΔV litrda).", inputs: [{ key: "p", label: "Bosim p (kPa)", value: 150, step: 10 }, { key: "dV", label: "Hajm o‘zgarishi ΔV (L)", value: 4, step: 0.5 }], calc: ({ p, dV }) => { const A = (p * 1000) * (dV * 1e-3); return { main: `A = ${A.toFixed(1)} J`, steps: [`A = ${p * 1000} Pa × ${(dV * 1e-3).toFixed(4)} m³ = ${A.toFixed(1)} J`] }; } },
+        { id: 16, category: "Termodinamika", title: "Termodinamikaning I qonuni (berilgan issiqlik)", formula: "Q = ΔU + A", description: "Ichki energiya o‘zgarishi va gaz bajargan ish yig‘indisi bo‘yicha issiqlik miqdori.", inputs: [{ key: "dU", label: "Ichki energiya o‘zgarishi ΔU (J)", value: 1200, step: 50 }, { key: "A", label: "Gaz bajargan ish A (J)", value: 800, step: 50 }], calc: ({ dU, A }) => { const Q = dU + A; return { main: `Q = ${Q.toFixed(1)} J`, steps: [`Q = ${dU} + ${A} = ${Q.toFixed(1)} J`] }; } },
+        { id: 17, category: "Termodinamika", title: "Izotermik jarayonda gaz ishi", formula: "A = ν · R · T · ln(V₂ / V₁)", description: "O‘zgarmas haroratda gazning V₁ dan V₂ gacha kengayish ishi.", inputs: [{ key: "nu", label: "Modda miqdori ν (mol)", value: 2, step: 0.5 }, { key: "T", label: "Harorat T (K)", value: 300, step: 10 }, { key: "V1", label: "Boshlang‘ich hajm V₁ (L)", value: 2, step: 0.5 }, { key: "V2", label: "Yakuniy hajm V₂ (L)", value: 6, step: 0.5 }], calc: ({ nu, T, V1, V2 }) => { const A = nu * R_GAS * T * Math.log(V2 / V1); return { main: `A = ${A.toFixed(1)} J`, steps: [`ln(${V2}/${V1}) = ${Math.log(V2 / V1).toFixed(4)}`, `A = ${A.toFixed(1)} J`] }; } },
+        { id: 18, category: "Termodinamika", title: "Izobarik jarayonda issiqlik miqdori", formula: "Q = (5/2) · ν · R · ΔT", description: "Bir atomli ideal gazga izobarik isitishda beriladigan issiqlik miqdori.", inputs: [{ key: "nu", label: "Modda miqdori ν (mol)", value: 2, step: 0.5 }, { key: "dT", label: "Harorat o‘zgarishi ΔT (K)", value: 40, step: 5 }], calc: ({ nu, dT }) => { const Q = 2.5 * nu * R_GAS * dT; return { main: `Q = ${Q.toFixed(1)} J`, steps: [`Q = 2.5 × ${nu} × 8.314 × ${dT} = ${Q.toFixed(1)} J`] }; } },
 
-      // 4. ISSIQLIK DVIGATELLARI (19-24)
-      { id: 19, category: "Issiqlik dvigatellari", title: "Karno sikli FIKi", formula: "η_max = ((T₁ - T₂) / T₁) · 100%", description: "Isitkich harorati T₁ va sovitkich harorati T₂ bo‘yicha maksimal FIK.", inputs: [{ key: "T1", label: "Isitkich harorati T₁ (K)", value: 600, step: 10 }, { key: "T2", label: "Sovitkich harorati T₂ (K)", value: 300, step: 10 }], calc: ({ T1, T2 }) => { const eta = ((T1 - T2) / T1) * 100; return { main: `η_max = ${eta.toFixed(1)} %`, steps: [`η_max = ((${T1} - ${T2}) / ${T1}) × 100% = ${eta.toFixed(1)} %`] }; } },
-      { id: 20, category: "Issiqlik dvigatellari", title: "Issiqlik mashinasining FIKi", formula: "η = ((Q₁ - Q₂) / Q₁) · 100%", description: "Isitkichdan olingan issiqlik Q₁ va sovitkichga berilgan issiqlik Q₂ bo‘yicha FIK.", inputs: [{ key: "Q1", label: "Olingan issiqlik Q₁ (kJ)", value: 500, step: 20 }, { key: "Q2", label: "Berilgan issiqlik Q₂ (kJ)", value: 325, step: 20 }], calc: ({ Q1, Q2 }) => { const eta = ((Q1 - Q2) / Q1) * 100; return { main: `η = ${eta.toFixed(1)} %`, steps: [`Foydali ish A = ${Q1 - Q2} kJ`, `η = (${Q1 - Q2} / ${Q1}) × 100% = ${eta.toFixed(1)} %`] }; } },
-      { id: 21, category: "Issiqlik dvigatellari", title: "Yoqilg‘i yonish issiqligi", formula: "Q = q · m", description: "Solishtirma yonish issiqligi q va massa m bo‘yicha ajraladigan issiqlik (q MJ/kg da).", inputs: [{ key: "q", label: "Solishtirma yonish issiqligi q (MJ/kg)", value: 44, step: 1 }, { key: "m", label: "Yoqilg‘i massasi m (kg)", value: 2.5, step: 0.5 }], calc: ({ q, m }) => { const Q = q * m; return { main: `Q = ${Q.toFixed(2)} MJ`, steps: [`Q = ${q} × ${m} = ${Q.toFixed(2)} MJ (${(Q * 1000).toFixed(0)} kJ)`] }; } },
-      { id: 22, category: "Issiqlik dvigatellari", title: "Dvigatel foydali ishi (FIK orqali)", formula: "A_f = η · Q₁", description: "FIK va berilgan issiqlik bo‘yicha foydali mexanik ish.", inputs: [{ key: "eta", label: "FIK η (%)", value: 35, step: 1 }, { key: "Q1", label: "Issiqlik miqdori Q₁ (kJ)", value: 800, step: 20 }], calc: ({ eta, Q1 }) => { const Af = (eta / 100) * Q1; return { main: `A_f = ${Af.toFixed(2)} kJ`, steps: [`A_f = ${(eta / 100).toFixed(2)} × ${Q1} = ${Af.toFixed(2)} kJ`] }; } },
-      { id: 23, category: "Issiqlik dvigatellari", title: "Sovitkichga berilgan issiqlik", formula: "Q₂ = Q₁ · (1 - η)", description: "FIK va olingan issiqlik bo‘yicha sovitkichga ketadigan issiqlik.", inputs: [{ key: "Q1", label: "Olingan issiqlik Q₁ (kJ)", value: 400, step: 20 }, { key: "eta", label: "FIK η (%)", value: 40, step: 2 }], calc: ({ Q1, eta }) => { const Q2 = Q1 * (1 - eta / 100); return { main: `Q₂ = ${Q2.toFixed(2)} kJ`, steps: [`Q₂ = ${Q1} × (1 - ${(eta / 100).toFixed(2)}) = ${Q2.toFixed(2)} kJ`] }; } },
-      { id: 24, category: "Issiqlik dvigatellari", title: "Karno siklida sovitkich harorati", formula: "T₂ = T₁ · (1 - η)", description: "Isitkich harorati va FIK bo‘yicha sovitkich haroratini aniqlash.", inputs: [{ key: "T1", label: "Isitkich harorati T₁ (K)", value: 500, step: 10 }, { key: "eta", label: "FIK η (%)", value: 28, step: 1 }], calc: ({ T1, eta }) => { const T2 = T1 * (1 - eta / 100); return { main: `T₂ = ${T2.toFixed(1)} K`, steps: [`T₂ = ${T1} × (1 - ${(eta / 100).toFixed(2)}) = ${T2.toFixed(1)} K`] }; } },
+        // 4. ISSIQLIK DVIGATELLARI (19-24)
+        { id: 19, category: "Issiqlik dvigatellari", title: "Karno sikli FIKi", formula: "η_max = ((T₁ - T₂) / T₁) · 100%", description: "Isitkich harorati T₁ va sovitkich harorati T₂ bo‘yicha maksimal FIK.", inputs: [{ key: "T1", label: "Isitkich harorati T₁ (K)", value: 600, step: 10 }, { key: "T2", label: "Sovitkich harorati T₂ (K)", value: 300, step: 10 }], calc: ({ T1, T2 }) => { const eta = ((T1 - T2) / T1) * 100; return { main: `η_max = ${eta.toFixed(1)} %`, steps: [`η_max = ((${T1} - ${T2}) / ${T1}) × 100% = ${eta.toFixed(1)} %`] }; } },
+        { id: 20, category: "Issiqlik dvigatellari", title: "Issiqlik mashinasining FIKi", formula: "η = ((Q₁ - Q₂) / Q₁) · 100%", description: "Isitkichdan olingan issiqlik Q₁ va sovitkichga berilgan issiqlik Q₂ bo‘yicha FIK.", inputs: [{ key: "Q1", label: "Olingan issiqlik Q₁ (kJ)", value: 500, step: 20 }, { key: "Q2", label: "Berilgan issiqlik Q₂ (kJ)", value: 325, step: 20 }], calc: ({ Q1, Q2 }) => { const eta = ((Q1 - Q2) / Q1) * 100; return { main: `η = ${eta.toFixed(1)} %`, steps: [`Foydali ish A = ${Q1 - Q2} kJ`, `η = (${Q1 - Q2} / ${Q1}) × 100% = ${eta.toFixed(1)} %`] }; } },
+        { id: 21, category: "Issiqlik dvigatellari", title: "Yoqilg‘i yonish issiqligi", formula: "Q = q · m", description: "Solishtirma yonish issiqligi q va massa m bo‘yicha ajraladigan issiqlik (q MJ/kg da).", inputs: [{ key: "q", label: "Solishtirma yonish issiqligi q (MJ/kg)", value: 44, step: 1 }, { key: "m", label: "Yoqilg‘i massasi m (kg)", value: 2.5, step: 0.5 }], calc: ({ q, m }) => { const Q = q * m; return { main: `Q = ${Q.toFixed(2)} MJ`, steps: [`Q = ${q} × ${m} = ${Q.toFixed(2)} MJ (${(Q * 1000).toFixed(0)} kJ)`] }; } },
+        { id: 22, category: "Issiqlik dvigatellari", title: "Dvigatel foydali ishi (FIK orqali)", formula: "A_f = η · Q₁", description: "FIK va berilgan issiqlik bo‘yicha foydali mexanik ish.", inputs: [{ key: "eta", label: "FIK η (%)", value: 35, step: 1 }, { key: "Q1", label: "Issiqlik miqdori Q₁ (kJ)", value: 800, step: 20 }], calc: ({ eta, Q1 }) => { const Af = (eta / 100) * Q1; return { main: `A_f = ${Af.toFixed(2)} kJ`, steps: [`A_f = ${(eta / 100).toFixed(2)} × ${Q1} = ${Af.toFixed(2)} kJ`] }; } },
+        { id: 23, category: "Issiqlik dvigatellari", title: "Sovitkichga berilgan issiqlik", formula: "Q₂ = Q₁ · (1 - η)", description: "FIK va olingan issiqlik bo‘yicha sovitkichga ketadigan issiqlik.", inputs: [{ key: "Q1", label: "Olingan issiqlik Q₁ (kJ)", value: 400, step: 20 }, { key: "eta", label: "FIK η (%)", value: 40, step: 2 }], calc: ({ Q1, eta }) => { const Q2 = Q1 * (1 - eta / 100); return { main: `Q₂ = ${Q2.toFixed(2)} kJ`, steps: [`Q₂ = ${Q1} × (1 - ${(eta / 100).toFixed(2)}) = ${Q2.toFixed(2)} kJ`] }; } },
+        { id: 24, category: "Issiqlik dvigatellari", title: "Karno siklida sovitkich harorati", formula: "T₂ = T₁ · (1 - η)", description: "Isitkich harorati va FIK bo‘yicha sovitkich haroratini aniqlash.", inputs: [{ key: "T1", label: "Isitkich harorati T₁ (K)", value: 500, step: 10 }, { key: "eta", label: "FIK η (%)", value: 28, step: 1 }], calc: ({ T1, eta }) => { const T2 = T1 * (1 - eta / 100); return { main: `T₂ = ${T2.toFixed(1)} K`, steps: [`T₂ = ${T1} × (1 - ${(eta / 100).toFixed(2)}) = ${T2.toFixed(1)} K`] }; } },
 
-      // 5. ISSIQLIK ALMASHINUVI VA NAMLIK (25-30)
-      { id: 25, category: "Issiqlik va namlik", title: "Jismni isitishda issiqlik miqdori", formula: "Q = c · m · Δt", description: "Solishtirma issiqlik sig‘imi c, massa m va harorat farqi Δt bo‘yicha issiqlik (c J/(kg·°C) da).", inputs: [{ key: "c", label: "Solishtirma issiqlik sig‘imi c (J/(kg·°C))", value: 4200, step: 100 }, { key: "m", label: "Massa m (kg)", value: 2, step: 0.2 }, { key: "dt", label: "Harorat o‘zgarishi Δt (°C)", value: 30, step: 2 }], calc: ({ c, m, dt }) => { const Q = c * m * dt; return { main: `Q = ${(Q / 1000).toFixed(2)} kJ`, steps: [`Q = ${c} × ${m} × ${dt} = ${Q.toFixed(0)} J = ${(Q / 1000).toFixed(2)} kJ`] }; } },
-      { id: 26, category: "Issiqlik va namlik", title: "Moddani eritish issiqligi", formula: "Q = λ · m", description: "Solishtirma erish issiqligi λ (kJ/kg) va massa m bo‘yicha issiqlik.", inputs: [{ key: "lam", label: "Solishtirma erish issiqligi λ (kJ/kg)", value: 334, step: 5 }, { key: "m", label: "Massa m (kg)", value: 1.5, step: 0.1 }], calc: ({ lam, m }) => { const Q = lam * m; return { main: `Q = ${Q.toFixed(1)} kJ`, steps: [`Q = ${lam} × ${m} = ${Q.toFixed(1)} kJ`] }; } },
-      { id: 27, category: "Issiqlik va namlik", title: "Bug‘lanish (kondensatsiya) issiqligi", formula: "Q = L · m", description: "Solishtirma bug‘lanish issiqligi L (kJ/kg) va massa m bo‘yicha issiqlik.", inputs: [{ key: "L", label: "Bug‘lanish issiqligi L (kJ/kg)", value: 2260, step: 20 }, { key: "m", label: "Massa m (kg)", value: 0.5, step: 0.1 }], calc: ({ L, m }) => { const Q = L * m; return { main: `Q = ${Q.toFixed(1)} kJ`, steps: [`Q = ${L} × ${m} = ${Q.toFixed(1)} kJ`] }; } },
-      { id: 28, category: "Issiqlik va namlik", title: "Nisbiy havo namligi", formula: "φ = (p / p_to‘y) · 100%", description: "Suv bug‘ining parsial bosimi p va to‘yingan bug‘ bosimi p_to‘y bo‘yicha nisbiy namlik.", inputs: [{ key: "p", label: "Parsial bosim p (kPa)", value: 1.4, step: 0.1 }, { key: "pSat", label: "To‘yingan bug‘ bosimi p_to‘y (kPa)", value: 2.34, step: 0.05 }], calc: ({ p, pSat }) => { const phi = (p / pSat) * 100; return { main: `φ = ${phi.toFixed(1)} %`, steps: [`φ = (${p} / ${pSat}) × 100% = ${phi.toFixed(1)} %`] }; } },
-      { id: 29, category: "Issiqlik va namlik", title: "Absolut namlik (bug‘ zichligi)", formula: "ρ_bug‘ = m_bug‘ / V", description: "Havodagi suv bug‘i massasi va hajmi bo‘yicha absolut namlik.", inputs: [{ key: "mBug", label: "Suv bug‘i massasi (g)", value: 12, step: 0.5 }, { key: "V", label: "Havo hajmi V (m³)", value: 1, step: 0.1 }], calc: ({ mBug, V }) => { const rho = mBug / V; return { main: `ρ_bug‘ = ${rho.toFixed(2)} g/m³`, steps: [`ρ_bug‘ = ${mBug} / ${V} = ${rho.toFixed(2)} g/m³`] }; } },
-      { id: 30, category: "Issiqlik va namlik", title: "Aralashmaning muvozanat harorati", formula: "t_muv = (m₁·t₁ + m₂·t₂) / (m₁ + m₂)", description: "Bir xil moddadan iborat ikki suyuqlik aralashgandagi muvozanat harorati.", inputs: [{ key: "m1", label: "Massa m₁ (kg)", value: 2, step: 0.2 }, { key: "t1", label: "Harorat t₁ (°C)", value: 20, step: 2 }, { key: "m2", label: "Massa m₂ (kg)", value: 3, step: 0.2 }, { key: "t2", label: "Harorat t₂ (°C)", value: 70, step: 2 }], calc: ({ m1, t1, m2, t2 }) => { const tMuv = (m1 * t1 + m2 * t2) / (m1 + m2); return { main: `t_muv = ${tMuv.toFixed(2)} °C`, steps: [`t_muv = (${m1}×${t1} + ${m2}×${t2}) / (${m1} + ${m2}) = ${tMuv.toFixed(2)} °C`] }; } }
-    ];
-
-    const categories = ["Barchasi", ...new Set(experiments.map((e) => e.category))];
-    let selectedCategory = "Barchasi";
-    let activeExpId = experiments[0].id;
-    const categoryFiltersEl = document.getElementById("categoryFilters");
-    const experimentListEl = document.getElementById("experimentList");
-    const searchInputEl = document.getElementById("searchInput");
-
-    function renderFilters() {
-      categoryFiltersEl.innerHTML = "";
-      categories.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = cat;
-        btn.className = `filter-btn ${selectedCategory === cat ? "active" : ""}`;
-        btn.addEventListener("click", () => { selectedCategory = cat; renderFilters(); renderList(); });
-        categoryFiltersEl.appendChild(btn);
-      });
-    }
-    function getFilteredExperiments() {
-      const q = searchInputEl.value.trim().toLowerCase();
-      return experiments.filter((exp) => {
-        const matchCat = selectedCategory === "Barchasi" || exp.category === selectedCategory;
-        const matchQuery = !q || exp.title.toLowerCase().includes(q) || exp.formula.toLowerCase().includes(q) || exp.category.toLowerCase().includes(q) || String(exp.id) === q;
-        return matchCat && matchQuery;
-      });
-    }
-    function renderList() {
-      const list = getFilteredExperiments();
-      experimentListEl.innerHTML = "";
-      if (!list.length) { experimentListEl.innerHTML = '<div class="p-4 text-sm opacity-75">Mos tajriba topilmadi.</div>'; return; }
-      if (!list.some((e) => e.id === activeExpId)) activeExpId = list[0].id;
-      list.forEach((exp) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `exp-item ${exp.id === activeExpId ? "active" : ""}`;
-        btn.innerHTML = `<div class="text-xs opacity-70">${exp.id}-tajriba · ${exp.category}</div><div class="font-semibold text-sm mt-0.5">${exp.title}</div><div class="text-xs opacity-75 mt-1">${exp.formula}</div>`;
-        btn.addEventListener("click", () => { activeExpId = exp.id; renderList(); renderWorkspace(); });
-        experimentListEl.appendChild(btn);
-      });
-    }
-    function getInputValues(exp) {
-      const vals = {};
-      exp.inputs.forEach((inp) => { const el = document.getElementById(`inp_${inp.key}`); vals[inp.key] = el ? parseFloat(el.value) || 0 : inp.value; });
-      return vals;
-    }
-    function renderResult(exp) {
-      const res = exp.calc(getInputValues(exp));
-      document.getElementById("resultMain").textContent = res.main;
-      document.getElementById("resultSteps").innerHTML = res.steps.map((s) => `<div>• ${s}</div>`).join("");
-    }
-    function renderWorkspace() {
-      const exp = experiments.find((e) => e.id === activeExpId) || experiments[0];
-      document.getElementById("expBadge").textContent = exp.category;
-      document.getElementById("expNumber").textContent = `${exp.id} / ${experiments.length} tajriba`;
-      document.getElementById("expTitle").textContent = exp.title;
-      document.getElementById("expDesc").textContent = exp.description;
-      document.getElementById("expFormula").textContent = exp.formula;
-      const inputsGrid = document.getElementById("inputsGrid");
-      inputsGrid.innerHTML = "";
-      exp.inputs.forEach((inp) => {
-        const wrap = document.createElement("div");
-        wrap.innerHTML = `<label for="inp_${inp.key}" class="block text-sm font-medium mb-1">${inp.label}</label><input id="inp_${inp.key}" type="number" step="${inp.step}" value="${inp.value}" class="w-full px-3.5 py-2 rounded-xl border border-slate-500/40 bg-transparent text-sm outline-none focus:border-sky-500" />`;
-        inputsGrid.appendChild(wrap);
-        wrap.querySelector("input").addEventListener("input", () => renderResult(exp));
-      });
-      document.getElementById("calcBtn").onclick = () => renderResult(exp);
-      document.getElementById("resetBtn").onclick = () => { exp.inputs.forEach((inp) => { const el = document.getElementById(`inp_${inp.key}`); if (el) el.value = inp.value; }); renderResult(exp); };
-      renderResult(exp);
-    }
-    searchInputEl.addEventListener("input", () => { renderList(); renderWorkspace(); });
-    renderFilters(); renderList(); renderWorkspace();
+        // 5. ISSIQLIK ALMASHINUVI VA NAMLIK (25-30)
+        { id: 25, category: "Issiqlik va namlik", title: "Jismni isitishda issiqlik miqdori", formula: "Q = c · m · Δt", description: "Solishtirma issiqlik sig‘imi c, massa m va harorat farqi Δt bo‘yicha issiqlik (c J/(kg·°C) da).", inputs: [{ key: "c", label: "Solishtirma issiqlik sig‘imi c (J/(kg·°C))", value: 4200, step: 100 }, { key: "m", label: "Massa m (kg)", value: 2, step: 0.2 }, { key: "dt", label: "Harorat o‘zgarishi Δt (°C)", value: 30, step: 2 }], calc: ({ c, m, dt }) => { const Q = c * m * dt; return { main: `Q = ${(Q / 1000).toFixed(2)} kJ`, steps: [`Q = ${c} × ${m} × ${dt} = ${Q.toFixed(0)} J = ${(Q / 1000).toFixed(2)} kJ`] }; } },
+        { id: 26, category: "Issiqlik va namlik", title: "Moddani eritish issiqligi", formula: "Q = λ · m", description: "Solishtirma erish issiqligi λ (kJ/kg) va massa m bo‘yicha issiqlik.", inputs: [{ key: "lam", label: "Solishtirma erish issiqligi λ (kJ/kg)", value: 334, step: 5 }, { key: "m", label: "Massa m (kg)", value: 1.5, step: 0.1 }], calc: ({ lam, m }) => { const Q = lam * m; return { main: `Q = ${Q.toFixed(1)} kJ`, steps: [`Q = ${lam} × ${m} = ${Q.toFixed(1)} kJ`] }; } },
+        { id: 27, category: "Issiqlik va namlik", title: "Bug‘lanish (kondensatsiya) issiqligi", formula: "Q = L · m", description: "Solishtirma bug‘lanish issiqligi L (kJ/kg) va massa m bo‘yicha issiqlik.", inputs: [{ key: "L", label: "Bug‘lanish issiqligi L (kJ/kg)", value: 2260, step: 20 }, { key: "m", label: "Massa m (kg)", value: 0.5, step: 0.1 }], calc: ({ L, m }) => { const Q = L * m; return { main: `Q = ${Q.toFixed(1)} kJ`, steps: [`Q = ${L} × ${m} = ${Q.toFixed(1)} kJ`] }; } },
+        { id: 28, category: "Issiqlik va namlik", title: "Nisbiy havo namligi", formula: "φ = (p / p_to‘y) · 100%", description: "Suv bug‘ining parsial bosimi p va to‘yingan bug‘ bosimi p_to‘y bo‘yicha nisbiy namlik.", inputs: [{ key: "p", label: "Parsial bosim p (kPa)", value: 1.4, step: 0.1 }, { key: "pSat", label: "To‘yingan bug‘ bosimi p_to‘y (kPa)", value: 2.34, step: 0.05 }], calc: ({ p, pSat }) => { const phi = (p / pSat) * 100; return { main: `φ = ${phi.toFixed(1)} %`, steps: [`φ = (${p} / ${pSat}) × 100% = ${phi.toFixed(1)} %`] }; } },
+        { id: 29, category: "Issiqlik va namlik", title: "Absolut namlik (bug‘ zichligi)", formula: "ρ_bug‘ = m_bug‘ / V", description: "Havodagi suv bug‘i massasi va hajmi bo‘yicha absolut namlik.", inputs: [{ key: "mBug", label: "Suv bug‘i massasi (g)", value: 12, step: 0.5 }, { key: "V", label: "Havo hajmi V (m³)", value: 1, step: 0.1 }], calc: ({ mBug, V }) => { const rho = mBug / V; return { main: `ρ_bug‘ = ${rho.toFixed(2)} g/m³`, steps: [`ρ_bug‘ = ${mBug} / ${V} = ${rho.toFixed(2)} g/m³`] }; } },
+        { id: 30, category: "Issiqlik va namlik", title: "Aralashmaning muvozanat harorati", formula: "t_muv = (m₁·t₁ + m₂·t₂) / (m₁ + m₂)", description: "Bir xil moddadan iborat ikki suyuqlik aralashgandagi muvozanat harorati.", inputs: [{ key: "m1", label: "Massa m₁ (kg)", value: 2, step: 0.2 }, { key: "t1", label: "Harorat t₁ (°C)", value: 20, step: 2 }, { key: "m2", label: "Massa m₂ (kg)", value: 3, step: 0.2 }, { key: "t2", label: "Harorat t₂ (°C)", value: 70, step: 2 }], calc: ({ m1, t1, m2, t2 }) => { const tMuv = (m1 * t1 + m2 * t2) / (m1 + m2); return { main: `t_muv = ${tMuv.toFixed(2)} °C`, steps: [`t_muv = (${m1}×${t1} + ${m2}×${t2}) / (${m1} + ${m2}) = ${tMuv.toFixed(2)} °C`] }; } }
+      ];
+    })();
   </script>
+  <script src="app.js"></script>
 </body>
 </html>
