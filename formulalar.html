@@ -3,182 +3,222 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Formulalar va Doimiylar — GenAl (Generation Alpha)</title>
+  <title>Fizika Formulalari Ma'lumotnomasi | GenAl</title>
+  <link rel="icon" href="data:," />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .formula-card {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .formula-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-bright);
+    }
+    .formula-expr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      overflow-x: auto;
+    }
+    .formula-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .section-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-active);
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+    .open-lab-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-bright);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .open-lab-link:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
-<body data-page="formulas" class="min-h-screen flex flex-col">
-
-  <!-- Yuqori navigatsiya paneli -->
-  <header class="bg-slate-950/95 border-b border-slate-800 sticky top-0 z-30 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg shadow-sky-500/20">
-          GA
-        </div>
-        <div>
-          <span class="font-extrabold text-xl text-white">GenAl</span>
-          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 ml-1">Generation Alpha</span>
-          <p class="text-[11px] text-slate-400">Fizik Formulalar Ma’lumotnomasi va SI Doimiylar Jadvali</p>
-        </div>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-badge">GA</span>
+        <span>GenAl — Formulalar Ma'lumotnomasi</span>
       </a>
-
-      <nav class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800 overflow-x-auto no-scrollbar text-xs">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Bosh sahifa</a>
-        <a href="mexanika.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Mexanika</a>
-        <a href="molekulyar.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Molekulyar & Termo</a>
-        <a href="elektr.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Elektr & Magnetizm</a>
-        <a href="optika.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Optika</a>
-        <a href="atom.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Atom & Yadro</a>
-        <a href="formulalar.html" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold whitespace-nowrap">📘 Formulalar</a>
-        <a href="biz-haqimizda.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Biz haqimizda</a>
+      <nav class="site-nav">
+        <a href="index.html" class="nav-link">Bosh sahifa</a>
+        <a href="mexanika.html" class="nav-link">Mexanika</a>
+        <a href="molekulyar.html" class="nav-link">Molekulyar</a>
+        <a href="elektr.html" class="nav-link">Elektr</a>
+        <a href="optika.html" class="nav-link">Optika</a>
+        <a href="atom.html" class="nav-link">Atom</a>
+        <a href="formulalar.html" class="nav-link">Formulalar</a>
+        <a href="biz-haqimizda.html" class="nav-link">Biz haqimizda</a>
       </nav>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-10">
-
-    <!-- Sarlavha qismi -->
-    <section class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/30 border border-slate-800 p-7 sm:p-10 space-y-3">
-      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/15 text-amber-300 border border-amber-400/30">
-        📘 Ma’lumotnoma • Masala yechish va laboratoriya uchun
-      </span>
-      <h1 class="text-2xl sm:text-4xl font-extrabold text-white">
-        Fizika Formulalari va Fundamental Doimiylar To‘plami
-      </h1>
-      <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">
-        Ushbu sahifada <strong>GenAl</strong> virtual laboratoriyasining barcha 5 ta bo‘limiga oid asosiy fizik formulalar hamda SI tizimidagi eng muhim doimiylar tartibli ko‘rinishda jamlangan.
+  <main class="lab-main">
+    <section class="lab-hero">
+      <h1>Fizika formulalari ma'lumotnomasi</h1>
+      <p>
+        Barcha 5 bo‘lim bo‘yicha asosiy formulalar, kattaliklarning ma’nosi va tegishli virtual tajriba sahifasiga tezkor o‘tish havolalari.
       </p>
     </section>
 
-    <!-- Fundamental fizik doimiylar jadvali -->
-    <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-4">
-      <div>
-        <h2 class="text-xl font-bold text-white">🌐 Fundamental va Muhim Fizik Doimiylar (SI)</h2>
-        <p class="text-xs text-slate-400 mt-1">Masalalar yechishda eng ko‘p qo‘llaniladigan qiymatlar</p>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr class="border-b border-slate-800 text-slate-400">
-              <th class="py-2.5 px-3">Kattalik nomi</th>
-              <th class="py-2.5 px-3">Belgisi</th>
-              <th class="py-2.5 px-3">Qiymati</th>
-              <th class="py-2.5 px-3">SI birligi</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/70 text-slate-200">
-            <tr>
-              <td class="py-2.5 px-3">Erkin tushish tezlanishi</td>
-              <td class="py-2.5 px-3 font-mono text-sky-400">g</td>
-              <td class="py-2.5 px-3 font-mono">9.81</td>
-              <td class="py-2.5 px-3 text-slate-400">m/s²</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3">Yorug‘likning vakuumdagi tezligi</td>
-              <td class="py-2.5 px-3 font-mono text-sky-400">c</td>
-              <td class="py-2.5 px-3 font-mono">3.00 · 10⁸</td>
-              <td class="py-2.5 px-3 text-slate-400">m/s</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3">Universal gaz doimiysi</td>
-              <td class="py-2.5 px-3 font-mono text-rose-400">R</td>
-              <td class="py-2.5 px-3 font-mono">8.31</td>
-              <td class="py-2.5 px-3 text-slate-400">J/(mol·K)</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3">Bolsman doimiysi</td>
-              <td class="py-2.5 px-3 font-mono text-rose-400">k</td>
-              <td class="py-2.5 px-3 font-mono">1.38 · 10⁻²³</td>
-              <td class="py-2.5 px-3 text-slate-400">J/K</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3">Avogadro soni</td>
-              <td class="py-2.5 px-3 font-mono text-rose-400">N_A</td>
-              <td class="py-2.5 px-3 font-mono">6.02 · 10²³</td>
-              <td class="py-2.5 px-3 text-slate-400">mol⁻¹</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3">Elementar elektr zaryadi</td>
-              <td class="py-2.5 px-3 font-mono text-amber-400">e</td>
-              <td class="py-2.5 px-3 font-mono">1.60 · 10⁻¹⁹</td>
-              <td class="py-2.5 px-3 text-slate-400">Kl (C)</td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3">Plank doimiysi</td>
-              <td class="py-2.5 px-3 font-mono text-emerald-400">h</td>
-              <td class="py-2.5 px-3 font-mono">6.63 · 10⁻³⁴</td>
-              <td class="py-2.5 px-3 text-slate-400">J·s</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <section class="lab-toolbar">
+      <div id="sectionFilters" class="category-filters"></div>
+      <input
+        id="formulaSearch"
+        type="text"
+        placeholder="Formula, nom yoki bo‘lim bo‘yicha qidirish..."
+        class="search-input"
+      />
     </section>
 
-    <!-- Bo'limlar kesimida formulalar -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-      <!-- 1. Mexanika -->
-      <div class="glass-card rounded-2xl p-6 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg font-bold text-white">01. Mexanika</h2>
-          <a href="mexanika.html" class="text-xs text-sky-400 hover:underline">Simulyatsiya →</a>
-        </div>
-        <div class="space-y-2 text-xs text-sky-300">
-          <div class="formula-pill">v = v₀ + a·t &nbsp;|&nbsp; S = v₀·t + (a·t²)/2 <span class="block text-slate-400 font-sans mt-0.5">Tekis o‘zgaruvchan harakat tezligi va ko‘chishi</span></div>
-          <div class="formula-pill">F = m·a &nbsp;|&nbsp; p = m·v <span class="block text-slate-400 font-sans mt-0.5">Nyutonning II qonuni va jism impulsi</span></div>
-          <div class="formula-pill">E_k = (m·v²)/2 &nbsp;|&nbsp; E_p = m·g·h <span class="block text-slate-400 font-sans mt-0.5">Kinetik va potensial energiya</span></div>
-          <div class="formula-pill">L = (v₀²·sin(2α))/g &nbsp;|&nbsp; H = (v₀²·sin²α)/(2g) <span class="block text-slate-400 font-sans mt-0.5">Burchak ostida otilgan jism uchish uzoqligi va balandligi</span></div>
-        </div>
-      </div>
-
-      <!-- 2. Molekulyar fizika va Termodinamika -->
-      <div class="glass-card rounded-2xl p-6 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg font-bold text-white">02. Molekulyar fizika va Termodinamika</h2>
-          <a href="molekulyar.html" class="text-xs text-rose-400 hover:underline">Simulyatsiya →</a>
-        </div>
-        <div class="space-y-2 text-xs text-rose-300">
-          <div class="formula-pill">P·V = (m/M)·R·T = ν·R·T <span class="block text-slate-400 font-sans mt-0.5">Mendeleyev — Klapeyron holat tenglamasi</span></div>
-          <div class="formula-pill">P = n·k·T &nbsp;|&nbsp; E_k = (3/2)·k·T <span class="block text-slate-400 font-sans mt-0.5">Ideal gaz bosimi va molekulaning o‘rtacha kinetik energiyasi</span></div>
-          <div class="formula-pill">Q = ΔU + A &nbsp;|&nbsp; A = P·ΔV <span class="block text-slate-400 font-sans mt-0.5">Termodinamikaning I qonuni va gaz bajargan ish</span></div>
-          <div class="formula-pill">η = (T₁ - T₂) / T₁ <span class="block text-slate-400 font-sans mt-0.5">Ideal issiqlik mashinasining FIK (Karno sikli)</span></div>
-        </div>
-      </div>
-
-      <!-- 3. Elektr va Magnetizm -->
-      <div class="glass-card rounded-2xl p-6 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg font-bold text-white">03. Elektr va Magnetizm</h2>
-          <a href="elektr.html" class="text-xs text-amber-400 hover:underline">Simulyatsiya →</a>
-        </div>
-        <div class="space-y-2 text-xs text-amber-300">
-          <div class="formula-pill">I = U / R &nbsp;|&nbsp; I = ε / (R + r) <span class="block text-slate-400 font-sans mt-0.5">Zanjir qismi va to‘liq zanjir uchun Om qonuni</span></div>
-          <div class="formula-pill">R = ρ · (l / S) <span class="block text-slate-400 font-sans mt-0.5">O‘tkazgichning elektr qarshiligi</span></div>
-          <div class="formula-pill">P = U·I = I²·R = U²/R <span class="block text-slate-400 font-sans mt-0.5">Elektr tokining quvvati</span></div>
-          <div class="formula-pill">Q = I²·R·t &nbsp;|&nbsp; F_L = |q|·v·B·sinα <span class="block text-slate-400 font-sans mt-0.5">Joul — Lens qonuni va Lorens kuchi</span></div>
-        </div>
-      </div>
-
-      <!-- 4. Optika va 5. Atom & Yadro -->
-      <div class="glass-card rounded-2xl p-6 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg font-bold text-white">04–05. Optika hamda Atom va Yadro</h2>
-          <a href="optika.html" class="text-xs text-purple-400 hover:underline">Optika →</a>
-        </div>
-        <div class="space-y-2 text-xs text-emerald-300">
-          <div class="formula-pill text-purple-300">1/F = 1/d + 1/f &nbsp;|&nbsp; D = 1/F <span class="block text-slate-400 font-sans mt-0.5">Yupqa linza formulasi va optik kuch</span></div>
-          <div class="formula-pill text-purple-300">n₁·sinα = n₂·sinβ &nbsp;|&nbsp; Γ = |f|/d <span class="block text-slate-400 font-sans mt-0.5">Snellius sinish qonuni va kattalashtirish</span></div>
-          <div class="formula-pill">N = N₀ · 2^(-t / T₁/₂) <span class="block text-slate-400 font-sans mt-0.5">Radioaktiv yemirilish qonuni</span></div>
-          <div class="formula-pill">E = h·ν = (h·c)/λ &nbsp;|&nbsp; E_bog' = Δm·c² <span class="block text-slate-400 font-sans mt-0.5">Foton energiyasi va massa-energiya ekvivalentligi</span></div>
-        </div>
-      </div>
-
-    </section>
-
+    <section id="formulasGrid" class="formula-grid"></section>
   </main>
 
   <script src="app.js"></script>
+  <script>
+    (() => {
+      const formulas = [
+        // MEXANIKA
+        { section: "Mexanika", topic: "Kinematika", name: "Tekis harakatda yo‘l", expr: "s = v · t", desc: "v — tezlik (m/s), t — vaqt (s)", page: "mexanika.html" },
+        { section: "Mexanika", topic: "Kinematika", name: "Tekis tezlanuvchan ko‘chish", expr: "s = v₀·t + (a·t²) / 2", desc: "v₀ — boshlang‘ich tezlik, a — tezlanish", page: "mexanika.html" },
+        { section: "Mexanika", topic: "Dinamika", name: "Nyutonning II qonuni", expr: "F = m · a", desc: "m — massa (kg), a — tezlanish (m/s²)", page: "mexanika.html" },
+        { section: "Mexanika", topic: "Statika", name: "Gidrostatik bosim", expr: "p = ρ · g · h", desc: "ρ — zichlik (kg/m³), h — chuqurlik (m)", page: "mexanika.html" },
+        { section: "Mexanika", topic: "Energiya", name: "Kinetik va potensial energiya", expr: "E_k = (m·v²)/2,  E_p = m·g·h", desc: "Energiya birligi — Joul (J)", page: "mexanika.html" },
+        { section: "Mexanika", topic: "Tebranishlar", name: "Matematik mayatnik davri", expr: "T = 2π · √(l / g)", desc: "l — ip uzunligi (m), g ≈ 9.81 m/s²", page: "mexanika.html" },
+
+        // MOLEKULYAR FIZIKA
+        { section: "Molekulyar", topic: "MKT", name: "Modda miqdori", expr: "ν = m / M", desc: "m — massa, M — molyar massa", page: "molekulyar.html" },
+        { section: "Molekulyar", topic: "MKT", name: "O‘rtacha kinetik energiya", expr: "E_k = (3/2) · k · T", desc: "k ≈ 1.38×10⁻²³ J/K, T — harorat (K)", page: "molekulyar.html" },
+        { section: "Molekulyar", topic: "Gaz qonunlari", name: "Mendeleyev–Klapeyron", expr: "p · V = ν · R · T", desc: "R ≈ 8.314 J/(mol·K)", page: "molekulyar.html" },
+        { section: "Molekulyar", topic: "Termodinamika", name: "Termodinamikaning I qonuni", expr: "Q = ΔU + A", desc: "Q — issiqlik, ΔU — ichki energiya, A — ish", page: "molekulyar.html" },
+        { section: "Molekulyar", topic: "Dvigatellar", name: "Karno sikli FIKi", expr: "η_max = ((T₁ - T₂) / T₁) · 100%", desc: "T₁ — isitkich, T₂ — sovitkich (K)", page: "molekulyar.html" },
+        { section: "Molekulyar", topic: "Issiqlik", name: "Nisbiy havo namligi", expr: "φ = (p / p_to‘y) · 100%", desc: "p — parsial bosim, p_to‘y — to‘yingan bug‘ bosimi", page: "molekulyar.html" },
+
+        // ELEKTR VA MAGNETIZM
+        { section: "Elektr", topic: "Elektrostatika", name: "Kulon qonuni", expr: "F = k · |q₁ · q₂| / (ε · r²)", desc: "k ≈ 8.99×10⁹ N·m²/C², r — masofa", page: "elektr.html" },
+        { section: "Elektr", topic: "O‘zgarmas tok", name: "Om qonuni", expr: "I = U / R", desc: "I — tok (A), U — kuchlanish (V), R — qarshilik (Ω)", page: "elektr.html" },
+        { section: "Elektr", topic: "Quvvat", name: "Joul–Lens qonuni", expr: "Q = I² · R · t", desc: "Ajralgan issiqlik miqdori (J)", page: "elektr.html" },
+        { section: "Elektr", topic: "Magnetizm", name: "Amper kuchi", expr: "F_A = B · I · l · sin(α)", desc: "B — induksiya (T), l — uzunlik (m)", page: "elektr.html" },
+        { section: "Elektr", topic: "Induksiya", name: "Elektromagnit induksiya EYK", expr: "E_i = |ΔΦ| / Δt", desc: "ΔΦ — magnit oqimi o‘zgarishi (Wb)", page: "elektr.html" },
+        { section: "Elektr", topic: "O‘zgaruvchan tok", name: "Transformator tenglamasi", expr: "U₂ / U₁ = N₂ / N₁", desc: "N₁, N₂ — birlamchi va ikkilamchi o‘ramlar", page: "elektr.html" },
+
+        // OPTIKA
+        { section: "Optika", topic: "Sinish", name: "Snellius qonuni", expr: "n₁ · sin(α) = n₂ · sin(β)", desc: "n — sindirish ko‘rsatkichi", page: "optika.html" },
+        { section: "Optika", topic: "Linzalar", name: "Yupqa linza formulasi", expr: "1 / F = 1 / d + 1 / f", desc: "F — fokus, d — buyum, f — tasvir masofasi", page: "optika.html" },
+        { section: "Optika", topic: "Linzalar", name: "Linza optik kuchi", expr: "D = 1 / F", desc: "F metrlarda, D — dioptriya (dptr)", page: "optika.html" },
+        { section: "Optika", topic: "To‘lqin optikasi", name: "Difraksion panjara", expr: "d · sin(φ_k) = k · λ", desc: "d — davr, λ — to‘lqin uzunligi, k — tartib", page: "optika.html" },
+        { section: "Optika", topic: "Fotometriya", name: "Yoritilganlik", expr: "E = (I · cos(α)) / r²", desc: "I — yorug‘lik kuchi (kd), E — lyuks (lk)", page: "optika.html" },
+        { section: "Optika", topic: "Kvant optikasi", name: "Eynshteyn fotoeffekt tenglamasi", expr: "E_f = A_chiq + E_k,max", desc: "E_f — foton energiyasi, A_chiq — chiqish ishi", page: "optika.html" },
+
+        // ATOM VA YADRO
+        { section: "Atom", topic: "Atom modeli", name: "Bor sath energiyasi (vodorod)", expr: "E_n = -13.6 / n² (eV)", desc: "n = 1, 2, 3, ... — bosh kvant soni", page: "atom.html" },
+        { section: "Atom", topic: "Kvant", name: "De Broyl to‘lqin uzunligi", expr: "λ_dB = h / (m · v)", desc: "h ≈ 6.626×10⁻³⁴ J·s, p = m·v — impuls", page: "atom.html" },
+        { section: "Atom", topic: "Radioaktivlik", name: "Yemirilish qonuni", expr: "N = N₀ · (1/2)^(t / T₁/₂)", desc: "T₁/₂ — yarim yemirilish davri", page: "atom.html" },
+        { section: "Atom", topic: "Yadro energiyasi", name: "Bog‘lanish energiyasi", expr: "E_b ≈ Δm · 931.5 MeV", desc: "Δm — massa defekti (a.m.b.)", page: "atom.html" },
+        { section: "Atom", topic: "Nisbiylik", name: "Massa–energiya bog‘lanishi", expr: "E = Δm · c²", desc: "c ≈ 3×10⁸ m/s — yorug‘lik tezligi", page: "atom.html" },
+        { section: "Atom", topic: "Dozimetriya", name: "Yutilgan doza", expr: "D = E_yut / m", desc: "E_yut — yutilgan energiya (J), m — massa (kg)", page: "atom.html" }
+      ];
+
+      const sections = ["Barchasi", ...new Set(formulas.map((f) => f.section))];
+      let selectedSection = "Barchasi";
+
+      const filtersEl = document.getElementById("sectionFilters");
+      const gridEl = document.getElementById("formulasGrid");
+      const searchEl = document.getElementById("formulaSearch");
+
+      function renderFilters() {
+        filtersEl.innerHTML = "";
+        sections.forEach((sec) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = sec;
+          btn.className = `filter-btn ${selectedSection === sec ? "active" : ""}`;
+          btn.addEventListener("click", () => {
+            selectedSection = sec;
+            renderFilters();
+            renderGrid();
+          });
+          filtersEl.appendChild(btn);
+        });
+      }
+
+      function renderGrid() {
+        const q = searchEl.value.trim().toLowerCase();
+        const filtered = formulas.filter((item) => {
+          const okSec = selectedSection === "Barchasi" || item.section === selectedSection;
+          const okQ =
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.expr.toLowerCase().includes(q) ||
+            item.topic.toLowerCase().includes(q) ||
+            item.section.toLowerCase().includes(q) ||
+            item.desc.toLowerCase().includes(q);
+          return okSec && okQ;
+        });
+
+        gridEl.innerHTML = "";
+        if (!filtered.length) {
+          gridEl.innerHTML = '<p style="opacity:0.75;">Mos formula topilmadi.</p>';
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "formula-card";
+          card.innerHTML = `
+            <div>
+              <div class="formula-meta" style="margin-bottom:8px;">
+                <span class="section-pill">${item.section}</span>
+                <span>${item.topic}</span>
+              </div>
+              <h2 style="margin:0 0 8px;font-size:1.05rem;font-weight:700;">${item.name}</h2>
+              <div class="formula-expr">${item.expr}</div>
+            </div>
+            <div>
+              <p style="margin:0 0 10px;font-size:0.84rem;color:var(--text-muted);">${item.desc}</p>
+              <a href="${item.page}" class="open-lab-link">Tajribada hisoblash →</a>
+            </div>
+          `;
+          gridEl.appendChild(card);
+        });
+      }
+
+      searchEl.addEventListener("input", renderGrid);
+      renderFilters();
+      renderGrid();
+    })();
+  </script>
 </body>
 </html>
