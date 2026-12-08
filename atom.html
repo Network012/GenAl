@@ -3,204 +3,129 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atom va Yadro Fizikasi — 30 ta Tajriba | GenAl</title>
+  <title>Atom va Yadro Fizikasi — 30 ta Virtual Tajriba | GenAl</title>
   <link rel="icon" href="data:," />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .lab-shell { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 960px) { .lab-shell { grid-template-columns: 1fr; } }
-    .exp-item { width: 100%; text-align: left; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 12px; padding: 10px 12px; transition: all 0.15s ease; cursor: pointer; }
-    .exp-item:hover { border-color: #38bdf8; transform: translateY(-1px); }
-    .exp-item.active { border-color: #0284c7; background: rgba(2, 132, 199, 0.14); }
-    .filter-btn { padding: 6px 12px; border-radius: 999px; font-size: 13px; border: 1px solid rgba(148, 163, 184, 0.35); cursor: pointer; transition: all 0.15s ease; }
-    .filter-btn.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
-    .formula-box { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: rgba(15, 23, 42, 0.75); color: #e2e8f0; border-radius: 12px; padding: 14px 16px; border: 1px solid rgba(148, 163, 184, 0.25); font-size: 15px; }
-  </style>
 </head>
-<body class="min-h-screen antialiased">
-  <header class="border-b border-slate-700/40 backdrop-blur sticky top-0 z-20">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3 font-bold text-lg">
-        <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-sm">GA</span>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-badge">GA</span>
         <span>GenAl — Atom va Yadro Fizikasi (30 ta tajriba)</span>
       </a>
-      <nav class="flex flex-wrap items-center gap-2 text-sm">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Bosh sahifa</a>
-        <a href="mexanika.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Mexanika</a>
-        <a href="molekulyar.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Molekulyar</a>
-        <a href="elektr.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Elektr</a>
-        <a href="optika.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Optika</a>
-        <a href="atom.html" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white">Atom</a>
-        <a href="formulalar.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Formulalar</a>
-        <a href="biz-haqimizda.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Biz haqimizda</a>
+      <nav class="site-nav">
+        <a href="index.html" class="nav-link">Bosh sahifa</a>
+        <a href="mexanika.html" class="nav-link">Mexanika</a>
+        <a href="molekulyar.html" class="nav-link">Molekulyar</a>
+        <a href="elektr.html" class="nav-link">Elektr</a>
+        <a href="optika.html" class="nav-link">Optika</a>
+        <a href="atom.html" class="nav-link">Atom</a>
+        <a href="formulalar.html" class="nav-link">Formulalar</a>
+        <a href="biz-haqimizda.html" class="nav-link">Biz haqimizda</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 py-6">
-    <section class="mb-6">
-      <h1 class="text-2xl md:text-3xl font-bold mb-2">Atom va yadro fizikasi bo‘yicha 30 ta tajriba</h1>
-      <p class="opacity-85 max-w-3xl">Bor atom modeli, spektral chiziqlar, de Broyl to‘lqini, radioaktiv yemirilish, yarim yemirilish davri, bog‘lanish energiyasi va yadro reaksiyalari.</p>
+  <main class="lab-main">
+    <section class="lab-hero">
+      <h1>Atom va yadro fizikasi bo‘yicha 30 ta interaktiv tajriba</h1>
+      <p>
+        Atom modeli, radioaktivlik, bog‘lanish energiyasi, dozimetriya hamda kvant va yadro fizikasi bo‘yicha 30 ta tajriba.
+      </p>
     </section>
 
-    <section class="mb-5 flex flex-wrap items-center justify-between gap-3">
-      <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
-      <input id="searchInput" type="text" placeholder="Tajriba yoki formula qidirish..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-500/40 bg-transparent text-sm outline-none focus:border-sky-500" />
+    <section class="lab-toolbar">
+      <div id="categoryFilters" class="category-filters"></div>
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Tajriba yoki formula bo‘yicha qidirish..."
+        class="search-input"
+      />
     </section>
 
     <div class="lab-shell">
-      <aside class="rounded-2xl border border-slate-500/30 p-3 max-h-[75vh] overflow-y-auto">
-        <div id="experimentList" class="space-y-2"></div>
+      <aside class="lab-sidebar">
+        <div id="experimentList" class="exp-list"></div>
       </aside>
-      <section id="workspace" class="rounded-2xl border border-slate-500/30 p-5 md:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span id="expBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/15 text-sky-400"></span>
-          <span id="expNumber" class="text-xs opacity-70"></span>
+
+      <section id="workspace" class="lab-workspace">
+        <div class="exp-top-row">
+          <span id="expBadge" class="exp-badge"></span>
+          <span id="expNumber" class="exp-counter"></span>
         </div>
-        <h2 id="expTitle" class="text-xl md:text-2xl font-bold mb-2"></h2>
-        <p id="expDesc" class="opacity-85 text-sm md:text-base mb-4"></p>
-        <div class="mb-5">
-          <div class="text-xs uppercase tracking-wider opacity-70 mb-1.5">Asosiy formula</div>
-          <div id="expFormula" class="formula-box"></div>
+
+        <h2 id="expTitle" class="exp-title"></h2>
+        <p id="expDesc" class="exp-desc"></p>
+
+        <div class="formula-label">Asosiy formula</div>
+        <div id="expFormula" class="formula-box"></div>
+
+        <div id="inputsGrid" class="inputs-grid"></div>
+
+        <div class="actions-row">
+          <button id="calcBtn" type="button" class="btn-primary">Hisoblash</button>
+          <button id="resetBtn" type="button" class="btn-secondary">Standart qiymatlar</button>
         </div>
-        <div id="inputsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5"></div>
-        <div class="flex flex-wrap gap-3 mb-6">
-          <button id="calcBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-medium text-sm cursor-pointer">Hisoblash</button>
-          <button id="resetBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-500/40 hover:border-sky-500 text-sm cursor-pointer">Standart qiymatlar</button>
-        </div>
-        <div class="rounded-2xl border border-sky-500/40 bg-sky-500/10 p-4 md:p-5">
-          <div class="text-xs uppercase tracking-wider opacity-75 mb-1">Hisoblangan natija</div>
-          <div id="resultMain" class="text-2xl font-bold text-sky-400 mb-2"></div>
-          <div id="resultSteps" class="text-sm opacity-90 space-y-1"></div>
+
+        <div id="resultCard" class="result-card">
+          <div class="result-label">Hisoblangan natija</div>
+          <div id="resultMain" class="result-main"></div>
+          <div id="resultSteps" class="result-steps"></div>
         </div>
       </section>
     </div>
   </main>
 
-  <script src="app.js"></script>
   <script>
-    const H_PLANCK = 6.626e-34;
-    const C_VEL = 3e8;
+    (() => {
+      const H_PLANCK = 6.626e-34;
+      const C_VEL = 3e8;
 
-    const experiments = [
-      // 1. ATOM TUZILISHI VA BOR MODELI (1-6)
-      { id: 1, category: "Atom modeli", title: "Vodorod atomining n-orbita radiusi", formula: "r_n = n² · r₁ (r₁ = 0.0529 nm)", description: "Bosh kvant soni n bo‘yicha elektron orbita radiusini hisoblash.", inputs: [{ key: "n", label: "Kvant soni n", value: 2, step: 1 }], calc: ({ n }) => { const rNm = n * n * 0.0529; return { main: `r_${n} = ${rNm.toFixed(4)} nm`, steps: [`r_n = ${n}² × 0.0529 nm = ${rNm.toFixed(4)} nm`] }; } },
-      { id: 2, category: "Atom modeli", title: "Vodorod atomida n-sath energiyasi", formula: "E_n = -13.6 / n² (eV)", description: "Stasionar energetik sath energiyasini elektronvoltda topish.", inputs: [{ key: "n", label: "Kvant soni n", value: 3, step: 1 }], calc: ({ n }) => { const E = -13.6 / (n * n); return { main: `E_${n} = ${E.toFixed(3)} eV`, steps: [`E_n = -13.6 / ${n}² = ${E.toFixed(3)} eV`] }; } },
-      { id: 3, category: "Atom modeli", title: "Ikki sath orasidagi foton energiyasi", formula: "ΔE = |E_m - E_n|", description: "Elektron m sathdan n sathga o‘tganda yutiladigan yoki nurlanadigan foton energiyasi.", inputs: [{ key: "m", label: "Yuqori sath m", value: 3, step: 1 }, { key: "n", label: "Quyi sath n", value: 2, step: 1 }], calc: ({ m, n }) => { const dE = Math.abs(-13.6 / (m * m) - (-13.6 / (n * n))); const lam = 1240 / dE; return { main: `ΔE = ${dE.toFixed(3)} eV`, steps: [`ΔE = ${dE.toFixed(3)} eV`, `To‘lqin uzunligi λ ≈ ${lam.toFixed(1)} nm`] }; } },
-      { id: 4, category: "Atom modeli", title: "De Broyl to‘lqin uzunligi", formula: "λ_dB = h / (m · v)", description: "Massasi m va tezligi v bo‘lgan zarrachaning de Broyl to‘lqin uzunligi (m 10⁻³¹ kg, v 10⁶ m/s da).", inputs: [{ key: "m31", label: "Massa m (10⁻³¹ kg)", value: 9.11, step: 0.1 }, { key: "v6", label: "Tezlik v (10⁶ m/s)", value: 2, step: 0.2 }], calc: ({ m31, v6 }) => { const lam = H_PLANCK / ((m31 * 1e-31) * (v6 * 1e6)); return { main: `λ_dB = ${(lam * 1e9).toFixed(4)} nm`, steps: [`λ_dB = ${lam.toExponential(3)} m = ${(lam * 1e9).toFixed(4)} nm`] }; } },
-      { id: 5, category: "Atom modeli", title: "Balmer seriyasi to‘lqin uzunligi", formula: "1/λ = R_H · (1/2² - 1/n²)", description: "Vodorod atomining ko‘rinuvchi spektr chiziqlari (n > 2).", inputs: [{ key: "n", label: "Yuqori sath n (n > 2)", value: 3, step: 1 }], calc: ({ n }) => { const invLam = 1.097e7 * (1 / 4 - 1 / (n * n)); const lamNm = (1 / invLam) * 1e9; return { main: `λ = ${lamNm.toFixed(1)} nm`, steps: [`n = ${n} → 2 o‘tish`, `λ = ${lamNm.toFixed(1)} nm`] }; } },
-      { id: 6, category: "Atom modeli", title: "Yadro radiusi bahosi", formula: "R_yadro ≈ R₀ · A^(1/3) (R₀ = 1.2 fm)", description: "Massa soni A bo‘lgan yadroning taxminiy radiusi (femtometr, fm = 10⁻¹⁵ m).", inputs: [{ key: "A", label: "Massa soni A", value: 27, step: 1 }], calc: ({ A }) => { const R = 1.2 * Math.cbrt(A); return { main: `R ≈ ${R.toFixed(2)} fm`, steps: [`A^(1/3) = ${Math.cbrt(A).toFixed(3)}`, `R = 1.2 × ${Math.cbrt(A).toFixed(3)} = ${R.toFixed(2)} fm`] }; } },
+      window.LAB_EXPERIMENTS = [
+        // 1. ATOM TUZILISHI VA BOR MODELI (1-6)
+        { id: 1, category: "Atom modeli", title: "Vodorod atomining n-orbita radiusi", formula: "r_n = n² · r₁ (r₁ = 0.0529 nm)", description: "Bosh kvant soni n bo‘yicha elektron orbita radiusini hisoblash.", inputs: [{ key: "n", label: "Kvant soni n", value: 2, step: 1 }], calc: ({ n }) => { const rNm = n * n * 0.0529; return { main: `r_${n} = ${rNm.toFixed(4)} nm`, steps: [`r_n = ${n}² × 0.0529 nm = ${rNm.toFixed(4)} nm`] }; } },
+        { id: 2, category: "Atom modeli", title: "Vodorod atomida n-sath energiyasi", formula: "E_n = -13.6 / n² (eV)", description: "Stasionar energetik sath energiyasini elektronvoltda topish.", inputs: [{ key: "n", label: "Kvant soni n", value: 3, step: 1 }], calc: ({ n }) => { const E = -13.6 / (n * n); return { main: `E_${n} = ${E.toFixed(3)} eV`, steps: [`E_n = -13.6 / ${n}² = ${E.toFixed(3)} eV`] }; } },
+        { id: 3, category: "Atom modeli", title: "Ikki sath orasidagi foton energiyasi", formula: "ΔE = |E_m - E_n|", description: "Elektron m sathdan n sathga o‘tganda yutiladigan yoki nurlanadigan foton energiyasi.", inputs: [{ key: "m", label: "Yuqori sath m", value: 3, step: 1 }, { key: "n", label: "Quyi sath n", value: 2, step: 1 }], calc: ({ m, n }) => { const dE = Math.abs(-13.6 / (m * m) - (-13.6 / (n * n))); const lam = 1240 / dE; return { main: `ΔE = ${dE.toFixed(3)} eV`, steps: [`ΔE = ${dE.toFixed(3)} eV`, `To‘lqin uzunligi λ ≈ ${lam.toFixed(1)} nm`] }; } },
+        { id: 4, category: "Atom modeli", title: "De Broyl to‘lqin uzunligi", formula: "λ_dB = h / (m · v)", description: "Massasi m va tezligi v bo‘lgan zarrachaning de Broyl to‘lqin uzunligi (m 10⁻³¹ kg, v 10⁶ m/s da).", inputs: [{ key: "m31", label: "Massa m (10⁻³¹ kg)", value: 9.11, step: 0.1 }, { key: "v6", label: "Tezlik v (10⁶ m/s)", value: 2, step: 0.2 }], calc: ({ m31, v6 }) => { const lam = H_PLANCK / ((m31 * 1e-31) * (v6 * 1e6)); return { main: `λ_dB = ${(lam * 1e9).toFixed(4)} nm`, steps: [`λ_dB = ${lam.toExponential(3)} m = ${(lam * 1e9).toFixed(4)} nm`] }; } },
+        { id: 5, category: "Atom modeli", title: "Balmer seriyasi to‘lqin uzunligi", formula: "1/λ = R_H · (1/2² - 1/n²)", description: "Vodorod atomining ko‘rinuvchi spektr chiziqlari (n > 2).", inputs: [{ key: "n", label: "Yuqori sath n (n > 2)", value: 3, step: 1 }], calc: ({ n }) => { const invLam = 1.097e7 * (1 / 4 - 1 / (n * n)); const lamNm = (1 / invLam) * 1e9; return { main: `λ = ${lamNm.toFixed(1)} nm`, steps: [`n = ${n} → 2 o‘tish`, `λ = ${lamNm.toFixed(1)} nm`] }; } },
+        { id: 6, category: "Atom modeli", title: "Yadro radiusi bahosi", formula: "R_yadro ≈ R₀ · A^(1/3) (R₀ = 1.2 fm)", description: "Massa soni A bo‘lgan yadroning taxminiy radiusi (femtometr, fm = 10⁻¹⁵ m).", inputs: [{ key: "A", label: "Massa soni A", value: 27, step: 1 }], calc: ({ A }) => { const R = 1.2 * Math.cbrt(A); return { main: `R ≈ ${R.toFixed(2)} fm`, steps: [`A^(1/3) = ${Math.cbrt(A).toFixed(3)}`, `R = 1.2 × ${Math.cbrt(A).toFixed(3)} = ${R.toFixed(2)} fm`] }; } },
 
-      // 2. RADIOAKTIV YEMIRILISH (7-12)
-      { id: 7, category: "Radioaktivlik", title: "Radioaktiv yemirilish qonuni (qolgan yadrolar)", formula: "N = N₀ · (1/2)^(t / T₁/₂)", description: "t vaqt o‘tgach yemirilmay qolgan yadrolar soni.", inputs: [{ key: "N0", label: "Boshlang‘ich yadrolar N₀ (10¹⁸)", value: 8, step: 1 }, { key: "t", label: "O‘tgan vaqt t (soat)", value: 6, step: 1 }, { key: "T", label: "Yarim yemirilish davri T₁/₂ (soat)", value: 3, step: 0.5 }], calc: ({ N0, t, T }) => { const N = N0 * Math.pow(0.5, t / T); return { main: `N = ${N.toFixed(3)} × 10¹⁸`, steps: [`t / T₁/₂ = ${(t / T).toFixed(2)} davr`, `N = ${N0} × 0.5^${(t / T).toFixed(2)} = ${N.toFixed(3)} × 10¹⁸`] }; } },
-      { id: 8, category: "Radioaktivlik", title: "Yemirilgan yadrolar ulushi / soni", formula: "ΔN = N₀ - N", description: "Berilgan vaqt ichida parchalanib ulgurgan yadrolar soni.", inputs: [{ key: "N0", label: "Boshlang‘ich soni N₀ (10¹⁵)", value: 10, step: 1 }, { key: "t", label: "Vaqt t (kun)", value: 16, step: 1 }, { key: "T", label: "Yarim yemirilish davri T₁/₂ (kun)", value: 8, step: 1 }], calc: ({ N0, t, T }) => { const N = N0 * Math.pow(0.5, t / T); const dN = N0 - N; return { main: `ΔN = ${dN.toFixed(3)} × 10¹⁵`, steps: [`Qolgan N = ${N.toFixed(3)} × 10¹⁵`, `ΔN = ${N0} - ${N.toFixed(3)} = ${dN.toFixed(3)} × 10¹⁵`] }; } },
-      { id: 9, category: "Radioaktivlik", title: "Yemirilish doimiysi", formula: "λ_yem = ln(2) / T₁/₂", description: "Yarim yemirilish davri T₁/₂ (s da) bo‘yicha yemirilish doimiysi.", inputs: [{ key: "Ts", label: "Yarim yemirilish davri T₁/₂ (s)", value: 693, step: 10 }], calc: ({ Ts }) => { const lam = Math.LN2 / Ts; return { main: `λ_yem = ${lam.toExponential(3)} s⁻¹`, steps: [`ln(2) ≈ 0.69315`, `λ_yem = 0.69315 / ${Ts} = ${lam.toExponential(3)} s⁻¹`] }; } },
-      { id: 10, category: "Radioaktivlik", title: "Radioaktiv aktivlik", formula: "A = λ_yem · N", description: "Yemirilish doimiysi va yadrolar soni bo‘yicha aktivlik (Bk).", inputs: [{ key: "lam", label: "Yemirilish doimiysi λ (10⁻⁶ s⁻¹)", value: 5, step: 0.5 }, { key: "N", label: "Yadrolar soni N (10¹⁴)", value: 4, step: 0.5 }], calc: ({ lam, N }) => { const A = (lam * 1e-6) * (N * 1e14); return { main: `A = ${(A / 1e6).toFixed(2)} MBq`, steps: [`A = ${(lam * 1e-6).toExponential(2)} × ${(N * 1e14).toExponential(2)} = ${A.toExponential(2)} Bq`] }; } },
-      { id: 11, category: "Radioaktivlik", title: "Alfa-yemirilishda zaryad va massa soni", formula: "Z' = Z - 2,   A' = A - 4", description: "Yadro α-zarra (⁴₂He) chiqarganda hosil bo‘ladigan yangi element raqamlari.", inputs: [{ key: "Z", label: "Boshlang‘ich zaryad soni Z", value: 92, step: 1 }, { key: "A", label: "Boshlang‘ich massa soni A", value: 238, step: 1 }], calc: ({ Z, A }) => { return { main: `Yangi yadro: A'=${A - 4}, Z'=${Z - 2}`, steps: [`Z' = ${Z} - 2 = ${Z - 2}`, `A' = ${A} - 4 = ${A - 4}`] }; } },
-      { id: 12, category: "Radioaktivlik", title: "Beta-minus yemirilishda zaryad soni", formula: "Z' = Z + 1,   A' = A", description: "Yadro β⁻-zarra (elektron) chiqarganda zaryad soni 1 ga ortadi, massa soni o‘zgarmaydi.", inputs: [{ key: "Z", label: "Boshlang‘ich zaryad soni Z", value: 6, step: 1 }, { key: "A", label: "Boshlang‘ich massa soni A", value: 14, step: 1 }], calc: ({ Z, A }) => { return { main: `Yangi yadro: A'=${A}, Z'=${Z + 1}`, steps: [`Z' = ${Z} + 1 = ${Z + 1}`, `A' = ${A} (o‘zgarmaydi)`] }; } },
+        // 2. RADIOAKTIV YEMIRILISH (7-12)
+        { id: 7, category: "Radioaktivlik", title: "Radioaktiv yemirilish qonuni (qolgan yadrolar)", formula: "N = N₀ · (1/2)^(t / T₁/₂)", description: "t vaqt o‘tgach yemirilmay qolgan yadrolar soni.", inputs: [{ key: "N0", label: "Boshlang‘ich yadrolar N₀ (10¹⁸)", value: 8, step: 1 }, { key: "t", label: "O‘tgan vaqt t (soat)", value: 6, step: 1 }, { key: "T", label: "Yarim yemirilish davri T₁/₂ (soat)", value: 3, step: 0.5 }], calc: ({ N0, t, T }) => { const N = N0 * Math.pow(0.5, t / T); return { main: `N = ${N.toFixed(3)} × 10¹⁸`, steps: [`t / T₁/₂ = ${(t / T).toFixed(2)} davr`, `N = ${N0} × 0.5^${(t / T).toFixed(2)} = ${N.toFixed(3)} × 10¹⁸`] }; } },
+        { id: 8, category: "Radioaktivlik", title: "Yemirilgan yadrolar ulushi / soni", formula: "ΔN = N₀ - N", description: "Berilgan vaqt ichida parchalanib ulgurgan yadrolar soni.", inputs: [{ key: "N0", label: "Boshlang‘ich soni N₀ (10¹⁵)", value: 10, step: 1 }, { key: "t", label: "Vaqt t (kun)", value: 16, step: 1 }, { key: "T", label: "Yarim yemirilish davri T₁/₂ (kun)", value: 8, step: 1 }], calc: ({ N0, t, T }) => { const N = N0 * Math.pow(0.5, t / T); const dN = N0 - N; return { main: `ΔN = ${dN.toFixed(3)} × 10¹⁵`, steps: [`Qolgan N = ${N.toFixed(3)} × 10¹⁵`, `ΔN = ${N0} - ${N.toFixed(3)} = ${dN.toFixed(3)} × 10¹⁵`] }; } },
+        { id: 9, category: "Radioaktivlik", title: "Yemirilish doimiysi", formula: "λ_yem = ln(2) / T₁/₂", description: "Yarim yemirilish davri T₁/₂ (s da) bo‘yicha yemirilish doimiysi.", inputs: [{ key: "Ts", label: "Yarim yemirilish davri T₁/₂ (s)", value: 693, step: 10 }], calc: ({ Ts }) => { const lam = Math.LN2 / Ts; return { main: `λ_yem = ${lam.toExponential(3)} s⁻¹`, steps: [`ln(2) ≈ 0.69315`, `λ_yem = 0.69315 / ${Ts} = ${lam.toExponential(3)} s⁻¹`] }; } },
+        { id: 10, category: "Radioaktivlik", title: "Radioaktiv aktivlik", formula: "A = λ_yem · N", description: "Yemirilish doimiysi va yadrolar soni bo‘yicha aktivlik (Bk).", inputs: [{ key: "lam", label: "Yemirilish doimiysi λ (10⁻⁶ s⁻¹)", value: 5, step: 0.5 }, { key: "N", label: "Yadrolar soni N (10¹⁴)", value: 4, step: 0.5 }], calc: ({ lam, N }) => { const A = (lam * 1e-6) * (N * 1e14); return { main: `A = ${(A / 1e6).toFixed(2)} MBq`, steps: [`A = ${(lam * 1e-6).Exponential(2)} × ${(N * 1e14).toExponential(2)} = ${A.toExponential(2)} Bq`] }; } },
+        { id: 11, category: "Radioaktivlik", title: "Alfa-yemirilishda zaryad va massa soni", formula: "Z' = Z - 2,   A' = A - 4", description: "Yadro α-zarra (⁴₂He) chiqarganda hosil bo‘ladigan yangi element raqamlari.", inputs: [{ key: "Z", label: "Boshlang‘ich zaryad soni Z", value: 92, step: 1 }, { key: "A", label: "Boshlang‘ich massa soni A", value: 238, step: 1 }], calc: ({ Z, A }) => { return { main: `Yangi yadro: A'=${A - 4}, Z'=${Z - 2}`, steps: [`Z' = ${Z} - 2 = ${Z - 2}`, `A' = ${A} - 4 = ${A - 4}`] }; } },
+        { id: 12, category: "Radioaktivlik", title: "Beta-minus yemirilishda zaryad soni", formula: "Z' = Z + 1,   A' = A", description: "Yadro β⁻-zarra (elektron) chiqarganda zaryad soni 1 ga ortadi, massa soni o‘zgarmaydi.", inputs: [{ key: "Z", label: "Boshlang‘ich zaryad soni Z", value: 6, step: 1 }, { key: "A", label: "Boshlang‘ich massa soni A", value: 14, step: 1 }], calc: ({ Z, A }) => { return { main: `Yangi yadro: A'=${A}, Z'=${Z + 1}`, steps: [`Z' = ${Z} + 1 = ${Z + 1}`, `A' = ${A} (o‘zgarmaydi)`] }; } },
 
-      // 3. BOG'LANISH ENERGIYASI VA MASSA DEFEKTI (13-18)
-      { id: 13, category: "Bog‘lanish energiyasi", title: "Massa defekti", formula: "Δm = Z·m_p + N·m_n - M_yadro", description: "Nuklonlar yig‘indisi va yadro massasi farqi (a.m.b. da).", inputs: [{ key: "Z", label: "Protonlar soni Z", value: 2, step: 1 }, { key: "N", label: "Neytronlar soni N", value: 2, step: 1 }, { key: "My", label: "Yadro massasi M_yadro (a.m.b.)", value: 4.0015, step: 0.001 }], calc: ({ Z, N, My }) => { const dm = Z * 1.00728 + N * 1.00866 - My; return { main: `Δm = ${dm.toFixed(5)} a.m.b.`, steps: [`Z·m_p + N·m_n ≈ ${(Z * 1.00728 + N * 1.00866).toFixed(5)} a.m.b.`, `Δm = ${dm.toFixed(5)} a.m.b.`] }; } },
-      { id: 14, category: "Bog‘lanish energiyasi", title: "Yadro bog‘lanish energiyasi (MeV)", formula: "E_b ≈ Δm · 931.5 MeV", description: "Massa defekti (a.m.b. da) bo‘yicha yadro bog‘lanish energiyasi.", inputs: [{ key: "dm", label: "Massa defekti Δm (a.m.b.)", value: 0.0304, step: 0.001 }], calc: ({ dm }) => { const Eb = dm * 931.5; return { main: `E_b = ${Eb.toFixed(2)} MeV`, steps: [`1 a.m.b. ≈ 931.5 MeV`, `E_b = ${dm} × 931.5 = ${Eb.toFixed(2)} MeV`] }; } },
-      { id: 15, category: "Bog‘lanish energiyasi", title: "Solishtirma bog‘lanish energiyasi", formula: "ε_b = E_b / A", description: "Bog‘lanish energiyasi E_b va nuklonlar soni A bo‘yicha bir nuklonga to‘g‘ri keluvchi energiya.", inputs: [{ key: "Eb", label: "Bog‘lanish energiyasi E_b (MeV)", value: 28.3, step: 1 }, { key: "A", label: "Massa soni A", value: 4, step: 1 }], calc: ({ Eb, A }) => { const eps = Eb / A; return { main: `ε_b = ${eps.toFixed(3)} MeV/nuklon`, steps: [`ε_b = ${Eb} / ${A} = ${eps.toFixed(3)} MeV`] }; } },
-      { id: 16, category: "Bog‘lanish energiyasi", title: "Eynshteyn massa–energiya ekvivalentligi", formula: "E = Δm · c²", description: "Massa o‘zgarishi Δm (kg da) ga mos energiya (Joul da).", inputs: [{ key: "dmUg", label: "Massa o‘zgarishi Δm (μg)", value: 1, step: 0.1 }], calc: ({ dmUg }) => { const E = (dmUg * 1e-9) * C_VEL * C_VEL; return { main: `E = ${(E / 1e6).toFixed(2)} MJ`, steps: [`Δm = ${(dmUg * 1e-9).toExponential(2)} kg`, `E = ${E.toExponential(3)} J = ${(E / 1e6).toFixed(2)} MJ`] }; } },
-      { id: 17, category: "Bog‘lanish energiyasi", title: "Yadro reaksiyasi energetik chiqishi", formula: "Q_reak = E_mahsulot - E_dastlabki", description: "Reaksiya natijasida ajralgan yoki yutilgan energiya (MeV).", inputs: [{ key: "E1", label: "Dastlabki energiya (MeV)", value: 175.9, step: 1 }, { key: "E2", label: "Mahsulotlar energiyasi (MeV)", value: 196.2, step: 1 }], calc: ({ E1, E2 }) => { const Q = E2 - E1; return { main: `Q = ${Q.toFixed(2)} MeV`, steps: [`Q = ${E2} - ${E1} = ${Q.toFixed(2)} MeV (${Q >= 0 ? "ekzotermik" : " endotermik"})`] }; } },
-      { id: 18, category: "Bog‘lanish energiyasi", title: "Yadro yoqilg‘isi energiyasi (bo‘linish)", formula: "E_um = N_bo‘l · E_bir", description: "Bo‘lingan yadrolar soni (10¹⁸) va bir bo‘linish energiyasi (200 MeV) bo‘yicha energiya.", inputs: [{ key: "N18", label: "Bo‘lingan yadrolar (10¹⁸)", value: 5, step: 0.5 }, { key: "Emev", label: "Bir bo‘linish energiyasi (MeV)", value: 200, step: 5 }], calc: ({ N18, Emev }) => { const EJ = (N18 * 1e18) * (Emev * 1e6 * 1.602e-19); return { main: `E = ${EJ.toFixed(2)} MJ`, steps: [`E = ${(N18 * 1e18).toExponential(2)} × ${Emev} MeV`, `E = ${EJ.toFixed(2)} MJ`] }; } },
+        // 3. BOG'LANISH ENERGIYASI VA MASSA DEFEKTI (13-18)
+        { id: 13, category: "Bog‘lanish energiyasi", title: "Massa defekti", formula: "Δm = Z·m_p + N·m_n - M_yadro", description: "Nuklonlar yig‘indisi va yadro massasi farqi (a.m.b. da).", inputs: [{ key: "Z", label: "Protonlar soni Z", value: 2, step: 1 }, { key: "N", label: "Neytronlar soni N", value: 2, step: 1 }, { key: "My", label: "Yadro massasi M_yadro (a.m.b.)", value: 4.0015, step: 0.001 }], calc: ({ Z, N, My }) => { const dm = Z * 1.00728 + N * 1.00866 - My; return { main: `Δm = ${dm.toFixed(5)} a.m.b.`, steps: [`Z·m_p + N·m_n ≈ ${(Z * 1.00728 + N * 1.00866).toFixed(5)} a.m.b.`, `Δm = ${dm.toFixed(5)} a.m.b.`] }; } },
+        { id: 14, category: "Bog‘lanish energiyasi", title: "Yadro bog‘lanish energiyasi (MeV)", formula: "E_b ≈ Δm · 931.5 MeV", description: "Massa defekti (a.m.b. da) bo‘yicha yadro bog‘lanish energiyasi.", inputs: [{ key: "dm", label: "Massa defekti Δm (a.m.b.)", value: 0.0304, step: 0.001 }], calc: ({ dm }) => { const Eb = dm * 931.5; return { main: `E_b = ${Eb.toFixed(2)} MeV`, steps: [`1 a.m.b. ≈ 931.5 MeV`, `E_b = ${dm} × 931.5 = ${Eb.toFixed(2)} MeV`] }; } },
+        { id: 15, category: "Bog‘lanish energiyasi", title: "Solishtirma bog‘lanish energiyasi", formula: "ε_b = E_b / A", description: "Bog‘lanish energiyasi E_b va nuklonlar soni A bo‘yicha bir nuklonga to‘g‘ri keluvchi energiya.", inputs: [{ key: "Eb", label: "Bog‘lanish energiyasi E_b (MeV)", value: 28.3, step: 1 }, { key: "A", label: "Massa soni A", value: 4, step: 1 }], calc: ({ Eb, A }) => { const eps = Eb / A; return { main: `ε_b = ${eps.toFixed(3)} MeV/nuklon`, steps: [`ε_b = ${Eb} / ${A} = ${eps.toFixed(3)} MeV`] }; } },
+        { id: 16, category: "Bog‘lanish energiyasi", title: "Eynshteyn massa–energiya ekvivalentligi", formula: "E = Δm · c²", description: "Massa o‘zgarishi Δm (kg da) ga mos energiya (Joul da).", inputs: [{ key: "dmUg", label: "Massa o‘zgarishi Δm (μg)", value: 1, step: 0.1 }], calc: ({ dmUg }) => { const E = (dmUg * 1e-9) * C_VEL * C_VEL; return { main: `E = ${(E / 1e6).toFixed(2)} MJ`, steps: [`Δm = ${(dmUg * 1e-9).toExponential(2)} kg`, `E = ${E.toExponential(3)} J = ${(E / 1e6).toFixed(2)} MJ`] }; } },
+        { id: 17, category: "Bog‘lanish energiyasi", title: "Yadro reaksiyasi energetik chiqishi", formula: "Q_reak = E_mahsulot - E_dastlabki", description: "Reaksiya natijasida ajralgan yoki yutilgan energiya (MeV).", inputs: [{ key: "E1", label: "Dastlabki energiya (MeV)", value: 175.9, step: 1 }, { key: "E2", label: "Mahsulotlar energiyasi (MeV)", value: 196.2, step: 1 }], calc: ({ E1, E2 }) => { const Q = E2 - E1; return { main: `Q = ${Q.toFixed(2)} MeV`, steps: [`Q = ${E2} - ${E1} = ${Q.toFixed(2)} MeV (${Q >= 0 ? "ekzotermik" : "endotermik"})`] }; } },
+        { id: 18, category: "Bog‘lanish energiyasi", title: "Yadro yoqilg‘isi energiyasi (bo‘linish)", formula: "E_um = N_bo‘l · E_bir", description: "Bo‘lingan yadrolar soni (10¹⁸) va bir bo‘linish energiyasi (200 MeV) bo‘yicha energiya.", inputs: [{ key: "N18", label: "Bo‘lingan yadrolar (10¹⁸)", value: 5, step: 0.5 }, { key: "Emev", label: "Bir bo‘linish energiyasi (MeV)", value: 200, step: 5 }], calc: ({ N18, Emev }) => { const EJ = (N18 * 1e18) * (Emev * 1e6 * 1.602e-19); return { main: `E = ${EJ.toFixed(2)} MJ`, steps: [`E = ${(N18 * 1e18).toExponential(2)} × ${Emev} MeV`, `E = ${EJ.toFixed(2)} MJ`] }; } },
 
-      // 4. DOZIMETRIYA VA RADIATSIYA XAVFSIZLIGI (19-24)
-      { id: 19, category: "Dozimetriya", title: "Yutilgan doza", formula: "D = E_yut / m", description: "Massasi m (kg) bo‘lgan modda yutgan ionlashtiruvchi nurlanish energiyasi E_yut (mJ da) bo‘yicha doza (Gy).", inputs: [{ key: "EmJ", label: "Yutilgan energiya E_yut (mJ)", value: 50, step: 5 }, { key: "m", label: "Massa m (kg)", value: 2, step: 0.2 }], calc: ({ EmJ, m }) => { const D = (EmJ * 1e-3) / m; return { main: `D = ${D.toFixed(4)} Gy`, steps: [`E_yut = ${(EmJ * 1e-3).toFixed(4)} J`, `D = ${(EmJ * 1e-3).toFixed(4)} / ${m} = ${D.toFixed(4)} Gy`] }; } },
-      { id: 20, category: "Dozimetriya", title: "Ekvivalent doza", formula: "H = w_R · D", description: "Nurlanishning sifat (radiatsion og‘irlik) koeffitsiyenti w_R va yutilgan doza D (mGy da) bo‘yicha ekvivalent doza (mSv).", inputs: [{ key: "wR", label: "Og‘irlik koeffitsiyenti w_R", value: 1, step: 0.5 }, { key: "DmGy", label: "Yutilgan doza D (mGy)", value: 15, step: 1 }], calc: ({ wR, DmGy }) => { const H = wR * DmGy; return { main: `H = ${H.toFixed(2)} mSv`, steps: [`H = ${wR} × ${DmGy} = ${H.toFixed(2)} mSv`] }; } },
-      { id: 21, category: "Dozimetriya", title: "Doza quvvati", formula: "P_d = D / t", description: "Yutilgan doza D (mGy) va nurlanish vaqti t (soat) bo‘yicha doza quvvati.", inputs: [{ key: "DmGy", label: "Doza D (mGy)", value: 12, step: 1 }, { key: "t", label: "Vaqt t (soat)", value: 4, step: 0.5 }], calc: ({ DmGy, t }) => { const Pd = DmGy / t; return { main: `P_d = ${Pd.toFixed(2)} mGy/soat`, steps: [`P_d = ${DmGy} / ${t} = ${Pd.toFixed(2)} mGy/soat`] }; } },
-      { id: 22, category: "Dozimetriya", title: "Zaryadlangan zarracha kinetik energiyasi", formula: "E_k = q · U_tez", description: "Tezlatuvchi potensiallar farqi U_tez (kV da) da olingan energiya (keV).", inputs: [{ key: "z", label: "Zaryad karraligi z (e birlikda)", value: 1, step: 1 }, { key: "UkV", label: "Tezlatuvchi kuchlanish (kV)", value: 50, step: 5 }], calc: ({ z, UkV }) => { const keV = z * UkV; return { main: `E_k = ${keV.toFixed(1)} keV`, steps: [`E_k = ${z} × ${UkV} keV = ${keV.toFixed(1)} keV`] }; } },
-      { id: 23, category: "Dozimetriya", title: "Zarrachaning magnit maydondagi aylanish radiusi", formula: "r_L = (m · v) / (|q| · B)", description: "Magnit maydonga perpendikulyar uchgan zarrachaning siklotron/Larmor radiusi.", inputs: [{ key: "mv", label: "Impuls p = m·v (10⁻²³ kg·m/s)", value: 4.8, step: 0.2 }, { key: "q19", label: "Zaryad |q| (10⁻¹⁹ C)", value: 1.6, step: 0.1 }, { key: "B", label: "Magnit induksiya B (T)", value: 0.3, step: 0.05 }], calc: ({ mv, q19, B }) => { const r = (mv * 1e-23) / ((q19 * 1e-19) * B); return { main: `r_L = ${(r * 1000).toFixed(2)} mm`, steps: [`r_L = ${r.toExponential(3)} m = ${(r * 1000).toFixed(2)} mm`] }; } },
-      { id: 24, category: "Dozimetriya", title: "Siklotron aylanish chastotasi", formula: "f_c = (|q| · B) / (2π · m)", description: "Zaryad, magnit induksiya va massa bo‘yicha aylanish chastotasi.", inputs: [{ key: "q19", label: "Zaryad |q| (10⁻¹⁹ C)", value: 1.6, step: 0.1 }, { key: "B", label: "Magnit induksiya B (T)", value: 1, step: 0.1 }, { key: "m27", label: "Massa m (10⁻²⁷ kg)", value: 1.67, step: 0.05 }], calc: ({ q19, B, m27 }) => { const fc = ((q19 * 1e-19) * B) / (2 * Math.PI * (m27 * 1e-27)); return { main: `f_c = ${(fc / 1e6).toFixed(2)} MHz`, steps: [`f_c = ${fc.toExponential(3)} Hz = ${(fc / 1e6).toFixed(2)} MHz`] }; } },
+        // 4. DOZIMETRIYA VA RADIATSIYA XAVFSIZLIGI (19-24)
+        { id: 19, category: "Dozimetriya", title: "Yutilgan doza", formula: "D = E_yut / m", description: "Massasi m (kg) bo‘lgan modda yutgan ionlashtiruvchi nurlanish energiyasi E_yut (mJ da) bo‘yicha doza (Gy).", inputs: [{ key: "EmJ", label: "Yutilgan energiya E_yut (mJ)", value: 50, step: 5 }, { key: "m", label: "Massa m (kg)", value: 2, step: 0.2 }], calc: ({ EmJ, m }) => { const D = (EmJ * 1e-3) / m; return { main: `D = ${D.toFixed(4)} Gy`, steps: [`E_yut = ${(EmJ * 1e-3).toFixed(4)} J`, `D = ${(EmJ * 1e-3).toFixed(4)} / ${m} = ${D.toFixed(4)} Gy`] }; } },
+        { id: 20, category: "Dozimetriya", title: "Ekvivalent doza", formula: "H = w_R · D", description: "Nurlanishning sifat (radiatsion og‘irlik) koeffitsiyenti w_R va yutilgan doza D (mGy da) bo‘yicha ekvivalent doza (mSv).", inputs: [{ key: "wR", label: "Og‘irlik koeffitsiyenti w_R", value: 1, step: 0.5 }, { key: "DmGy", label: "Yutilgan doza D (mGy)", value: 15, step: 1 }], calc: ({ wR, DmGy }) => { const H = wR * DmGy; return { main: `H = ${H.toFixed(2)} mSv`, steps: [`H = ${wR} × ${DmGy} = ${H.toFixed(2)} mSv`] }; } },
+        { id: 21, category: "Dozimetriya", title: "Doza quvvati", formula: "P_d = D / t", description: "Yutilgan doza D (mGy) va nurlanish vaqti t (soat) bo‘yicha doza quvvati.", inputs: [{ key: "DmGy", label: "Doza D (mGy)", value: 12, step: 1 }, { key: "t", label: "Vaqt t (soat)", value: 4, step: 0.5 }], calc: ({ DmGy, t }) => { const Pd = DmGy / t; return { main: `P_d = ${Pd.toFixed(2)} mGy/soat`, steps: [`P_d = ${DmGy} / ${t} = ${Pd.toFixed(2)} mGy/soat`] }; } },
+        { id: 22, category: "Dozimetriya", title: "Zaryadlangan zarracha kinetik energiyasi", formula: "E_k = q · U_tez", description: "Tezlatuvchi potensiallar farqi U_tez (kV da) da olingan energiya (keV).", inputs: [{ key: "z", label: "Zaryad karraligi z (e birlikda)", value: 1, step: 1 }, { key: "UkV", label: "Tezlatuvchi kuchlanish (kV)", value: 50, step: 5 }], calc: ({ z, UkV }) => { const keV = z * UkV; return { main: `E_k = ${keV.toFixed(1)} keV`, steps: [`E_k = ${z} × ${UkV} keV = ${keV.toFixed(1)} keV`] }; } },
+        { id: 23, category: "Dozimetriya", title: "Zarrachaning magnit maydondagi aylanish radiusi", formula: "r_L = (m · v) / (|q| · B)", description: "Magnit maydonga perpendikulyar uchgan zarrachaning siklotron/Larmor radiusi.", inputs: [{ key: "mv", label: "Impuls p = m·v (10⁻²³ kg·m/s)", value: 4.8, step: 0.2 }, { key: "q19", label: "Zaryad |q| (10⁻¹⁹ C)", value: 1.6, step: 0.1 }, { key: "B", label: "Magnit induksiya B (T)", value: 0.3, step: 0.05 }], calc: ({ mv, q19, B }) => { const r = (mv * 1e-23) / ((q19 * 1e-19) * B); return { main: `r_L = ${(r * 1000).toFixed(2)} mm`, steps: [`r_L = ${r.toExponential(3)} m = ${(r * 1000).toFixed(2)} mm`] }; } },
+        { id: 24, category: "Dozimetriya", title: "Siklotron aylanish chastotasi", formula: "f_c = (|q| · B) / (2π · m)", description: "Zaryad, magnit induksiya va massa bo‘yicha aylanish chastotasi.", inputs: [{ key: "q19", label: "Zaryad |q| (10⁻¹⁹ C)", value: 1.6, step: 0.1 }, { key: "B", label: "Magnit induksiya B (T)", value: 1, step: 0.1 }, { key: "m27", label: "Massa m (10⁻²⁷ kg)", value: 1.67, step: 0.05 }], calc: ({ q19, B, m27 }) => { const fc = ((q19 * 1e-19) * B) / (2 * Math.PI * (m27 * 1e-27)); return { main: `f_c = ${(fc / 1e6).toFixed(2)} MHz`, steps: [`f_c = ${fc.toExponential(3)} Hz = ${(fc / 1e6).toFixed(2)} MHz`] }; } },
 
-      // 5. KOMPTON EFFEKTI VA RENTGEN NURLARI (25-30)
-      { id: 25, category: "Kvant va yadro", title: "Kompton siljishi", formula: "Δλ = λ_C · (1 - cos(θ)) (λ_C ≈ 2.426 pm)", description: "θ sochilish burchagida foton to‘lqin uzunligining ortishi (pikometr, pm).", inputs: [{ key: "theta", label: "Sochilish burchagi θ (°)", value: 90, step: 15 }], calc: ({ theta }) => { const dLam = 2.4263 * (1 - Math.cos((theta * Math.PI) / 180)); return { main: `Δλ = ${dLam.toFixed(4)} pm`, steps: [`cos(${theta}°) = ${Math.cos((theta * Math.PI) / 180).toFixed(4)}`, `Δλ = 2.4263 × (1 - ${Math.cos((theta * Math.PI) / 180).toFixed(4)}) = ${dLam.toFixed(4)} pm`] }; } },
-      { id: 26, category: "Kvant va yadro", title: "Sochilgan foton to‘lqin uzunligi", formula: "λ' = λ₀ + Δλ", description: "Boshlang‘ich to‘lqin uzunligi λ₀ va Kompton siljishi Δλ bo‘yicha yangi to‘lqin uzunligi.", inputs: [{ key: "lam0", label: "Boshlang‘ich λ₀ (pm)", value: 20, step: 1 }, { key: "dLam", label: "Siljish Δλ (pm)", value: 2.426, step: 0.1 }], calc: ({ lam0, dLam }) => { return { main: `λ' = ${(lam0 + dLam).toFixed(3)} pm`, steps: [`λ' = ${lam0} + ${dLam} = ${(lam0 + dLam).toFixed(3)} pm`] }; } },
-      { id: 27, category: "Kvant va yadro", title: "Rentgen nurlanishining minimal to‘lqin uzunligi", formula: "λ_min ≈ 1240 / U (nm, U V da)", description: "Anod kuchlanishi U (kV da) bo‘yicha tormozlanish rentgen spektrining qisqa to‘lqin chegarasi.", inputs: [{ key: "UkV", label: "Anod kuchlanishi U (kV)", value: 40, step: 2 }], calc: ({ UkV }) => { const lamPm = 1240 / UkV; return { main: `λ_min = ${lamPm.toFixed(2)} pm`, steps: [`λ_min = 1240 nm / (${UkV}×10³ V) = ${lamPm.toFixed(2)} pm`] }; } },
-      { id: 28, category: "Kvant va yadro", title: "Neytronlar ko‘payish koeffitsiyenti (zanjir reaksiya)", formula: "N_k = k_eff · N_old", description: "Ko‘payish koeffitsiyenti k_eff bo‘yicha keyingi avlod neytronlari soni.", inputs: [{ key: "keff", label: "Ko‘payish koeffitsiyenti k_eff", value: 1.02, step: 0.01 }, { key: "Nold", label: "Avvalgi neytronlar (10¹²)", value: 100, step: 10 }], calc: ({ keff, Nold }) => { const Nk = keff * Nold; return { main: `N_keyingi = ${Nk.toFixed(2)} × 10¹²`, steps: [`k_eff = ${keff} (${keff > 1 ? "ortuvchi" : keff < 1 ? "so‘nuvchi" : "kritik"})`, `N_keyingi = ${keff} × ${Nold} = ${Nk.toFixed(2)} × 10¹²`] }; } },
-      { id: 29, category: "Kvant va yadro", title: "Spektral chiziq energiyasi (eV)", formula: "E (eV) ≈ 1240 / λ (nm)", description: "To‘lqin uzunligi λ (nm) bo‘yicha kvant o‘tish energiyasi.", inputs: [{ key: "lamNm", label: "To‘lqin uzunligi λ (nm)", value: 486, step: 5 }], calc: ({ lamNm }) => { const E = 1240 / lamNm; return { main: `E = ${E.toFixed(3)} eV`, steps: [`E ≈ 1240 / ${lamNm} = ${E.toFixed(3)} eV`] }; } },
-      { id: 30, category: "Kvant va yadro", title: "Radioaktiv namuna massasi qoldig‘i", formula: "m = m₀ · (1/2)^(t / T₁/₂)", description: "t vaqt o‘tgach qolgan radioaktiv modda massasi.", inputs: [{ key: "m0", label: "Boshlang‘ich massa m₀ (g)", value: 64, step: 2 }, { key: "t", label: "Vaqt t (yil)", value: 10, step: 1 }, { key: "T", label: "Yarim yemirilish davri T₁/₂ (yil)", value: 5, step: 0.5 }], calc: ({ m0, t, T }) => { const m = m0 * Math.pow(0.5, t / T); return { main: `m = ${m.toFixed(3)} g`, steps: [`m = ${m0} × 0.5^(${t}/${T}) = ${m.toFixed(3)} g`] }; } }
-    ];
-
-    const categories = ["Barchasi", ...new Set(experiments.map((e) => e.category))];
-    let selectedCategory = "Barchasi";
-    let activeExpId = experiments[0].id;
-    const categoryFiltersEl = document.getElementById("categoryFilters");
-    const experimentListEl = document.getElementById("experimentList");
-    const searchInputEl = document.getElementById("searchInput");
-
-    function renderFilters() {
-      categoryFiltersEl.innerHTML = "";
-      categories.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = cat;
-        btn.className = `filter-btn ${selectedCategory === cat ? "active" : ""}`;
-        btn.addEventListener("click", () => { selectedCategory = cat; renderFilters(); renderList(); });
-        categoryFiltersEl.appendChild(btn);
-      });
-    }
-    function getFilteredExperiments() {
-      const q = searchInputEl.value.trim().toLowerCase();
-      return experiments.filter((exp) => {
-        const matchCat = selectedCategory === "Barchasi" || exp.category === selectedCategory;
-        const matchQuery = !q || exp.title.toLowerCase().includes(q) || exp.formula.toLowerCase().includes(q) || exp.category.toLowerCase().includes(q) || String(exp.id) === q;
-        return matchCat && matchQuery;
-      });
-    }
-    function renderList() {
-      const list = getFilteredExperiments();
-      experimentListEl.innerHTML = "";
-      if (!list.length) { experimentListEl.innerHTML = '<div class="p-4 text-sm opacity-75">Mos tajriba topilmadi.</div>'; return; }
-      if (!list.some((e) => e.id === activeExpId)) activeExpId = list[0].id;
-      list.forEach((exp) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `exp-item ${exp.id === activeExpId ? "active" : ""}`;
-        btn.innerHTML = `<div class="text-xs opacity-70">${exp.id}-tajriba · ${exp.category}</div><div class="font-semibold text-sm mt-0.5">${exp.title}</div><div class="text-xs opacity-75 mt-1">${exp.formula}</div>`;
-        btn.addEventListener("click", () => { activeExpId = exp.id; renderList(); renderWorkspace(); });
-        experimentListEl.appendChild(btn);
-      });
-    }
-    function getInputValues(exp) {
-      const vals = {};
-      exp.inputs.forEach((inp) => { const el = document.getElementById(`inp_${inp.key}`); vals[inp.key] = el ? parseFloat(el.value) || 0 : inp.value; });
-      return vals;
-    }
-    function renderResult(exp) {
-      const res = exp.calc(getInputValues(exp));
-      document.getElementById("resultMain").textContent = res.main;
-      document.getElementById("resultSteps").innerHTML = res.steps.map((s) => `<div>• ${s}</div>`).join("");
-    }
-    function renderWorkspace() {
-      const exp = experiments.find((e) => e.id === activeExpId) || experiments[0];
-      document.getElementById("expBadge").textContent = exp.category;
-      document.getElementById("expNumber").textContent = `${exp.id} / ${experiments.length} tajriba`;
-      document.getElementById("expTitle").textContent = exp.title;
-      document.getElementById("expDesc").textContent = exp.description;
-      document.getElementById("expFormula").textContent = exp.formula;
-      const inputsGrid = document.getElementById("inputsGrid");
-      inputsGrid.innerHTML = "";
-      exp.inputs.forEach((inp) => {
-        const wrap = document.createElement("div");
-        wrap.innerHTML = `<label for="inp_${inp.key}" class="block text-sm font-medium mb-1">${inp.label}</label><input id="inp_${inp.key}" type="number" step="${inp.step}" value="${inp.value}" class="w-full px-3.5 py-2 rounded-xl border border-slate-500/40 bg-transparent text-sm outline-none focus:border-sky-500" />`;
-        inputsGrid.appendChild(wrap);
-        wrap.querySelector("input").addEventListener("input", () => renderResult(exp));
-      });
-      document.getElementById("calcBtn").onclick = () => renderResult(exp);
-      document.getElementById("resetBtn").onclick = () => { exp.inputs.forEach((inp) => { const el = document.getElementById(`inp_${inp.key}`); if (el) el.value = inp.value; }); renderResult(exp); };
-      renderResult(exp);
-    }
-    searchInputEl.addEventListener("input", () => { renderList(); renderWorkspace(); });
-    renderFilters(); renderList(); renderWorkspace();
-  </script>
-  <script>
-    window.LAB_EXPERIMENTS = [
-      // shu bo'limdagi 30 ta tajriba massivi
-    ];
+        // 5. KOMPTON EFFEKTI VA RENTGEN NURLARI (25-30)
+        { id: 25, category: "Kvant va yadro", title: "Kompton siljishi", formula: "Δλ = λ_C · (1 - cos(θ)) (λ_C ≈ 2.426 pm)", description: "θ sochilish burchagida foton to‘lqin uzunligining ortishi (pikometr, pm).", inputs: [{ key: "theta", label: "Sochilish burchagi θ (°)", value: 90, step: 15 }], calc: ({ theta }) => { const dLam = 2.4263 * (1 - Math.cos((theta * Math.PI) / 180)); return { main: `Δλ = ${dLam.toFixed(4)} pm`, steps: [`cos(${theta}°) = ${Math.cos((theta * Math.PI) / 180).toFixed(4)}`, `Δλ = 2.4263 × (1 - ${Math.cos((theta * Math.PI) / 180).toFixed(4)}) = ${dLam.toFixed(4)} pm`] }; } },
+        { id: 26, category: "Kvant va yadro", title: "Sochilgan foton to‘lqin uzunligi", formula: "λ' = λ₀ + Δλ", description: "Boshlang‘ich to‘lqin uzunligi λ₀ va Kompton siljishi Δλ bo‘yicha yangi to‘lqin uzunligi.", inputs: [{ key: "lam0", label: "Boshlang‘ich λ₀ (pm)", value: 20, step: 1 }, { key: "dLam", label: "Siljish Δλ (pm)", value: 2.426, step: 0.1 }], calc: ({ lam0, dLam }) => { return { main: `λ' = ${(lam0 + dLam).toFixed(3)} pm`, steps: [`λ' = ${lam0} + ${dLam} = ${(lam0 + dLam).toFixed(3)} pm`] }; } },
+        { id: 27, category: "Kvant va yadro", title: "Rentgen nurlanishining minimal to‘lqin uzunligi", formula: "λ_min ≈ 1240 / U (nm, U V da)", description: "Anod kuchlanishi U (kV da) bo‘yicha tormozlanish rentgen spektrining qisqa to‘lqin chegarasi.", inputs: [{ key: "UkV", label: "Anod kuchlanishi U (kV)", value: 40, step: 2 }], calc: ({ UkV }) => { const lamPm = 1240 / UkV; return { main: `λ_min = ${lamPm.toFixed(2)} pm`, steps: [`λ_min = 1240 nm / (${UkV}×10³ V) = ${lamPm.toFixed(2)} pm`] }; } },
+        { id: 28, category: "Kvant va yadro", title: "Neytronlar ko‘payish koeffitsiyenti (zanjir reaksiya)", formula: "N_k = k_eff · N_old", description: "Ko‘payish koeffitsiyenti k_eff bo‘yicha keyingi avlod neytronlari soni.", inputs: [{ key: "keff", label: "Ko‘payish koeffitsiyenti k_eff", value: 1.02, step: 0.01 }, { key: "Nold", label: "Avvalgi neytronlar (10¹²)", value: 100, step: 10 }], calc: ({ keff, Nold }) => { const Nk = keff * Nold; return { main: `N_keyingi = ${Nk.toFixed(2)} × 10¹²`, steps: [`k_eff = ${keff} (${keff > 1 ? "ortuvchi" : keff < 1 ? "so‘nuvchi" : "kritik"})`, `N_keyingi = ${keff} × ${Nold} = ${Nk.toFixed(2)} × 10¹²`] }; } },
+        { id: 29, category: "Kvant va yadro", title: "Spektral chiziq energiyasi (eV)", formula: "E (eV) ≈ 1240 / λ (nm)", description: "To‘lqin uzunligi λ (nm) bo‘yicha kvant o‘tish energiyasi.", inputs: [{ key: "lamNm", label: "To‘lqin uzunligi λ (nm)", value: 486, step: 5 }], calc: ({ lamNm }) => { const E = 1240 / lamNm; return { main: `E = ${E.toFixed(3)} eV`, steps: [`E ≈ 1240 / ${lamNm} = ${E.toFixed(3)} eV`] }; } },
+        { id: 30, category: "Kvant va yadro", title: "Radioaktiv namuna massasi qoldig‘i", formula: "m = m₀ · (1/2)^(t / T₁/₂)", description: "t vaqt o‘tgach qolgan radioaktiv modda massasi.", inputs: [{ key: "m0", label: "Boshlang‘ich massa m₀ (g)", value: 64, step: 2 }, { key: "t", label: "Vaqt t (yil)", value: 10, step: 1 }, { key: "T", label: "Yarim yemirilish davri T₁/₂ (yil)", value: 5, step: 0.5 }], calc: ({ m0, t, T }) => { const m = m0 * Math.pow(0.5, t / T); return { main: `m = ${m.toFixed(3)} g`, steps: [`m = ${m0} × 0.5^(${t}/${T}) = ${m.toFixed(3)} g`] }; } }
+      ];
+    })();
   </script>
   <script src="app.js"></script>
 </body>
