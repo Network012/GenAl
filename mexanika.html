@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mexanika — GenAl (Generation Alpha) Virtual Laboratoriyasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="mechanics" class="min-h-screen flex flex-col">
+
+  <!-- Yuqori navigatsiya paneli -->
+  <header class="bg-slate-950/95 border-b border-slate-800 sticky top-0 z-30 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg shadow-sky-500/20">
+          GA
+        </div>
+        <div>
+          <span class="font-extrabold text-xl text-white">GenAl</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 ml-1">Generation Alpha</span>
+          <p class="text-[11px] text-slate-400">01-Bo‘lim • Kinematika va Dinamika Laboratoriyasi</p>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800 overflow-x-auto no-scrollbar text-xs">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Bosh sahifa</a>
+        <a href="mexanika.html" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold whitespace-nowrap">Mexanika</a>
+        <a href="molekulyar.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Molekulyar & Termo</a>
+        <a href="elektr.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Elektr & Magnetizm</a>
+        <a href="optika.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Optika</a>
+        <a href="atom.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Atom & Yadro</a>
+        <a href="formulalar.html" class="px-3 py-1.5 rounded-lg text-amber-400 hover:bg-slate-800 font-semibold whitespace-nowrap transition">📘 Formulalar</a>
+        <a href="biz-haqimizda.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Biz haqimizda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Chap tomon: Simulyatsiya + Batafsil Nazariya -->
+    <div class="lg:col-span-8 space-y-6">
+
+      <!-- Interaktiv Canvas Simulyator -->
+      <div class="relative bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
+        <div id="live-stats" class="absolute top-3 left-3 right-3 flex flex-wrap gap-2 pointer-events-none z-10"></div>
+        <canvas id="simCanvas" class="w-full h-[440px] block"></canvas>
+
+        <div class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="fireProjectile()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-lg shadow-emerald-500/20">
+              🚀 Snaryadni otish
+            </button>
+            <button id="btn-pause" onclick="togglePause()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition">
+              ⏸ Pauza
+            </button>
+            <button onclick="mechState.projectiles = []" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-400 font-medium text-xs transition">
+              ↺ Trayektoriyani tozalash
+            </button>
+          </div>
+          <span class="text-xs text-slate-400">Parametrlarni o‘zgartirib, nishonga tegishini tekshiring</span>
+        </div>
+      </div>
+
+      <!-- To'liq va chuqur nazariy qism -->
+      <article class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+        <div class="border-b border-slate-800 pb-4">
+          <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">Nazariy asoslar</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            1. Mexanika: Gorizontga burchak ostida otilgan jism harakati
+          </h1>
+        </div>
+
+        <p class="text-sm text-slate-300 leading-relaxed">
+          <strong>Mexanika</strong> — jismlarning fazodagi vaziyatining vaqt o‘tishi bilan o‘zgarishini (mexanik harakat) hamda bu harakatga sabab bo‘luvchi o‘zaro ta’sirlarni o‘rganuvchi fundamental fizika bo‘limidir. Klassik mexanika <strong>kinematika</strong> (harakatni geometrik va vaqtinchalik xususiyatlarini kuchlarni tahlil qilmasdan tavsiflaydi), <strong>dinamika</strong> (kuch, massa va harakat qonunlarini o‘rganadi) hamda <strong>statika</strong> (jismlarning muvozanat shartlarini tadqiq etadi) qismlaridan tashkil topadi.
+        </p>
+
+        <div class="space-y-2.5">
+          <h2 class="text-base sm:text-lg font-bold text-sky-400">Harakatning superpozitsiya prinsipi va traektoriya shakli</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Havo qarshiligi inobatga olinmagan ideal muhitda (vakuumda yoki yengil snaryad uchun taxminiy holda) gorizontga nisbatan <strong>α</strong> burchak ostida <strong>v₀</strong> boshlang‘ich tezlik bilan otilgan jismga faqat vertikal pastga yo‘nalgan og‘irlik kuchi <strong>F_og‘ = m·g</strong> ta’sir etadi. Nyutonning ikkinchi qonuniga binoan, jism faqat vertikal yo‘nalishda <strong>g</strong> tezlanishga ega bo‘ladi.
+          </p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Shu bois burchak ostida otilgan jismning murakkab parabolik harakatini ikkita o‘zaro perpendikulyar (mustaqil) yo‘nalishdagi harakatlar yig‘indisi sifatida qarash mumkin:
+          </p>
+        </div>
+
+        <ul class="list-disc list-inside text-sm text-slate-300 space-y-2 bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
+          <li>
+            <strong>Gorizontal (OX) o‘q bo‘ylab harakat:</strong> Gorizontal yo‘nalishda kuchning proyeksiyasi nolga teng (Fₓ = 0, aₓ = 0). Demak, tezlikning gorizontal tashkil etuvchisi harakat davomida o‘zgarmas qoladi: <code class="text-sky-300">vₓ = v₀ · cos(α)</code>. Vaqt <strong>t</strong> o‘tganda jismning gorizontal koordinatasi <code class="text-sky-300">x(t) = v₀ · cos(α) · t</code> formula bilan aniqlanadi.
+          </li>
+          <li>
+            <strong>Vertikal (OY) o‘q bo‘ylab harakat:</strong> Vertikal yo‘nalishda jismga erkin tushish tezlanishi <strong>g</strong> ta’sir qiladi (yuqoriga yo‘nalish musbat olinsa, aᵧ = -g). Ixtiyoriy <strong>t</strong> paytdagi vertikal tezlik <code class="text-amber-300">vᵧ(t) = v₀ · sin(α) - g · t</code>, balandlik esa <code class="text-amber-300">y(t) = v₀ · sin(α) · t - ½ · g · t²</code> ko‘rinishida ifodalanadi.
+          </li>
+          <li>
+            <strong>Harakatning eng yuqori nuqtasi:</strong> Jism ko‘tarilishdan tushishga o‘tadigan eng yuqori nuqtada vertikal tezlik nolga tenglashadi (vᵧ = 0). Bu paytga ketgan vaqt <code class="text-emerald-300">t_ko't = (v₀ · sin(α)) / g</code> ga teng bo‘ladi. Agar boshlang‘ich va oxirgi sath bir xil gorizontal chiziqda yotsa, tushish vaqti ham shunga teng bo‘lib, to‘liq uchish vaqti ikki hissa ortadi.
+          </li>
+          <li>
+            <strong>Eng katta uchish uzoqligi sharti:</strong> <code class="text-sky-300">L = (v₀² · sin(2α)) / g</code> formulasidan ko‘rinadiki, berilgan <strong>v₀</strong> va <strong>g</strong> qiymatlarida <strong>sin(2α)</strong> eng katta qiymati (ya’ni 1) ga erishganda masofa maksimal bo‘ladi. Bu <strong>2α = 90°</strong>, ya’ni <strong>α = 45°</strong> da yuz beradi. Shuningdek, yig‘indisi 90° ga teng bo‘lgan burchaklar (masalan, 30° va 60°) bir xil uchish uzoqligini beradi.
+          </li>
+        </ul>
+
+        <!-- Asosiy formulalar kartochkalari -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-sky-300">
+          <div class="formula-pill">
+            L = (v₀² · sin(2α)) / g
+            <div class="text-slate-400 text-[11px] font-sans mt-1">Gorizontal uchish uzoqligi (m)</div>
+          </div>
+          <div class="formula-pill">
+            H_max = (v₀² · sin²α) / (2g)
+            <div class="text-slate-400 text-[11px] font-sans mt-1">Maksimal ko‘tarilish balandligi (m)</div>
+          </div>
+          <div class="formula-pill">
+            T_uch = (2 · v₀ · sinα) / g
+            <div class="text-slate-400 text-[11px] font-sans mt-1">To‘liq parvoz vaqti (s)</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- O'ng panel: Parametrlar + Mini-Kalkulyator + Nazorat savoli -->
+    <aside class="lg:col-span-4 space-y-5">
+
+      <!-- Tajriba parametrlari -->
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <h2 class="text-sm font-bold text-white flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          Tajriba parametrlari
+        </h2>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">Boshlang‘ich tezlik (v₀)</span>
+            <strong class="text-sky-400" id="lbl-v0">28 m/s</strong>
+          </div>
+          <input type="range" min="10" max="42" value="28" class="w-full"
+            oninput="mechState.v0=+this.value; document.getElementById('lbl-v0').textContent=this.value+' m/s';">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">Otish burchagi (α)</span>
+            <strong class="text-sky-400" id="lbl-ang">45°</strong>
+          </div>
+          <input type="range" min="15" max="80" value="45" class="w-full"
+            oninput="mechState.angle=+this.value; document.getElementById('lbl-ang').textContent=this.value+'°';">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">Nishon masofasi (X_nishon)</span>
+            <strong class="text-rose-400" id="lbl-tar">80 m</strong>
+          </div>
+          <input type="range" min="25" max="115" value="80" class="w-full"
+            oninput="mechState.targetX=+this.value; document.getElementById('lbl-tar').textContent=this.value+' m';">
+        </div>
+      </div>
+
+      <!-- Mini-Kalkulyator -->
+      <div class="glass-card rounded-2xl p-5 border-sky-500/40 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">🧮 GenAl Mini-Kalkulyator</h2>
+          <div class="flex bg-slate-800 p-0.5 rounded-lg text-[11px]">
+            <button id="calc-mode-phys" onclick="switchCalcMode('physics')" class="px-2.5 py-1 rounded-md bg-sky-500 text-slate-950 font-bold">Formula</button>
+            <button id="calc-mode-std" onclick="switchCalcMode('standard')" class="px-2.5 py-1 rounded-md text-slate-300">Oddiy</button>
+          </div>
+        </div>
+
+        <!-- Formula kalkulyatori -->
+        <div id="calc-physics-box" class="space-y-2.5 text-xs">
+          <p class="text-slate-400">Uchish uzoqligi (L), Balandlik (H) va Vaqt (T):</p>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Tezlik v₀ (m/s)</label>
+              <input id="c-v0" type="number" value="28" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Burchak α (°)</label>
+              <input id="c-ang" type="number" value="45" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+            </div>
+          </div>
+          <button onclick="const v=+document.getElementById('c-v0').value, a=+document.getElementById('c-ang').value*Math.PI/180, g=9.81; const L=(v*v*Math.sin(2*a))/g; const H=(v*v*Math.pow(Math.sin(a),2))/(2*g); const T=(2*v*Math.sin(a))/g; document.getElementById('c-out').innerHTML='L = '+L.toFixed(2)+' m &nbsp;|&nbsp; H = '+H.toFixed(2)+' m<br><span class=\'text-sky-400\'>To‘liq uchish vaqti: T = '+T.toFixed(2)+' s</span>';"
+            class="w-full py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition">
+            Hisoblash (g = 9.81 m/s²)
+          </button>
+          <div id="c-out" class="bg-slate-950 p-2.5 rounded-lg text-center font-mono text-emerald-400 font-bold leading-relaxed">
+            L = 79.92 m &nbsp;|&nbsp; H = 19.98 m<br>
+            <span class="text-sky-400">To‘liq uchish vaqti: T = 4.04 s</span>
+          </div>
+        </div>
+
+        <!-- Oddiy kalkulyator -->
+        <div id="calc-standard-box" class="hidden space-y-2">
+          <input id="std-calc-display" type="text" readonly value="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-right font-mono text-sky-400 font-bold" />
+          <div class="grid grid-cols-4 gap-1 text-xs font-bold">
+            <button onclick="stdCalcInput('C')" class="p-2 rounded bg-rose-500/20 text-rose-400">C</button>
+            <button onclick="stdCalcInput('(')" class="p-2 rounded bg-slate-800">(</button>
+            <button onclick="stdCalcInput(')')" class="p-2 rounded bg-slate-800">)</button>
+            <button onclick="stdCalcInput('/')" class="p-2 rounded bg-sky-500/20 text-sky-400">÷</button>
+            <button onclick="stdCalcInput('7')" class="p-2 rounded bg-slate-800">7</button>
+            <button onclick="stdCalcInput('8')" class="p-2 rounded bg-slate-800">8</button>
+            <button onclick="stdCalcInput('9')" class="p-2 rounded bg-slate-800">9</button>
+            <button onclick="stdCalcInput('*')" class="p-2 rounded bg-sky-500/20 text-sky-400">×</button>
+            <button onclick="stdCalcInput('4')" class="p-2 rounded bg-slate-800">4</button>
+            <button onclick="stdCalcInput('5')" class="p-2 rounded bg-slate-800">5</button>
+            <button onclick="stdCalcInput('6')" class="p-2 rounded bg-slate-800">6</button>
+            <button onclick="stdCalcInput('-')" class="p-2 rounded bg-sky-500/20 text-sky-400">−</button>
+            <button onclick="stdCalcInput('1')" class="p-2 rounded bg-slate-800">1</button>
+            <button onclick="stdCalcInput('2')" class="p-2 rounded bg-slate-800">2</button>
+            <button onclick="stdCalcInput('3')" class="p-2 rounded bg-slate-800">3</button>
+            <button onclick="stdCalcInput('+')" class="p-2 rounded bg-sky-500/20 text-sky-400">+</button>
+            <button onclick="stdCalcInput('0')" class="col-span-2 p-2 rounded bg-slate-800">0</button>
+            <button onclick="stdCalcInput('.')" class="p-2 rounded bg-slate-800">.</button>
+            <button onclick="stdCalcInput('=')" class="p-2 rounded bg-emerald-500 text-slate-950">=</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mustaqil tekshiruv savoli -->
+      <div class="glass-card rounded-2xl p-5 space-y-3">
+        <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">🧠 Bilimni tekshirish</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Jism eng yuqori ko‘tarilish nuqtasiga yetgan paytda uning vertikal tezligi (vᵧ) nechaga teng bo‘ladi?
+        </p>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <button onclick="document.getElementById('q-ans-m').textContent='To‘g‘ri! Eng yuqori nuqtada vertikal tezlik 0 ga tenglashadi.'; document.getElementById('q-ans-m').className='text-xs text-emerald-400 font-semibold';" class="py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/40 border border-slate-700">0 m/s</button>
+          <button onclick="document.getElementById('q-ans-m').textContent='Noto‘g‘ri. Maksimal tezlik boshlang‘ich paytda yoki yerga tushishda bo‘ladi.'; document.getElementById('q-ans-m').className='text-xs text-rose-400';" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">v₀ ga teng</button>
+          <button onclick="document.getElementById('q-ans-m').textContent='Noto‘g‘ri. g — tezlanish birligi, tezlik emas.'; document.getElementById('q-ans-m').className='text-xs text-rose-400';" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">g ga teng</button>
+        </div>
+        <p id="q-ans-m" class="text-xs text-slate-400 min-h-[16px]"></p>
+      </div>
+
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
