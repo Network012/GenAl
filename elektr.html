@@ -7,714 +7,513 @@
   <link rel="icon" href="data:," />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .lab-shell {
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    @media (max-width: 960px) {
-      .lab-shell {
-        grid-template-columns: 1fr;
-      }
-    }
-    .exp-item {
-      width: 100%;
-      text-align: left;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 12px;
-      padding: 10px 12px;
-      transition: all 0.15s ease;
-      cursor: pointer;
-    }
-    .exp-item:hover {
-      border-color: #38bdf8;
-      transform: translateY(-1px);
-    }
-    .exp-item.active {
-      border-color: #0284c7;
-      background: rgba(2, 132, 199, 0.14);
-    }
-    .filter-btn {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .filter-btn.active {
-      background: #0284c7;
-      color: #ffffff;
-      border-color: #0284c7;
-    }
-    .formula-box {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background: rgba(15, 23, 42, 0.75);
-      color: #e2e8f0;
-      border-radius: 12px;
-      padding: 14px 16px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      font-size: 15px;
-    }
-  </style>
 </head>
-<body class="min-h-screen antialiased">
-  <header class="border-b border-slate-700/40 backdrop-blur sticky top-0 z-20">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3 font-bold text-lg">
-        <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-sm">GA</span>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-badge">GA</span>
         <span>GenAl — Elektr va Magnetizm (30 ta tajriba)</span>
       </a>
-      <nav class="flex flex-wrap items-center gap-2 text-sm">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Bosh sahifa</a>
-        <a href="mexanika.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Mexanika</a>
-        <a href="molekulyar.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Molekulyar</a>
-        <a href="elektr.html" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white">Elektr</a>
-        <a href="optika.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Optika</a>
-        <a href="atom.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Atom</a>
-        <a href="formulalar.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Formulalar</a>
-        <a href="biz-haqimizda.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Biz haqimizda</a>
+      <nav class="site-nav">
+        <a href="index.html" class="nav-link">Bosh sahifa</a>
+        <a href="mexanika.html" class="nav-link">Mexanika</a>
+        <a href="molekulyar.html" class="nav-link">Molekulyar</a>
+        <a href="elektr.html" class="nav-link">Elektr</a>
+        <a href="optika.html" class="nav-link">Optika</a>
+        <a href="atom.html" class="nav-link">Atom</a>
+        <a href="formulalar.html" class="nav-link">Formulalar</a>
+        <a href="biz-haqimizda.html" class="nav-link">Biz haqimizda</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 py-6">
-    <section class="mb-6">
-      <h1 class="text-2xl md:text-3xl font-bold mb-2">Elektr va magnetizm bo‘yicha 30 ta interaktiv tajriba</h1>
-      <p class="opacity-85 max-w-3xl">
-        Chap ro‘yxatdan 1 dan 30 gacha bo‘lgan tajribani tanlang, zaryad, kuchlanish, qarshilik, magnit maydon yoki chastota qiymatlarini o‘zgartirib natijani ko‘ring.
+  <main class="lab-main">
+    <section class="lab-hero">
+      <h1>Elektr va magnetizm bo‘yicha 30 ta interaktiv tajriba</h1>
+      <p>
+        Elektrostatika, o‘zgarmas tok qonunlari, ish, quvvat va issiqlik, magnetizm hamda induksiya va o‘zgaruvchan tok bo‘yicha 30 ta tajriba.
       </p>
     </section>
 
-    <section class="mb-5 flex flex-wrap items-center justify-between gap-3">
-      <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+    <section class="lab-toolbar">
+      <div id="categoryFilters" class="category-filters"></div>
       <input
         id="searchInput"
         type="text"
         placeholder="Tajriba yoki formula bo‘yicha qidirish..."
-        class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-500/40 bg-transparent text-sm outline-none focus:border-sky-500"
+        class="search-input"
       />
     </section>
 
     <div class="lab-shell">
-      <aside class="rounded-2xl border border-slate-500/30 p-3 max-h-[75vh] overflow-y-auto">
-        <div id="experimentList" class="space-y-2"></div>
+      <aside class="lab-sidebar">
+        <div id="experimentList" class="exp-list"></div>
       </aside>
 
-      <section id="workspace" class="rounded-2xl border border-slate-500/30 p-5 md:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span id="expBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/15 text-sky-400"></span>
-          <span id="expNumber" class="text-xs opacity-70"></span>
+      <section id="workspace" class="lab-workspace">
+        <div class="exp-top-row">
+          <span id="expBadge" class="exp-badge"></span>
+          <span id="expNumber" class="exp-counter"></span>
         </div>
 
-        <h2 id="expTitle" class="text-xl md:text-2xl font-bold mb-2"></h2>
-        <p id="expDesc" class="opacity-85 text-sm md:text-base mb-4"></p>
+        <h2 id="expTitle" class="exp-title"></h2>
+        <p id="expDesc" class="exp-desc"></p>
 
-        <div class="mb-5">
-          <div class="text-xs uppercase tracking-wider opacity-70 mb-1.5">Asosiy formula</div>
-          <div id="expFormula" class="formula-box"></div>
+        <div class="formula-label">Asosiy formula</div>
+        <div id="expFormula" class="formula-box"></div>
+
+        <div id="inputsGrid" class="inputs-grid"></div>
+
+        <div class="actions-row">
+          <button id="calcBtn" type="button" class="btn-primary">Hisoblash</button>
+          <button id="resetBtn" type="button" class="btn-secondary">Standart qiymatlar</button>
         </div>
 
-        <div id="inputsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5"></div>
-
-        <div class="flex flex-wrap gap-3 mb-6">
-          <button
-            id="calcBtn"
-            type="button"
-            class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-medium text-sm cursor-pointer"
-          >
-            Hisoblash
-          </button>
-          <button
-            id="resetBtn"
-            type="button"
-            class="px-4 py-2 rounded-xl border border-slate-500/40 hover:border-sky-500 text-sm cursor-pointer"
-          >
-            Standart qiymatlar
-          </button>
-        </div>
-
-        <div id="resultCard" class="rounded-2xl border border-sky-500/40 bg-sky-500/10 p-4 md:p-5">
-          <div class="text-xs uppercase tracking-wider opacity-75 mb-1">Hisoblangan natija</div>
-          <div id="resultMain" class="text-2xl font-bold text-sky-400 mb-2"></div>
-          <div id="resultSteps" class="text-sm opacity-90 space-y-1"></div>
+        <div id="resultCard" class="result-card">
+          <div class="result-label">Hisoblangan natija</div>
+          <div id="resultMain" class="result-main"></div>
+          <div id="resultSteps" class="result-steps"></div>
         </div>
       </section>
     </div>
   </main>
 
-  <script src="app.js"></script>
   <script>
-    const K_COULOMB = 8.98755e9;
-    const EPS_0 = 8.854e-12;
-    const MU_0 = 4 * Math.PI * 1e-7;
+    (() => {
+      const K_COULOMB = 8.98755e9;
+      const EPS_0 = 8.854e-12;
+      const MU_0 = 4 * Math.PI * 1e-7;
 
-    const experiments = [
-      // 1. ELEKTROSTATIKA (1-6)
-      {
-        id: 1, category: "Elektrostatika", title: "Kulon qonuni (o‘zaro ta’sir kuchi)",
-        formula: "F = k · |q₁ · q₂| / (ε · r²)",
-        description: "Ikki nuqtaviy elektr zaryad orasidagi o‘zaro ta’sir kuchini hisoblash (zaryadlar μC da).",
-        inputs: [
-          { key: "q1", label: "Birinchi zaryad q₁ (μC)", value: 4, step: 0.5 },
-          { key: "q2", label: "Ikkinchi zaryad q₂ (μC)", value: 6, step: 0.5 },
-          { key: "r", label: "Masofa r (m)", value: 0.2, step: 0.02 },
-          { key: "eps", label: "Muhitning dielektrik singdiruvchanligi ε", value: 1, step: 0.1 }
-        ],
-        calc: ({ q1, q2, r, eps }) => {
-          const Q1 = q1 * 1e-6;
-          const Q2 = q2 * 1e-6;
-          const F = (K_COULOMB * Math.abs(Q1 * Q2)) / (eps * r * r);
-          return { main: `F = ${F.toFixed(4)} N`, steps: [`q₁ = ${Q1.toExponential(2)} C, q₂ = ${Q2.toExponential(2)} C`, `F = ${F.toFixed(4)} N`] };
-        }
-      },
-      {
-        id: 2, category: "Elektrostatika", title: "Elektr maydon kuchlanganligi",
-        formula: "E = F / q",
-        description: "Elektr maydonning q zaryadga ta’sir etuvchi kuchi bo‘yicha kuchlanganligini topish.",
-        inputs: [
-          { key: "F", label: "Kuch F (N)", value: 0.08, step: 0.01 },
-          { key: "q", label: "Sinov zaryad q (μC)", value: 2, step: 0.2 }
-        ],
-        calc: ({ F, q }) => {
-          const E = F / (q * 1e-6);
-          return { main: `E = ${(E / 1000).toFixed(2)} kN/C`, steps: [`E = ${F} / ${(q * 1e-6).toExponential(2)} = ${E.toFixed(1)} N/C`] };
-        }
-      },
-      {
-        id: 3, category: "Elektrostatika", title: "Elektrostatik maydon potensiali",
-        formula: "φ = (k · q) / (ε · r)",
-        description: "Nuqtaviy zaryaddan r masofadagi elektr maydon potensialini hisoblash.",
-        inputs: [
-          { key: "q", label: "Zaryad q (μC)", value: 5, step: 0.5 },
-          { key: "r", label: "Masofa r (m)", value: 0.3, step: 0.05 },
-          { key: "eps", label: "Dielektrik singdiruvchanlik ε", value: 1, step: 0.1 }
-        ],
-        calc: ({ q, r, eps }) => {
-          const phi = (K_COULOMB * q * 1e-6) / (eps * r);
-          return { main: `φ = ${phi.toFixed(1)} V`, steps: [`φ = (8.99×10⁹ × ${(q * 1e-6).toExponential(2)}) / (${eps} × ${r}) = ${phi.toFixed(1)} V`] };
-        }
-      },
-      {
-        id: 4, category: "Elektrostatika", title: "Yassi kondensator elektr sig‘imi",
-        formula: "C = (ε · ε₀ · S) / d",
-        description: "Plastinalar yuzasi S, orasidagi masofa d va dielektrik ε bo‘yicha sig‘imni hisoblash.",
-        inputs: [
-          { key: "eps", label: "Dielektrik singdiruvchanlik ε", value: 2.5, step: 0.1 },
-          { key: "S", label: "Plastina yuzasi S (cm²)", value: 200, step: 10 },
-          { key: "d", label: "Plastinalar orasi d (mm)", value: 1, step: 0.1 }
-        ],
-        calc: ({ eps, S, d }) => {
-          const Sm2 = S * 1e-4;
-          const dm = d * 1e-3;
-          const C = (eps * EPS_0 * Sm2) / dm;
-          return { main: `C = ${(C * 1e12).toFixed(2)} pF`, steps: [`S = ${Sm2.toExponential(2)} m², d = ${dm.toExponential(2)} m`, `C = ${(C * 1e12).toFixed(2)} pF (${(C * 1e9).toFixed(4)} nF)`] };
-        }
-      },
-      {
-        id: 5, category: "Elektrostatika", title: "Kondensator elektr maydon energiyasi",
-        formula: "W = (C · U²) / 2",
-        description: "Sig‘imi C va kuchlanishi U bo‘lgan kondensatorning to‘plagan energiyasi.",
-        inputs: [
-          { key: "C", label: "Sig‘im C (μF)", value: 10, step: 1 },
-          { key: "U", label: "Kuchlanish U (V)", value: 120, step: 5 }
-        ],
-        calc: ({ C, U }) => {
-          const W = 0.5 * (C * 1e-6) * U * U;
-          return { main: `W = ${W.toFixed(4)} J`, steps: [`W = 0.5 × ${(C * 1e-6).toExponential(2)} × ${U}² = ${W.toFixed(4)} J`] };
-        }
-      },
-      {
-        id: 6, category: "Elektrostatika", title: "Kondensatorlarni ketma-ket va parallel ulash",
-        formula: "C_par = C₁ + C₂;   C_ket = (C₁·C₂)/(C₁+C₂)",
-        description: "Ikki kondensatorning parallel va ketma-ket ulangandagi umumiy sig‘imi.",
-        inputs: [
-          { key: "C1", label: "Birinchi sig‘im C₁ (μF)", value: 6, step: 1 },
-          { key: "C2", label: "Ikkinchi sig‘im C₂ (μF)", value: 12, step: 1 }
-        ],
-        calc: ({ C1, C2 }) => {
-          const cPar = C1 + C2;
-          const cKet = (C1 * C2) / (C1 + C2);
-          return { main: `C_par = ${cPar.toFixed(2)} μF`, steps: [`Parallel ulanish: C_par = ${C1} + ${C2} = ${cPar.toFixed(2)} μF`, `Ketma-ket ulanish: C_ket = (${C1}×${C2})/(${C1}+${C2}) = ${cKet.toFixed(2)} μF`] };
-        }
-      },
+      window.LAB_EXPERIMENTS = [
+        // 1. ELEKTROSTATIKA (1-6)
+        {
+          id: 1, category: "Elektrostatika", title: "Kulon qonuni (o‘zaro ta’sir kuchi)",
+          formula: "F = k · |q₁ · q₂| / (ε · r²)",
+          description: "Ikki nuqtaviy elektr zaryad orasidagi o‘zaro ta’sir kuchini hisoblash (zaryadlar μC da).",
+          inputs: [
+            { key: "q1", label: "Birinchi zaryad q₁ (μC)", value: 4, step: 0.5 },
+            { key: "q2", label: "Ikkinchi zaryad q₂ (μC)", value: 6, step: 0.5 },
+            { key: "r", label: "Masofa r (m)", value: 0.2, step: 0.02 },
+            { key: "eps", label: "Muhitning dielektrik singdiruvchanligi ε", value: 1, step: 0.1 }
+          ],
+          calc: ({ q1, q2, r, eps }) => {
+            const Q1 = q1 * 1e-6;
+            const Q2 = q2 * 1e-6;
+            const F = (K_COULOMB * Math.abs(Q1 * Q2)) / (eps * r * r);
+            return { main: `F = ${F.toFixed(4)} N`, steps: [`q₁ = ${Q1.toExponential(2)} C, q₂ = ${Q2.toExponential(2)} C`, `F = ${F.toFixed(4)} N`] };
+          }
+        },
+        {
+          id: 2, category: "Elektrostatika", title: "Elektr maydon kuchlanganligi",
+          formula: "E = F / q",
+          description: "Elektr maydonning q zaryadga ta’sir etuvchi kuchi bo‘yicha kuchlanganligini topish.",
+          inputs: [
+            { key: "F", label: "Kuch F (N)", value: 0.08, step: 0.01 },
+            { key: "q", label: "Sinov zaryad q (μC)", value: 2, step: 0.2 }
+          ],
+          calc: ({ F, q }) => {
+            const E = F / (q * 1e-6);
+            return { main: `E = ${(E / 1000).toFixed(2)} kN/C`, steps: [`E = ${F} / ${(q * 1e-6).toExponential(2)} = ${E.toFixed(1)} N/C`] };
+          }
+        },
+        {
+          id: 3, category: "Elektrostatika", title: "Elektrostatik maydon potensiali",
+          formula: "φ = (k · q) / (ε · r)",
+          description: "Nuqtaviy zaryaddan r masofadagi elektr maydon potensialini hisoblash.",
+          inputs: [
+            { key: "q", label: "Zaryad q (μC)", value: 5, step: 0.5 },
+            { key: "r", label: "Masofa r (m)", value: 0.3, step: 0.05 },
+            { key: "eps", label: "Dielektrik singdiruvchanlik ε", value: 1, step: 0.1 }
+          ],
+          calc: ({ q, r, eps }) => {
+            const phi = (K_COULOMB * q * 1e-6) / (eps * r);
+            return { main: `φ = ${phi.toFixed(1)} V`, steps: [`φ = (8.99×10⁹ × ${(q * 1e-6).toExponential(2)}) / (${eps} × ${r}) = ${phi.toFixed(1)} V`] };
+          }
+        },
+        {
+          id: 4, category: "Elektrostatika", title: "Yassi kondensator elektr sig‘imi",
+          formula: "C = (ε · ε₀ · S) / d",
+          description: "Plastinalar yuzasi S, orasidagi masofa d va dielektrik ε bo‘yicha sig‘imni hisoblash.",
+          inputs: [
+            { key: "eps", label: "Dielektrik singdiruvchanlik ε", value: 2.5, step: 0.1 },
+            { key: "S", label: "Plastina yuzasi S (cm²)", value: 200, step: 10 },
+            { key: "d", label: "Plastinalar orasi d (mm)", value: 1, step: 0.1 }
+          ],
+          calc: ({ eps, S, d }) => {
+            const Sm2 = S * 1e-4;
+            const dm = d * 1e-3;
+            const C = (eps * EPS_0 * Sm2) / dm;
+            return { main: `C = ${(C * 1e12).toFixed(2)} pF`, steps: [`S = ${Sm2.toExponential(2)} m², d = ${dm.toExponential(2)} m`, `C = ${(C * 1e12).toFixed(2)} pF (${(C * 1e9).toFixed(4)} nF)`] };
+          }
+        },
+        {
+          id: 5, category: "Elektrostatika", title: "Kondensator elektr maydon energiyasi",
+          formula: "W = (C · U²) / 2",
+          description: "Sig‘imi C va kuchlanishi U bo‘lgan kondensatorning to‘plagan energiyasi.",
+          inputs: [
+            { key: "C", label: "Sig‘im C (μF)", value: 10, step: 1 },
+            { key: "U", label: "Kuchlanish U (V)", value: 120, step: 5 }
+          ],
+          calc: ({ C, U }) => {
+            const W = 0.5 * (C * 1e-6) * U * U;
+            return { main: `W = ${W.toFixed(4)} J`, steps: [`W = 0.5 × ${(C * 1e-6).toExponential(2)} × ${U}² = ${W.toFixed(4)} J`] };
+          }
+        },
+        {
+          id: 6, category: "Elektrostatika", title: "Kondensatorlarni ketma-ket va parallel ulash",
+          formula: "C_par = C₁ + C₂;   C_ket = (C₁·C₂)/(C₁+C₂)",
+          description: "Ikki kondensatorning parallel va ketma-ket ulangandagi umumiy sig‘imi.",
+          inputs: [
+            { key: "C1", label: "Birinchi sig‘im C₁ (μF)", value: 6, step: 1 },
+            { key: "C2", label: "Ikkinchi sig‘im C₂ (μF)", value: 12, step: 1 }
+          ],
+          calc: ({ C1, C2 }) => {
+            const cPar = C1 + C2;
+            const cKet = (C1 * C2) / (C1 + C2);
+            return { main: `C_par = ${cPar.toFixed(2)} μF`, steps: [`Parallel ulanish: C_par = ${C1} + ${C2} = ${cPar.toFixed(2)} μF`, `Ketma-ket ulanish: C_ket = (${C1}×${C2})/(${C1}+${C2}) = ${cKet.toFixed(2)} μF`] };
+          }
+        },
 
-      // 2. O'ZGARMAS TOK QONUNLARI (7-12)
-      {
-        id: 7, category: "O‘zgarmas tok", title: "Elektr tok kuchi ta’rifi",
-        formula: "I = q / t",
-        description: "O‘tkazgich ko‘ndalang kesimidan t vaqt ichida o‘tgan zaryad bo‘yicha tok kuchi.",
-        inputs: [
-          { key: "q", label: "Zaryad q (C)", value: 24, step: 1 },
-          { key: "t", label: "Vaqt t (s)", value: 6, step: 0.5 }
-        ],
-        calc: ({ q, t }) => {
-          const I = q / t;
-          return { main: `I = ${I.toFixed(3)} A`, steps: [`I = ${q} / ${t} = ${I.toFixed(3)} A`] };
-        }
-      },
-      {
-        id: 8, category: "O‘zgarmas tok", title: "Om qonuni (zanjirning bir qismi uchun)",
-        formula: "I = U / R",
-        description: "Kuchlanish va qarshilik berilganda zanjir qismidagi tok kuchini hisoblash.",
-        inputs: [
-          { key: "U", label: "Kuchlanish U (V)", value: 24, step: 1 },
-          { key: "R", label: "Qarshilik R (Ω)", value: 8, step: 0.5 }
-        ],
-        calc: ({ U, R }) => {
-          const I = U / R;
-          return { main: `I = ${I.toFixed(3)} A`, steps: [`I = ${U} / ${R} = ${I.toFixed(3)} A`] };
-        }
-      },
-      {
-        id: 9, category: "O‘zgarmas tok", title: "Silindrik o‘tkazgich qarshiligi",
-        formula: "R = ρ · l / S",
-        description: "Solishtirma qarshilik ρ, uzunlik l va ko‘ndalang kesim yuzi S bo‘yicha qarshilik (S mm² da).",
-        inputs: [
-          { key: "rho", label: "Solishtirma qarshilik ρ (Ω·mm²/m)", value: 0.017, step: 0.001 },
-          { key: "l", label: "Uzunlik l (m)", value: 50, step: 1 },
-          { key: "S", label: "Ko‘ndalang kesim S (mm²)", value: 1.5, step: 0.1 }
-        ],
-        calc: ({ rho, l, S }) => {
-          const R = (rho * l) / S;
-          return { main: `R = ${R.toFixed(4)} Ω`, steps: [`R = (${rho} × ${l}) / ${S} = ${R.toFixed(4)} Ω`] };
-        }
-      },
-      {
-        id: 10, category: "O‘zgarmas tok", title: "Rezistorlarni ketma-ket ulash",
-        formula: "R_um = R₁ + R₂",
-        description: "Ketma-ket ulangan ikki rezistorning umumiy qarshiligini hisoblash.",
-        inputs: [
-          { key: "R1", label: "Birinchi qarshilik R₁ (Ω)", value: 15, step: 1 },
-          { key: "R2", label: "Ikkinchi qarshilik R₂ (Ω)", value: 25, step: 1 }
-        ],
-        calc: ({ R1, R2 }) => {
-          const Rum = R1 + R2;
-          return { main: `R_um = ${Rum.toFixed(2)} Ω`, steps: [`R_um = ${R1} + ${R2} = ${Rum.toFixed(2)} Ω`] };
-        }
-      },
-      {
-        id: 11, category: "O‘zgarmas tok", title: "Rezistorlarni parallel ulash",
-        formula: "R_um = (R₁ · R₂) / (R₁ + R₂)",
-        description: "Parallel ulangan ikki rezistorning umumiy qarshiligini hisoblash.",
-        inputs: [
-          { key: "R1", label: "Birinchi qarshilik R₁ (Ω)", value: 12, step: 1 },
-          { key: "R2", label: "Ikkinchi qarshilik R₂ (Ω)", value: 6, step: 1 }
-        ],
-        calc: ({ R1, R2 }) => {
-          const Rum = (R1 * R2) / (R1 + R2);
-          return { main: `R_um = ${Rum.toFixed(3)} Ω`, steps: [`R_um = (${R1} × ${R2}) / (${R1} + ${R2}) = ${Rum.toFixed(3)} Ω`] };
-        }
-      },
-      {
-        id: 12, category: "O‘zgarmas tok", title: "To‘liq zanjir uchun Om qonuni",
-        formula: "I = EYK / (R + r)",
-        description: "Elektr yurituvchi kuch (EYK), tashqi qarshilik R va ichki qarshilik r bo‘yicha tok kuchi.",
-        inputs: [
-          { key: "emf", label: "Manba EYK (V)", value: 12, step: 0.5 },
-          { key: "R", label: "Tashqi qarshilik R (Ω)", value: 5.5, step: 0.5 },
-          { key: "r", label: "Ichki qarshilik r (Ω)", value: 0.5, step: 0.1 }
-        ],
-        calc: ({ emf, R, r }) => {
-          const I = emf / (R + r);
-          return { main: `I = ${I.toFixed(3)} A`, steps: [`I = ${emf} / (${R} + ${r}) = ${I.toFixed(3)} A`] };
-        }
-      },
+        // 2. O'ZGARMAS TOK QONUNLARI (7-12)
+        {
+          id: 7, category: "O‘zgarmas tok", title: "Elektr tok kuchi ta’rifi",
+          formula: "I = q / t",
+          description: "O‘tkazgich ko‘ndalang kesimidan t vaqt ichida o‘tgan zaryad bo‘yicha tok kuchi.",
+          inputs: [
+            { key: "q", label: "Zaryad q (C)", value: 24, step: 1 },
+            { key: "t", label: "Vaqt t (s)", value: 6, step: 0.5 }
+          ],
+          calc: ({ q, t }) => {
+            const I = q / t;
+            return { main: `I = ${I.toFixed(3)} A`, steps: [`I = ${q} / ${t} = ${I.toFixed(3)} A`] };
+          }
+        },
+        {
+          id: 8, category: "O‘zgarmas tok", title: "Om qonuni (zanjirning bir qismi uchun)",
+          formula: "I = U / R",
+          description: "Kuchlanish va qarshilik berilganda zanjir qismidagi tok kuchini hisoblash.",
+          inputs: [
+            { key: "U", label: "Kuchlanish U (V)", value: 24, step: 1 },
+            { key: "R", label: "Qarshilik R (Ω)", value: 8, step: 0.5 }
+          ],
+          calc: ({ U, R }) => {
+            const I = U / R;
+            return { main: `I = ${I.toFixed(3)} A`, steps: [`I = ${U} / ${R} = ${I.toFixed(3)} A`] };
+          }
+        },
+        {
+          id: 9, category: "O‘zgarmas tok", title: "Silindrik o‘tkazgich qarshiligi",
+          formula: "R = ρ · l / S",
+          description: "Solishtirma qarshilik ρ, uzunlik l va ko‘ndalang kesim yuzi S bo‘yicha qarshilik (S mm² da).",
+          inputs: [
+            { key: "rho", label: "Solishtirma qarshilik ρ (Ω·mm²/m)", value: 0.017, step: 0.001 },
+            { key: "l", label: "Uzunlik l (m)", value: 50, step: 1 },
+            { key: "S", label: "Ko‘ndalang kesim S (mm²)", value: 1.5, step: 0.1 }
+          ],
+          calc: ({ rho, l, S }) => {
+            const R = (rho * l) / S;
+            return { main: `R = ${R.toFixed(4)} Ω`, steps: [`R = (${rho} × ${l}) / ${S} = ${R.toFixed(4)} Ω`] };
+          }
+        },
+        {
+          id: 10, category: "O‘zgarmas tok", title: "Rezistorlarni ketma-ket ulash",
+          formula: "R_um = R₁ + R₂",
+          description: "Ketma-ket ulangan ikki rezistorning umumiy qarshiligini hisoblash.",
+          inputs: [
+            { key: "R1", label: "Birinchi qarshilik R₁ (Ω)", value: 15, step: 1 },
+            { key: "R2", label: "Ikkinchi qarshilik R₂ (Ω)", value: 25, step: 1 }
+          ],
+          calc: ({ R1, R2 }) => {
+            const Rum = R1 + R2;
+            return { main: `R_um = ${Rum.toFixed(2)} Ω`, steps: [`R_um = ${R1} + ${R2} = ${Rum.toFixed(2)} Ω`] };
+          }
+        },
+        {
+          id: 11, category: "O‘zgarmas tok", title: "Rezistorlarni parallel ulash",
+          formula: "R_um = (R₁ · R₂) / (R₁ + R₂)",
+          description: "Parallel ulangan ikki rezistorning umumiy qarshiligini hisoblash.",
+          inputs: [
+            { key: "R1", label: "Birinchi qarshilik R₁ (Ω)", value: 12, step: 1 },
+            { key: "R2", label: "Ikkinchi qarshilik R₂ (Ω)", value: 6, step: 1 }
+          ],
+          calc: ({ R1, R2 }) => {
+            const Rum = (R1 * R2) / (R1 + R2);
+            return { main: `R_um = ${Rum.toFixed(3)} Ω`, steps: [`R_um = (${R1} × ${R2}) / (${R1} + ${R2}) = ${Rum.toFixed(3)} Ω`] };
+          }
+        },
+        {
+          id: 12, category: "O‘zgarmas tok", title: "To‘liq zanjir uchun Om qonuni",
+          formula: "I = EYK / (R + r)",
+          description: "Elektr yurituvchi kuch (EYK), tashqi qarshilik R va ichki qarshilik r bo‘yicha tok kuchi.",
+          inputs: [
+            { key: "emf", label: "Manba EYK (V)", value: 12, step: 0.5 },
+            { key: "R", label: "Tashqi qarshilik R (Ω)", value: 5.5, step: 0.5 },
+            { key: "r", label: "Ichki qarshilik r (Ω)", value: 0.5, step: 0.1 }
+          ],
+          calc: ({ emf, R, r }) => {
+            const I = emf / (R + r);
+            return { main: `I = ${I.toFixed(3)} A`, steps: [`I = ${emf} / (${R} + ${r}) = ${I.toFixed(3)} A`] };
+          }
+        },
 
-      // 3. ISH, QUVVAT VA ISSIQLIK (13-18)
-      {
-        id: 13, category: "Ish, quvvat va issiqlik", title: "Elektr toki bajargan ish",
-        formula: "A = U · I · t",
-        description: "Kuchlanish, tok kuchi va vaqt bo‘yicha elektr tokining ishi.",
-        inputs: [
-          { key: "U", label: "Kuchlanish U (V)", value: 220, step: 5 },
-          { key: "I", label: "Tok kuchi I (A)", value: 2, step: 0.1 },
-          { key: "t", label: "Vaqt t (s)", value: 60, step: 5 }
-        ],
-        calc: ({ U, I, t }) => {
-          const A = U * I * t;
-          return { main: `A = ${A.toFixed(1)} J`, steps: [`A = ${U} × ${I} × ${t} = ${A.toFixed(1)} J (${(A / 1000).toFixed(2)} kJ)`] };
-        }
-      },
-      {
-        id: 14, category: "Ish, quvvat va issiqlik", title: "Elektr quvvati",
-        formula: "P = U · I",
-        description: "Elektr zanjiri qismidagi quvvatni kuchlanish va tok kuchi bo‘yicha topish.",
-        inputs: [
-          { key: "U", label: "Kuchlanish U (V)", value: 220, step: 5 },
-          { key: "I", label: "Tok kuchi I (A)", value: 4.5, step: 0.1 }
-        ],
-        calc: ({ U, I }) => {
-          const P = U * I;
-          return { main: `P = ${P.toFixed(1)} W`, steps: [`P = ${U} × ${I} = ${P.toFixed(1)} W (${(P / 1000).toFixed(3)} kW)`] };
-        }
-      },
-      {
-        id: 15, category: "Ish, quvvat va issiqlik", title: "Joul–Lens qonuni (issiqlik miqdori)",
-        formula: "Q = I² · R · t",
-        description: "Tok o‘tganda qarshilikda ajralib chiqadigan issiqlik miqdori.",
-        inputs: [
-          { key: "I", label: "Tok kuchi I (A)", value: 3, step: 0.2 },
-          { key: "R", label: "Qarshilik R (Ω)", value: 10, step: 1 },
-          { key: "t", label: "Vaqt t (s)", value: 20, step: 1 }
-        ],
-        calc: ({ I, R, t }) => {
-          const Q = I * I * R * t;
-          return { main: `Q = ${Q.toFixed(1)} J`, steps: [`Q = ${I}² × ${R} × ${t} = ${Q.toFixed(1)} J`] };
-        }
-      },
-      {
-        id: 16, category: "Ish, quvvat va issiqlik", title: "Elektr energiya sarfi (kVt·soat)",
-        formula: "E = P_kW · t_soat",
-        description: "Qurilmaning quvvati (Vt) va ishlash vaqti (soat) bo‘yicha energiya sarfi.",
-        inputs: [
-          { key: "P", label: "Quvvat P (W)", value: 1500, step: 50 },
-          { key: "h", label: "Vaqt t (soat)", value: 2.5, step: 0.5 }
-        ],
-        calc: ({ P, h }) => {
-          const kwh = (P / 1000) * h;
-          return { main: `E = ${kwh.toFixed(3)} kVt·soat`, steps: [`P = ${(P / 1000).toFixed(3)} kW`, `E = ${(P / 1000).toFixed(3)} × ${h} = ${kwh.toFixed(3)} kVt·soat`] };
-        }
-      },
-      {
-        id: 17, category: "Ish, quvvat va issiqlik", title: "Tashqi zanjirdagi foydali quvvat",
-        formula: "P_f = I² · R",
-        description: "Tashqi yuklamada ajraladigan foydali elektr quvvatini hisoblash.",
-        inputs: [
-          { key: "I", label: "Tok kuchi I (A)", value: 2, step: 0.1 },
-          { key: "R", label: "Tashqi qarshilik R (Ω)", value: 15, step: 1 }
-        ],
-        calc: ({ I, R }) => {
-          const Pf = I * I * R;
-          return { main: `P_f = ${Pf.toFixed(2)} W`, steps: [`P_f = ${I}² × ${R} = ${Pf.toFixed(2)} W`] };
-        }
-      },
-      {
-        id: 18, category: "Ish, quvvat va issiqlik", title: "Tok manbaining FIKi",
-        formula: "η = (R / (R + r)) · 100%",
-        description: "Tashqi va ichki qarshilik nisbati bo‘yicha manba FIKini hisoblash.",
-        inputs: [
-          { key: "R", label: "Tashqi qarshilik R (Ω)", value: 9, step: 0.5 },
-          { key: "r", label: "Ichki qarshilik r (Ω)", value: 1, step: 0.1 }
-        ],
-        calc: ({ R, r }) => {
-          const eta = (R / (R + r)) * 100;
-          return { main: `η = ${eta.toFixed(1)} %`, steps: [`η = (${R} / (${R} + ${r})) × 100% = ${eta.toFixed(1)} %`] };
-        }
-      },
+        // 3. ISH, QUVVAT VA ISSIQLIK (13-18)
+        {
+          id: 13, category: "Ish, quvvat va issiqlik", title: "Elektr toki bajargan ish",
+          formula: "A = U · I · t",
+          description: "Kuchlanish, tok kuchi va vaqt bo‘yicha elektr tokining ishi.",
+          inputs: [
+            { key: "U", label: "Kuchlanish U (V)", value: 220, step: 5 },
+            { key: "I", label: "Tok kuchi I (A)", value: 2, step: 0.1 },
+            { key: "t", label: "Vaqt t (s)", value: 60, step: 5 }
+          ],
+          calc: ({ U, I, t }) => {
+            const A = U * I * t;
+            return { main: `A = ${A.toFixed(1)} J`, steps: [`A = ${U} × ${I} × ${t} = ${A.toFixed(1)} J (${(A / 1000).toFixed(2)} kJ)`] };
+          }
+        },
+        {
+          id: 14, category: "Ish, quvvat va issiqlik", title: "Elektr quvvati",
+          formula: "P = U · I",
+          description: "Elektr zanjiri qismidagi quvvatni kuchlanish va tok kuchi bo‘yicha topish.",
+          inputs: [
+            { key: "U", label: "Kuchlanish U (V)", value: 220, step: 5 },
+            { key: "I", label: "Tok kuchi I (A)", value: 4.5, step: 0.1 }
+          ],
+          calc: ({ U, I }) => {
+            const P = U * I;
+            return { main: `P = ${P.toFixed(1)} W`, steps: [`P = ${U} × ${I} = ${P.toFixed(1)} W (${(P / 1000).toFixed(3)} kW)`] };
+          }
+        },
+        {
+          id: 15, category: "Ish, quvvat va issiqlik", title: "Joul–Lens qonuni (issiqlik miqdori)",
+          formula: "Q = I² · R · t",
+          description: "Tok o‘tganda qarshilikda ajralib chiqadigan issiqlik miqdori.",
+          inputs: [
+            { key: "I", label: "Tok kuchi I (A)", value: 3, step: 0.2 },
+            { key: "R", label: "Qarshilik R (Ω)", value: 10, step: 1 },
+            { key: "t", label: "Vaqt t (s)", value: 20, step: 1 }
+          ],
+          calc: ({ I, R, t }) => {
+            const Q = I * I * R * t;
+            return { main: `Q = ${Q.toFixed(1)} J`, steps: [`Q = ${I}² × ${R} × ${t} = ${Q.toFixed(1)} J`] };
+          }
+        },
+        {
+          id: 16, category: "Ish, quvvat va issiqlik", title: "Elektr energiya sarfi (kVt·soat)",
+          formula: "E = P_kW · t_soat",
+          description: "Qurilmaning quvvati (Vt) va ishlash vaqti (soat) bo‘yicha energiya sarfi.",
+          inputs: [
+            { key: "P", label: "Quvvat P (W)", value: 1500, step: 50 },
+            { key: "h", label: "Vaqt t (soat)", value: 2.5, step: 0.5 }
+          ],
+          calc: ({ P, h }) => {
+            const kwh = (P / 1000) * h;
+            return { main: `E = ${kwh.toFixed(3)} kVt·soat`, steps: [`P = ${(P / 1000).toFixed(3)} kW`, `E = ${(P / 1000).toFixed(3)} × ${h} = ${kwh.toFixed(3)} kVt·soat`] };
+          }
+        },
+        {
+          id: 17, category: "Ish, quvvat va issiqlik", title: "Tashqi zanjirdagi foydali quvvat",
+          formula: "P_f = I² · R",
+          description: "Tashqi yuklamada ajraladigan foydali elektr quvvatini hisoblash.",
+          inputs: [
+            { key: "I", label: "Tok kuchi I (A)", value: 2, step: 0.1 },
+            { key: "R", label: "Tashqi qarshilik R (Ω)", value: 15, step: 1 }
+          ],
+          calc: ({ I, R }) => {
+            const Pf = I * I * R;
+            return { main: `P_f = ${Pf.toFixed(2)} W`, steps: [`P_f = ${I}² × ${R} = ${Pf.toFixed(2)} W`] };
+          }
+        },
+        {
+          id: 18, category: "Ish, quvvat va issiqlik", title: "Tok manbaining FIKi",
+          formula: "η = (R / (R + r)) · 100%",
+          description: "Tashqi va ichki qarshilik nisbati bo‘yicha manba FIKini hisoblash.",
+          inputs: [
+            { key: "R", label: "Tashqi qarshilik R (Ω)", value: 9, step: 0.5 },
+            { key: "r", label: "Ichki qarshilik r (Ω)", value: 1, step: 0.1 }
+          ],
+          calc: ({ R, r }) => {
+            const eta = (R / (R + r)) * 100;
+            return { main: `η = ${eta.toFixed(1)} %`, steps: [`η = (${R} / (${R} + ${r})) × 100% = ${eta.toFixed(1)} %`] };
+          }
+        },
 
-      // 4. MAGNETIZM (19-24)
-      {
-        id: 19, category: "Magnetizm", title: "Magnit maydon induksiyasi",
-        formula: "B = F_max / (I · l)",
-        description: "Tokli o‘tkazgichga ta’sir etuvchi maksimal magnit kuch bo‘yicha induksiya moduli.",
-        inputs: [
-          { key: "F", label: "Maksimal kuch F_max (N)", value: 0.3, step: 0.02 },
-          { key: "I", label: "Tok kuchi I (A)", value: 5, step: 0.5 },
-          { key: "l", label: "Aktiv uzunlik l (m)", value: 0.25, step: 0.05 }
-        ],
-        calc: ({ F, I, l }) => {
-          const B = F / (I * l);
-          return { main: `B = ${B.toFixed(4)} T`, steps: [`B = ${F} / (${I} × ${l}) = ${B.toFixed(4)} T (${(B * 1000).toFixed(1)} mT)`] };
+        // 4. MAGNETIZM (19-24)
+        {
+          id: 19, category: "Magnetizm", title: "Magnit maydon induksiyasi",
+          formula: "B = F_max / (I · l)",
+          description: "Tokli o‘tkazgichga ta’sir etuvchi maksimal magnit kuch bo‘yicha induksiya moduli.",
+          inputs: [
+            { key: "F", label: "Maksimal kuch F_max (N)", value: 0.3, step: 0.02 },
+            { key: "I", label: "Tok kuchi I (A)", value: 5, step: 0.5 },
+            { key: "l", label: "Aktiv uzunlik l (m)", value: 0.25, step: 0.05 }
+          ],
+          calc: ({ F, I, l }) => {
+            const B = F / (I * l);
+            return { main: `B = ${B.toFixed(4)} T`, steps: [`B = ${F} / (${I} × ${l}) = ${B.toFixed(4)} T (${(B * 1000).toFixed(1)} mT)`] };
+          }
+        },
+        {
+          id: 20, category: "Magnetizm", title: "Amper kuchi",
+          formula: "F_A = B · I · l · sin(α)",
+          description: "Magnit maydondagi tokli o‘tkazgichga ta’sir etuvchi Amper kuchi.",
+          inputs: [
+            { key: "B", label: "Magnit induksiya B (T)", value: 0.4, step: 0.05 },
+            { key: "I", label: "Tok kuchi I (A)", value: 6, step: 0.5 },
+            { key: "l", label: "Uzunlik l (m)", value: 0.5, step: 0.05 },
+            { key: "deg", label: "Burchak α (gradus)", value: 90, step: 5 }
+          ],
+          calc: ({ B, I, l, deg }) => {
+            const sinA = Math.sin((deg * Math.PI) / 180);
+            const FA = B * I * l * sinA;
+            return { main: `F_A = ${FA.toFixed(4)} N`, steps: [`sin(${deg}°) = ${sinA.toFixed(4)}`, `F_A = ${B} × ${I} × ${l} × ${sinA.toFixed(4)} = ${FA.toFixed(4)} N`] };
+          }
+        },
+        {
+          id: 21, category: "Magnetizm", title: "Lorens kuchi",
+          formula: "F_L = |q| · v · B · sin(α)",
+          description: "Magnit maydonda harakatlanayotgan zaryadlangan zarrachaga ta’sir etuvchi kuch (q μC da).",
+          inputs: [
+            { key: "q", label: "Zaryad moduli |q| (μC)", value: 2, step: 0.5 },
+            { key: "v", label: "Tezlik v (m/s)", value: 5000, step: 500 },
+            { key: "B", label: "Magnit induksiya B (T)", value: 0.2, step: 0.05 },
+            { key: "deg", label: "Burchak α (gradus)", value: 90, step: 5 }
+          ],
+          calc: ({ q, v, B, deg }) => {
+            const sinA = Math.sin((deg * Math.PI) / 180);
+            const FL = (q * 1e-6) * v * B * sinA;
+            return { main: `F_L = ${FL.toFixed(5)} N`, steps: [`F_L = ${(q * 1e-6).toExponential(2)} × ${v} × ${B} × ${sinA.toFixed(3)} = ${FL.toFixed(5)} N`] };
+          }
+        },
+        {
+          id: 22, category: "Magnetizm", title: "To‘g‘ri tokli o‘tkazgich magnit maydoni",
+          formula: "B = (μ₀ · μ · I) / (2π · r)",
+          description: "Uzun to‘g‘ri o‘tkazgichdan r masofadagi magnit induksiya moduli.",
+          inputs: [
+            { key: "I", label: "Tok kuchi I (A)", value: 10, step: 1 },
+            { key: "r", label: "Masofa r (cm)", value: 5, step: 0.5 },
+            { key: "mu", label: "Muhit magnit singdiruvchanligi μ", value: 1, step: 0.1 }
+          ],
+          calc: ({ I, r, mu }) => {
+            const rm = r * 1e-2;
+            const B = (MU_0 * mu * I) / (2 * Math.PI * rm);
+            return { main: `B = ${(B * 1e6).toFixed(2)} μT`, steps: [`r = ${rm.toFixed(3)} m`, `B = ${B.toExponential(3)} T = ${(B * 1e6).toFixed(2)} μT`] };
+          }
+        },
+        {
+          id: 23, category: "Magnetizm", title: "Solenoid (g‘altak) ichidagi magnit maydon",
+          formula: "B = μ₀ · μ · n · I",
+          description: "Birlik uzunlikdagi o‘ramlar soni n (o‘ram/m) va tok I bo‘yicha solenoid induksiyasi.",
+          inputs: [
+            { key: "n", label: "O‘ramlar zichligi n (o‘ram/m)", value: 1000, step: 100 },
+            { key: "I", label: "Tok kuchi I (A)", value: 2, step: 0.2 },
+            { key: "mu", label: "O‘zak magnit singdiruvchanligi μ", value: 1, step: 1 }
+          ],
+          calc: ({ n, I, mu }) => {
+            const B = MU_0 * mu * n * I;
+            return { main: `B = ${(B * 1000).toFixed(3)} mT`, steps: [`B = 4π×10⁻⁷ × ${mu} × ${n} × ${I} = ${B.toExponential(3)} T`] };
+          }
+        },
+        {
+          id: 24, category: "Magnetizm", title: "Magnit oqimi",
+          formula: "Φ = B · S · cos(α)",
+          description: "Kontur yuzasi S ni kesib o‘tuvchi magnit induksiya oqimini hisoblash (S cm² da).",
+          inputs: [
+            { key: "B", label: "Magnit induksiya B (T)", value: 0.5, step: 0.05 },
+            { key: "S", label: "Yuza S (cm²)", value: 100, step: 10 },
+            { key: "deg", label: "Normal va B orasidagi burchak α (°)", value: 0, step: 5 }
+          ],
+          calc: ({ B, S, deg }) => {
+            const cosA = Math.cos((deg * Math.PI) / 180);
+            const phi = B * (S * 1e-4) * cosA;
+            return { main: `Φ = ${(phi * 1000).toFixed(3)} mWb`, steps: [`S = ${(S * 1e-4).toExponential(2)} m², cos(${deg}°) = ${cosA.toFixed(3)}`, `Φ = ${phi.toExponential(3)} Wb`] };
+          }
+        },
+
+        // 5. ELEKTROMAGNIT INDUKSIYA VA O'ZGARUVCHAN TOK (25-30)
+        {
+          id: 25, category: "Induksiya va o‘zgaruvchan tok", title: "Elektromagnit induksiya EYK moduli",
+          formula: "E_i = |ΔΦ| / Δt",
+          description: "Δt vaqt ichida magnit oqimining |ΔΦ| ga o‘zgarishidan hosil bo‘ladigan induksiya EYK (ΔΦ mWb da).",
+          inputs: [
+            { key: "dPhi", label: "Magnit oqim o‘zgarishi |ΔΦ| (mWb)", value: 15, step: 1 },
+            { key: "dt", label: "Vaqt oralig‘i Δt (s)", value: 0.05, step: 0.01 }
+          ],
+          calc: ({ dPhi, dt }) => {
+            const Ei = (dPhi * 1e-3) / dt;
+            return { main: `E_i = ${Ei.toFixed(3)} V`, steps: [`|ΔΦ| = ${(dPhi * 1e-3).toFixed(4)} Wb`, `E_i = ${(dPhi * 1e-3).toFixed(4)} / ${dt} = ${Ei.toFixed(3)} V`] };
+          }
+        },
+        {
+          id: 26, category: "Induksiya va o‘zgaruvchan tok", title: "O‘zinduksiya EYK moduli",
+          formula: "E_s = L · |ΔI| / Δt",
+          description: "Induktivligi L bo‘lgan g‘altakda tok o‘zgarish tezligi bo‘yicha o‘zinduksiya EYK (L mH da).",
+          inputs: [
+            { key: "L", label: "Induktivlik L (mH)", value: 200, step: 10 },
+            { key: "dI", label: "Tok o‘zgarishi |ΔI| (A)", value: 3, step: 0.2 },
+            { key: "dt", label: "Vaqt Δt (s)", value: 0.1, step: 0.02 }
+          ],
+          calc: ({ L, dI, dt }) => {
+            const Es = (L * 1e-3) * dI / dt;
+            return { main: `E_s = ${Es.toFixed(3)} V`, steps: [`L = ${(L * 1e-3).toFixed(3)} H`, `E_s = ${(L * 1e-3).toFixed(3)} × ${dI} / ${dt} = ${Es.toFixed(3)} V`] };
+          }
+        },
+        {
+          id: 27, category: "Induksiya va o‘zgaruvchan tok", title: "Tokli g‘altak magnit maydon energiyasi",
+          formula: "W_m = (L · I²) / 2",
+          description: "Induktivligi L va toki I bo‘lgan g‘altakning magnit maydon energiyasi (L mH da).",
+          inputs: [
+            { key: "L", label: "Induktivlik L (mH)", value: 150, step: 10 },
+            { key: "I", label: "Tok kuchi I (A)", value: 4, step: 0.2 }
+          ],
+          calc: ({ L, I }) => {
+            const Wm = 0.5 * (L * 1e-3) * I * I;
+            return { main: `W_m = ${Wm.toFixed(4)} J`, steps: [`W_m = 0.5 × ${(L * 1e-3).toFixed(3)} × ${I}² = ${Wm.toFixed(4)} J`] };
+          }
+        },
+        {
+          id: 28, category: "Induksiya va o‘zgaruvchan tok", title: "Transformator ikkilamchi kuchlanishi",
+          formula: "U₂ = U₁ · (N₂ / N₁)",
+          description: "Birlamchi kuchlanish U₁ hamda o‘ramlar soni N₁, N₂ bo‘yicha ikkilamchi kuchlanish.",
+          inputs: [
+            { key: "U1", label: "Birlamchi kuchlanish U₁ (V)", value: 220, step: 10 },
+            { key: "N1", label: "Birlamchi o‘ramlar soni N₁", value: 1100, step: 50 },
+            { key: "N2", label: "Ikkilamchi o‘ramlar soni N₂", value: 110, step: 10 }
+          ],
+          calc: ({ U1, N1, N2 }) => {
+            const U2 = U1 * (N2 / N1);
+            const k = N1 / N2;
+            return { main: `U₂ = ${U2.toFixed(2)} V`, steps: [`Transformatsiya koeffitsiyenti k = N₁/N₂ = ${k.toFixed(2)}`, `U₂ = ${U1} × (${N2}/${N1}) = ${U2.toFixed(2)} V`] };
+          }
+        },
+        {
+          id: 29, category: "Induksiya va o‘zgaruvchan tok", title: "O‘zgaruvchan tokning ta’sir etuvchi qiymati",
+          formula: "I_eff = I_max / √2",
+          description: "Garmonik o‘zgaruvchan tokning amplituda qiymati bo‘yicha ta’sir etuvchi (effektiv) qiymati.",
+          inputs: [
+            { key: "Imax", label: "Amplituda qiymat I_max (A)", value: 10, step: 0.5 }
+          ],
+          calc: ({ Imax }) => {
+            const Ieff = Imax / Math.SQRT2;
+            return { main: `I_eff = ${Ieff.toFixed(3)} A`, steps: [`√2 ≈ 1.4142`, `I_eff = ${Imax} / 1.4142 = ${Ieff.toFixed(3)} A`] };
+          }
+        },
+        {
+          id: 30, category: "Induksiya va o‘zgaruvchan tok", title: "Induktiv reaktiv qarshilik",
+          formula: "X_L = 2π · f · L",
+          description: "Chastota f va induktivlik L (mH da) bo‘yicha o‘zgaruvchan tokdagi induktiv qarshilik.",
+          inputs: [
+            { key: "f", label: "Chastota f (Hz)", value: 50, step: 5 },
+            { key: "L", label: "Induktivlik L (mH)", value: 100, step: 10 }
+          ],
+          calc: ({ f, L }) => {
+            const XL = 2 * Math.PI * f * (L * 1e-3);
+            return { main: `X_L = ${XL.toFixed(3)} Ω`, steps: [`L = ${(L * 1e-3).toFixed(3)} H`, `X_L = 2π × ${f} × ${(L * 1e-3).toFixed(3)} = ${XL.toFixed(3)} Ω`] };
+          }
         }
-      },
-      {
-        id: 20, category: "Magnetizm", title: "Amper kuchi",
-        formula: "F_A = B · I · l · sin(α)",
-        description: "Magnit maydondagi tokli o‘tkazgichga ta’sir etuvchi Amper kuchi.",
-        inputs: [
-          { key: "B", label: "Magnit induksiya B (T)", value: 0.4, step: 0.05 },
-          { key: "I", label: "Tok kuchi I (A)", value: 6, step: 0.5 },
-          { key: "l", label: "Uzunlik l (m)", value: 0.5, step: 0.05 },
-          { key: "deg", label: "Burchak α (gradus)", value: 90, step: 5 }
-        ],
-        calc: ({ B, I, l, deg }) => {
-          const sinA = Math.sin((deg * Math.PI) / 180);
-          const FA = B * I * l * sinA;
-          return { main: `F_A = ${FA.toFixed(4)} N`, steps: [`sin(${deg}°) = ${sinA.toFixed(4)}`, `F_A = ${B} × ${I} × ${l} × ${sinA.toFixed(4)} = ${FA.toFixed(4)} N`] };
-        }
-      },
-      {
-        id: 21, category: "Magnetizm", title: "Lorens kuchi",
-        formula: "F_L = |q| · v · B · sin(α)",
-        description: "Magnit maydonda harakatlanayotgan zaryadlangan zarrachaga ta’sir etuvchi kuch (q μC da).",
-        inputs: [
-          { key: "q", label: "Zaryad moduli |q| (μC)", value: 2, step: 0.5 },
-          { key: "v", label: "Tezlik v (m/s)", value: 5000, step: 500 },
-          { key: "B", label: "Magnit induksiya B (T)", value: 0.2, step: 0.05 },
-          { key: "deg", label: "Burchak α (gradus)", value: 90, step: 5 }
-        ],
-        calc: ({ q, v, B, deg }) => {
-          const sinA = Math.sin((deg * Math.PI) / 180);
-          const FL = (q * 1e-6) * v * B * sinA;
-          return { main: `F_L = ${FL.toFixed(5)} N`, steps: [`F_L = ${(q * 1e-6).toExponential(2)} × ${v} × ${B} × ${sinA.toFixed(3)} = ${FL.toFixed(5)} N`] };
-        }
-      },
-      {
-        id: 22, category: "Magnetizm", title: "To‘g‘ri tokli o‘tkazgich magnit maydoni",
-        formula: "B = (μ₀ · μ · I) / (2π · r)",
-        description: "Uzun to‘g‘ri o‘tkazgichdan r masofadagi magnit induksiya moduli.",
-        inputs: [
-          { key: "I", label: "Tok kuchi I (A)", value: 10, step: 1 },
-          { key: "r", label: "Masofa r (cm)", value: 5, step: 0.5 },
-          { key: "mu", label: "Muhit magnit singdiruvchanligi μ", value: 1, step: 0.1 }
-        ],
-        calc: ({ I, r, mu }) => {
-          const rm = r * 1e-2;
-          const B = (MU_0 * mu * I) / (2 * Math.PI * rm);
-          return { main: `B = ${(B * 1e6).toFixed(2)} μT`, steps: [`r = ${rm.toFixed(3)} m`, `B = ${B.toExponential(3)} T = ${(B * 1e6).toFixed(2)} μT`] };
-        }
-      },
-      {
-        id: 23, category: "Magnetizm", title: "Solenoid (g‘altak) ichidagi magnit maydon",
-        formula: "B = μ₀ · μ · n · I",
-        description: "Birlik uzunlikdagi o‘ramlar soni n (o‘ram/m) va tok I bo‘yicha solenoid induksiyasi.",
-        inputs: [
-          { key: "n", label: "O‘ramlar zichligi n (o‘ram/m)", value: 1000, step: 100 },
-          { key: "I", label: "Tok kuchi I (A)", value: 2, step: 0.2 },
-          { key: "mu", label: "O‘zak magnit singdiruvchanligi μ", value: 1, step: 1 }
-        ],
-        calc: ({ n, I, mu }) => {
-          const B = MU_0 * mu * n * I;
-          return { main: `B = ${(B * 1000).toFixed(3)} mT`, steps: [`B = 4π×10⁻⁷ × ${mu} × ${n} × ${I} = ${B.toExponential(3)} T`] };
-        }
-      },
-      {
-        id: 24, category: "Magnetizm", title: "Magnit oqimi",
-        formula: "Φ = B · S · cos(α)",
-        description: "Kontur yuzasi S ni kesib o‘tuvchi magnit induksiya oqimini hisoblash (S cm² da).",
-        inputs: [
-          { key: "B", label: "Magnit induksiya B (T)", value: 0.5, step: 0.05 },
-          { key: "S", label: "Yuza S (cm²)", value: 100, step: 10 },
-          { key: "deg", label: "Normal va B orasidagi burchak α (°)", value: 0, step: 5 }
-        ],
-        calc: ({ B, S, deg }) => {
-          const cosA = Math.cos((deg * Math.PI) / 180);
-          const phi = B * (S * 1e-4) * cosA;
-          return { main: `Φ = ${(phi * 1000).toFixed(3)} mWb`, steps: [`S = ${(S * 1e-4).toExponential(2)} m², cos(${deg}°) = ${cosA.toFixed(3)}`, `Φ = ${phi.toExponential(3)} Wb`] };
-        }
-      },
-
-      // 5. ELEKTROMAGNIT INDUKSIYA VA O'ZGARUVCHAN TOK (25-30)
-      {
-        id: 25, category: "Induksiya va o‘zgaruvchan tok", title: "Elektromagnit induksiya EYK moduli",
-        formula: "E_i = |ΔΦ| / Δt",
-        description: "Δt vaqt ichida magnit oqimining |ΔΦ| ga o‘zgarishidan hosil bo‘ladigan induksiya EYK (ΔΦ mWb da).",
-        inputs: [
-          { key: "dPhi", label: "Magnit oqim o‘zgarishi |ΔΦ| (mWb)", value: 15, step: 1 },
-          { key: "dt", label: "Vaqt oralig‘i Δt (s)", value: 0.05, step: 0.01 }
-        ],
-        calc: ({ dPhi, dt }) => {
-          const Ei = (dPhi * 1e-3) / dt;
-          return { main: `E_i = ${Ei.toFixed(3)} V`, steps: [`|ΔΦ| = ${(dPhi * 1e-3).toFixed(4)} Wb`, `E_i = ${(dPhi * 1e-3).toFixed(4)} / ${dt} = ${Ei.toFixed(3)} V`] };
-        }
-      },
-      {
-        id: 26, category: "Induksiya va o‘zgaruvchan tok", title: "O‘zinduksiya EYK moduli",
-        formula: "E_s = L · |ΔI| / Δt",
-        description: "Induktivligi L bo‘lgan g‘altakda tok o‘zgarish tezligi bo‘yicha o‘zinduksiya EYK (L mH da).",
-        inputs: [
-          { key: "L", label: "Induktivlik L (mH)", value: 200, step: 10 },
-          { key: "dI", label: "Tok o‘zgarishi |ΔI| (A)", value: 3, step: 0.2 },
-          { key: "dt", label: "Vaqt Δt (s)", value: 0.1, step: 0.02 }
-        ],
-        calc: ({ L, dI, dt }) => {
-          const Es = (L * 1e-3) * dI / dt;
-          return { main: `E_s = ${Es.toFixed(3)} V`, steps: [`L = ${(L * 1e-3).toFixed(3)} H`, `E_s = ${(L * 1e-3).toFixed(3)} × ${dI} / ${dt} = ${Es.toFixed(3)} V`] };
-        }
-      },
-      {
-        id: 27, category: "Induksiya va o‘zgaruvchan tok", title: "Tokli g‘altak magnit maydon energiyasi",
-        formula: "W_m = (L · I²) / 2",
-        description: "Induktivligi L va toki I bo‘lgan g‘altakning magnit maydon energiyasi (L mH da).",
-        inputs: [
-          { key: "L", label: "Induktivlik L (mH)", value: 150, step: 10 },
-          { key: "I", label: "Tok kuchi I (A)", value: 4, step: 0.2 }
-        ],
-        calc: ({ L, I }) => {
-          const Wm = 0.5 * (L * 1e-3) * I * I;
-          return { main: `W_m = ${Wm.toFixed(4)} J`, steps: [`W_m = 0.5 × ${(L * 1e-3).toFixed(3)} × ${I}² = ${Wm.toFixed(4)} J`] };
-        }
-      },
-      {
-        id: 28, category: "Induksiya va o‘zgaruvchan tok", title: "Transformator ikkilamchi kuchlanishi",
-        formula: "U₂ = U₁ · (N₂ / N₁)",
-        description: "Birlamchi kuchlanish U₁ hamda o‘ramlar soni N₁, N₂ bo‘yicha ikkilamchi kuchlanish.",
-        inputs: [
-          { key: "U1", label: "Birlamchi kuchlanish U₁ (V)", value: 220, step: 10 },
-          { key: "N1", label: "Birlamchi o‘ramlar soni N₁", value: 1100, step: 50 },
-          { key: "N2", label: "Ikkilamchi o‘ramlar soni N₂", value: 110, step: 10 }
-        ],
-        calc: ({ U1, N1, N2 }) => {
-          const U2 = U1 * (N2 / N1);
-          const k = N1 / N2;
-          return { main: `U₂ = ${U2.toFixed(2)} V`, steps: [`Transformatsiya koeffitsiyenti k = N₁/N₂ = ${k.toFixed(2)}`, `U₂ = ${U1} × (${N2}/${N1}) = ${U2.toFixed(2)} V`] };
-        }
-      },
-      {
-        id: 29, category: "Induksiya va o‘zgaruvchan tok", title: "O‘zgaruvchan tokning ta’sir etuvchi qiymati",
-        formula: "I_eff = I_max / √2",
-        description: "Garmonik o‘zgaruvchan tokning amplituda qiymati bo‘yicha ta’sir etuvchi (effektiv) qiymati.",
-        inputs: [
-          { key: "Imax", label: "Amplituda qiymat I_max (A)", value: 10, step: 0.5 }
-        ],
-        calc: ({ Imax }) => {
-          const Ieff = Imax / Math.SQRT2;
-          return { main: `I_eff = ${Ieff.toFixed(3)} A`, steps: [`√2 ≈ 1.4142`, `I_eff = ${Imax} / 1.4142 = ${Ieff.toFixed(3)} A`] };
-        }
-      },
-      {
-        id: 30, category: "Induksiya va o‘zgaruvchan tok", title: "Induktiv reaktiv qarshilik",
-        formula: "X_L = 2π · f · L",
-        description: "Chastota f va induktivlik L (mH da) bo‘yicha o‘zgaruvchan tokdagi induktiv qarshilik.",
-        inputs: [
-          { key: "f", label: "Chastota f (Hz)", value: 50, step: 5 },
-          { key: "L", label: "Induktivlik L (mH)", value: 100, step: 10 }
-        ],
-        calc: ({ f, L }) => {
-          const XL = 2 * Math.PI * f * (L * 1e-3);
-          return { main: `X_L = ${XL.toFixed(3)} Ω`, steps: [`L = ${(L * 1e-3).toFixed(3)} H`, `X_L = 2π × ${f} × ${(L * 1e-3).toFixed(3)} = ${XL.toFixed(3)} Ω`] };
-        }
-      }
-    ];
-
-    const categories = ["Barchasi", ...new Set(experiments.map((e) => e.category))];
-    let selectedCategory = "Barchasi";
-    let activeExpId = experiments[0].id;
-
-    const categoryFiltersEl = document.getElementById("categoryFilters");
-    const experimentListEl = document.getElementById("experimentList");
-    const searchInputEl = document.getElementById("searchInput");
-
-    function renderFilters() {
-      categoryFiltersEl.innerHTML = "";
-      categories.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = cat;
-        btn.className = `filter-btn ${selectedCategory === cat ? "active" : ""}`;
-        btn.addEventListener("click", () => {
-          selectedCategory = cat;
-          renderFilters();
-          renderList();
-        });
-        categoryFiltersEl.appendChild(btn);
-      });
-    }
-
-    function getFilteredExperiments() {
-      const q = searchInputEl.value.trim().toLowerCase();
-      return experiments.filter((exp) => {
-        const matchCat = selectedCategory === "Barchasi" || exp.category === selectedCategory;
-        const matchQuery =
-          !q ||
-          exp.title.toLowerCase().includes(q) ||
-          exp.formula.toLowerCase().includes(q) ||
-          exp.category.toLowerCase().includes(q) ||
-          String(exp.id) === q;
-        return matchCat && matchQuery;
-      });
-    }
-
-    function renderList() {
-      const list = getFilteredExperiments();
-      experimentListEl.innerHTML = "";
-      if (!list.length) {
-        experimentListEl.innerHTML = '<div class="p-4 text-sm opacity-75">Mos tajriba topilmadi.</div>';
-        return;
-      }
-      if (!list.some((e) => e.id === activeExpId)) {
-        activeExpId = list[0].id;
-      }
-      list.forEach((exp) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `exp-item ${exp.id === activeExpId ? "active" : ""}`;
-        btn.innerHTML = `
-          <div class="text-xs opacity-70">${exp.id}-tajriba · ${exp.category}</div>
-          <div class="font-semibold text-sm mt-0.5">${exp.title}</div>
-          <div class="text-xs opacity-75 mt-1">${exp.formula}</div>
-        `;
-        btn.addEventListener("click", () => {
-          activeExpId = exp.id;
-          renderList();
-          renderWorkspace();
-        });
-        experimentListEl.appendChild(btn);
-      });
-    }
-
-    function getInputValues(exp) {
-      const vals = {};
-      exp.inputs.forEach((inp) => {
-        const el = document.getElementById(`inp_${inp.key}`);
-        vals[inp.key] = el ? parseFloat(el.value) || 0 : inp.value;
-      });
-      return vals;
-    }
-
-    function renderResult(exp) {
-      const vals = getInputValues(exp);
-      const res = exp.calc(vals);
-      document.getElementById("resultMain").textContent = res.main;
-      document.getElementById("resultSteps").innerHTML = res.steps
-        .map((line) => `<div>• ${line}</div>`)
-        .join("");
-    }
-
-    function renderWorkspace() {
-      const exp = experiments.find((e) => e.id === activeExpId) || experiments[0];
-      document.getElementById("expBadge").textContent = exp.category;
-      document.getElementById("expNumber").textContent = `${exp.id} / ${experiments.length} tajriba`;
-      document.getElementById("expTitle").textContent = exp.title;
-      document.getElementById("expDesc").textContent = exp.description;
-      document.getElementById("expFormula").textContent = exp.formula;
-
-      const inputsGrid = document.getElementById("inputsGrid");
-      inputsGrid.innerHTML = "";
-      exp.inputs.forEach((inp) => {
-        const wrap = document.createElement("div");
-        wrap.innerHTML = `
-          <label for="inp_${inp.key}" class="block text-sm font-medium mb-1">${inp.label}</label>
-          <input
-            id="inp_${inp.key}"
-            type="number"
-            step="${inp.step}"
-            value="${inp.value}"
-            class="w-full px-3.5 py-2 rounded-xl border border-slate-500/40 bg-transparent text-sm outline-none focus:border-sky-500"
-          />
-        `;
-        inputsGrid.appendChild(wrap);
-        wrap.querySelector("input").addEventListener("input", () => renderResult(exp));
-      });
-
-      document.getElementById("calcBtn").onclick = () => renderResult(exp);
-      document.getElementById("resetBtn").onclick = () => {
-        exp.inputs.forEach((inp) => {
-          const el = document.getElementById(`inp_${inp.key}`);
-          if (el) el.value = inp.value;
-        });
-        renderResult(exp);
-      };
-
-      renderResult(exp);
-    }
-
-    searchInputEl.addEventListener("input", () => {
-      renderList();
-      renderWorkspace();
-    });
-
-    renderFilters();
-    renderList();
-    renderWorkspace();
-  </script>
-  <script>
-    window.LAB_EXPERIMENTS = [
-      // shu bo'limdagi 30 ta tajriba massivi
-    ];
+      ];
+    })();
   </script>
   <script src="app.js"></script>
 </body>
