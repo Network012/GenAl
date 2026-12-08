@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Molekulyar fizika va Termodinamika — GenAl (Generation Alpha)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="molecular" class="min-h-screen flex flex-col">
+
+  <!-- Yuqori navigatsiya paneli -->
+  <header class="bg-slate-950/95 border-b border-slate-800 sticky top-0 z-30 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg shadow-sky-500/20">
+          GA
+        </div>
+        <div>
+          <span class="font-extrabold text-xl text-white">GenAl</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 ml-1">Generation Alpha</span>
+          <p class="text-[11px] text-slate-400">02-Bo‘lim • Molekulyar-Kinetik Nazariya va Termodinamika</p>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800 overflow-x-auto no-scrollbar text-xs">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Bosh sahifa</a>
+        <a href="mexanika.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Mexanika</a>
+        <a href="molekulyar.html" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold whitespace-nowrap">Molekulyar & Termo</a>
+        <a href="elektr.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Elektr & Magnetizm</a>
+        <a href="optika.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Optika</a>
+        <a href="atom.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Atom & Yadro</a>
+        <a href="formulalar.html" class="px-3 py-1.5 rounded-lg text-amber-400 hover:bg-slate-800 font-semibold whitespace-nowrap transition">📘 Formulalar</a>
+        <a href="biz-haqimizda.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Biz haqimizda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Chap tomon: Simulyatsiya + Batafsil Nazariya -->
+    <div class="lg:col-span-8 space-y-6">
+
+      <!-- Interaktiv Canvas Simulyator -->
+      <div class="relative bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
+        <div id="live-stats" class="absolute top-3 left-3 right-3 flex flex-wrap gap-2 pointer-events-none z-10"></div>
+        <canvas id="simCanvas" class="w-full h-[440px] block"></canvas>
+
+        <div class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="molState.particles.forEach(p => { const a = Math.random() * Math.PI * 2; p.vx = Math.cos(a); p.vy = Math.sin(a); })"
+              class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-lg shadow-emerald-500/20">
+              🔄 Molekulalarni aralashtirish
+            </button>
+            <button id="btn-pause" onclick="togglePause()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition">
+              ⏸ Pauza
+            </button>
+          </div>
+          <span class="text-xs text-slate-400">Harorat (T) va hajm (V) ni o‘zgartirib bosimni kuzating</span>
+        </div>
+      </div>
+
+      <!-- To'liq va chuqur nazariy qism -->
+      <article class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+        <div class="border-b border-slate-800 pb-4">
+          <span class="text-xs font-bold text-rose-400 uppercase tracking-wider">Nazariy asoslar</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            2. Molekulyar fizika va Termodinamika: Ideal gaz qonunlari
+          </h1>
+        </div>
+
+        <p class="text-sm text-slate-300 leading-relaxed">
+          <strong>Molekulyar fizika</strong> moddalarning ichki tuzilishi va ularni tashkil etuvchi zarralar (molekula, atom, ion) ning issiqlik harakatini o‘rganadi. <strong>Termodinamika</strong> esa makroskopik jismlar o‘rtasidagi issiqlik almashinuvi, ichki energiya, ish va issiqlik miqdorining o‘zaro bog‘liqligini umumiy qonuniyatlar asosida tadqiq etadi.
+        </p>
+
+        <div class="space-y-2.5">
+          <h2 class="text-base sm:text-lg font-bold text-rose-400">Molekulyar-kinetik nazariya (MKN) va Gaz bosimining tabiati</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Gaz holatidagi moddada molekulalar orasidagi o‘rtacha masofa molekula o‘lchamidan ancha katta bo‘lgani sababli, ular o‘zaro deyarli faqat to‘qnashish paytlarida ta’sirlashadi. Gazning idish devorlariga ko‘rsatadigan <strong>bosimi (P)</strong> molekulalarning uzluksiz va tartibsiz harakatlanib, idish devorlariga ko‘plab elastik zarbalar berishi natijasida hosil bo‘ladi.
+          </p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Harorat ortganda molekulalarning o‘rtacha kinetik energiyasi <code class="text-rose-300">E_k = (3/2) · k · T</code> ko‘payadi (bu yerda <strong>k = 1.38·10⁻²³ J/K</strong> — Bolsman doimiysi, <strong>T</strong> — Kelvin shkalasidagi mutlaq harorat). Tezlik ortishi bilan molekulalar devorga kuchliroq va tez-tez uriladi, natijada bosim ko‘tariladi.
+          </p>
+        </div>
+
+        <ul class="list-disc list-inside text-sm text-slate-300 space-y-2 bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
+          <li>
+            <strong>Boyl — Mariott qonuni (Izotermik jarayon, T = const):</strong> O‘zgarmas haroratda berilgan massali gazning bosimi uning hajmiga teskari proporsionaldir: <code class="text-sky-300">P₁ · V₁ = P₂ · V₂</code>. Hajm porshen yordamida 2 marta kichraytirilsa, bosim 2 marta ortadi.
+          </li>
+          <li>
+            <strong>Gey — Lyussak qonuni (Izobarik jarayon, P = const):</strong> O‘zgarmas bosimda berilgan massali ideal gazning hajmi mutlaq haroratga to‘g‘ri proporsionaldir: <code class="text-amber-300">V₁ / T₁ = V₂ / T₂</code>.
+          </li>
+          <li>
+            <strong>Sharl qonuni (Izoxorik jarayon, V = const):</strong> O‘zgarmas hajmda berilgan massali ideal gazning bosimi mutlaq haroratga to‘g‘ri proporsionaldir: <code class="text-emerald-300">P₁ / T₁ = P₂ / T₂</code>.
+          </li>
+          <li>
+            <strong>Mendeleyev — Klapeyron tenglamasi:</strong> Gazning holatini uning bosimi (P), hajmi (V), modda miqdori (ν = m/M) va harorati (T) bilan bog‘laydi: <code class="text-rose-300">P · V = ν · R · T</code> (bu yerda <strong>R = 8.31 J/(mol·K)</strong> — universal gaz doimiysi).
+          </li>
+          <li>
+            <strong>Termodinamikaning birinchi qonuni:</strong> Sistemaga berilgan issiqlik miqdori (Q) uning ichki energiyasini o‘zgartirishga (ΔU) va tashqi kuchlarga qarshi ish bajarishga (A) sarflanadi: <code class="text-sky-300">Q = ΔU + A</code>.
+          </li>
+        </ul>
+
+        <!-- Asosiy formulalar kartochkalari -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-rose-300">
+          <div class="formula-pill">
+            P · V = (m / M) · R · T
+            <div class="text-slate-400 text-[11px] font-sans mt-1">Mendeleyev — Klapeyron tenglamasi</div>
+          </div>
+          <div class="formula-pill">
+            P = (1/3) · n · m₀ · v²
+            <div class="text-slate-400 text-[11px] font-sans mt-1">MKN asosiy tenglamasi</div>
+          </div>
+          <div class="formula-pill">
+            Q = ΔU + A
+            <div class="text-slate-400 text-[11px] font-sans mt-1">Termodinamikaning I qonuni</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- O'ng panel: Parametrlar + Mini-Kalkulyator + Nazorat savoli -->
+    <aside class="lg:col-span-4 space-y-5">
+
+      <!-- Gaz parametrlari -->
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <h2 class="text-sm font-bold text-white flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+          Gaz parametrlari
+        </h2>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">Mutlaq harorat (T)</span>
+            <strong class="text-rose-400" id="lbl-t">300 K</strong>
+          </div>
+          <input type="range" min="100" max="600" step="10" value="300" class="w-full"
+            oninput="molState.temp=+this.value; document.getElementById('lbl-t').textContent=this.value+' K';">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">Idish hajmi (V)</span>
+            <strong class="text-sky-400" id="lbl-v">65 L</strong>
+          </div>
+          <input type="range" min="25" max="100" step="5" value="65" class="w-full"
+            oninput="molState.volume=+this.value; document.getElementById('lbl-v').textContent=this.value+' L';">
+        </div>
+      </div>
+
+      <!-- Mini-Kalkulyator -->
+      <div class="glass-card rounded-2xl p-5 border-sky-500/40 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">🧮 GenAl Mini-Kalkulyator</h2>
+          <div class="flex bg-slate-800 p-0.5 rounded-lg text-[11px]">
+            <button id="calc-mode-phys" onclick="switchCalcMode('physics')" class="px-2.5 py-1 rounded-md bg-sky-500 text-slate-950 font-bold">Formula</button>
+            <button id="calc-mode-std" onclick="switchCalcMode('standard')" class="px-2.5 py-1 rounded-md text-slate-300">Oddiy</button>
+          </div>
+        </div>
+
+        <!-- Formula kalkulyatori -->
+        <div id="calc-physics-box" class="space-y-2.5 text-xs">
+          <p class="text-slate-400">Birlashgan gaz qonuni (P₂ = P₁·V₁·T₂ / (T₁·V₂)):</p>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">P₁ (kPa)</label>
+              <input id="c-p1" type="number" value="100" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">V₁ (L)</label>
+              <input id="c-v1" type="number" value="60" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">T₁ / T₂ (K)</label>
+              <input id="c-t1" type="number" value="300" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">V₂ (L)</label>
+              <input id="c-v2" type="number" value="30" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
+            </div>
+          </div>
+          <button onclick="const p1=+document.getElementById('c-p1').value, v1=+document.getElementById('c-v1').value, v2=+document.getElementById('c-v2').value; document.getElementById('c-mol-out').textContent='P₂ = '+((p1*v1)/v2).toFixed(2)+' kPa';"
+            class="w-full py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition">
+            Yangi bosimni hisoblash
+          </button>
+          <div id="c-mol-out" class="bg-slate-950 p-2.5 rounded-lg text-center font-mono text-emerald-400 font-bold">
+            P₂ = 200.00 kPa
+          </div>
+        </div>
+
+        <!-- Oddiy kalkulyator -->
+        <div id="calc-standard-box" class="hidden space-y-2">
+          <input id="std-calc-display" type="text" readonly value="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-right font-mono text-sky-400 font-bold" />
+          <div class="grid grid-cols-4 gap-1 text-xs font-bold">
+            <button onclick="stdCalcInput('C')" class="p-2 rounded bg-rose-500/20 text-rose-400">C</button>
+            <button onclick="stdCalcInput('(')" class="p-2 rounded bg-slate-800">(</button>
+            <button onclick="stdCalcInput(')')" class="p-2 rounded bg-slate-800">)</button>
+            <button onclick="stdCalcInput('/')" class="p-2 rounded bg-sky-500/20 text-sky-400">÷</button>
+            <button onclick="stdCalcInput('7')" class="p-2 rounded bg-slate-800">7</button>
+            <button onclick="stdCalcInput('8')" class="p-2 rounded bg-slate-800">8</button>
+            <button onclick="stdCalcInput('9')" class="p-2 rounded bg-slate-800">9</button>
+            <button onclick="stdCalcInput('*')" class="p-2 rounded bg-sky-500/20 text-sky-400">×</button>
+            <button onclick="stdCalcInput('4')" class="p-2 rounded bg-slate-800">4</button>
+            <button onclick="stdCalcInput('5')" class="p-2 rounded bg-slate-800">5</button>
+            <button onclick="stdCalcInput('6')" class="p-2 rounded bg-slate-800">6</button>
+            <button onclick="stdCalcInput('-')" class="p-2 rounded bg-sky-500/20 text-sky-400">−</button>
+            <button onclick="stdCalcInput('1')" class="p-2 rounded bg-slate-800">1</button>
+            <button onclick="stdCalcInput('2')" class="p-2 rounded bg-slate-800">2</button>
+            <button onclick="stdCalcInput('3')" class="p-2 rounded bg-slate-800">3</button>
+            <button onclick="stdCalcInput('+')" class="p-2 rounded bg-sky-500/20 text-sky-400">+</button>
+            <button onclick="stdCalcInput('0')" class="col-span-2 p-2 rounded bg-slate-800">0</button>
+            <button onclick="stdCalcInput('.')" class="p-2 rounded bg-slate-800">.</button>
+            <button onclick="stdCalcInput('=')" class="p-2 rounded bg-emerald-500 text-slate-950">=</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mustaqil tekshiruv savoli -->
+      <div class="glass-card rounded-2xl p-5 space-y-3">
+        <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">🧠 Bilimni tekshirish</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          O‘zgarmas haroratda gaz hajmi 2 marta kamaytirilsa, idishdagi bosim qanday o‘zgaradi?
+        </p>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <button onclick="document.getElementById('q-ans-mol').textContent='To‘g‘ri! Boyl-Mariott qonuniga ko‘ra hajm 2 marta kamaysa, bosim 2 marta ortadi.'; document.getElementById('q-ans-mol').className='text-xs text-emerald-400 font-semibold';" class="py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/40 border border-slate-700">2 marta ortadi</button>
+          <button onclick="document.getElementById('q-ans-mol').textContent='Noto‘g‘ri. Molekulalar kichikroq hajmda zichroq joylashib, devorga ko‘proq uriladi.'; document.getElementById('q-ans-mol').className='text-xs text-rose-400';" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">2 marta kamayadi</button>
+          <button onclick="document.getElementById('q-ans-mol').textContent='Noto‘g‘ri. Bosim hajmga bog‘liq.'; document.getElementById('q-ans-mol').className='text-xs text-rose-400';" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">O‘zgarmaydi</button>
+        </div>
+        <p id="q-ans-mol" class="text-xs text-slate-400 min-h-[16px]"></p>
+      </div>
+
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
