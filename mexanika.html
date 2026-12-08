@@ -7,701 +7,500 @@
   <link rel="icon" href="data:," />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .lab-shell {
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    @media (max-width: 960px) {
-      .lab-shell {
-        grid-template-columns: 1fr;
-      }
-    }
-    .exp-item {
-      width: 100%;
-      text-align: left;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 12px;
-      padding: 10px 12px;
-      transition: all 0.15s ease;
-      cursor: pointer;
-    }
-    .exp-item:hover {
-      border-color: #38bdf8;
-      transform: translateY(-1px);
-    }
-    .exp-item.active {
-      border-color: #0284c7;
-      background: rgba(2, 132, 199, 0.14);
-    }
-    .filter-btn {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .filter-btn.active {
-      background: #0284c7;
-      color: #ffffff;
-      border-color: #0284c7;
-    }
-    .formula-box {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background: rgba(15, 23, 42, 0.75);
-      color: #e2e8f0;
-      border-radius: 12px;
-      padding: 14px 16px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      font-size: 15px;
-    }
-  </style>
 </head>
-<body class="min-h-screen antialiased">
-  <header class="border-b border-slate-700/40 backdrop-blur sticky top-0 z-20">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3 font-bold text-lg">
-        <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-sm">GA</span>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-badge">GA</span>
         <span>GenAl — Mexanika Laboratoriyasi (30 ta tajriba)</span>
       </a>
-      <nav class="flex flex-wrap items-center gap-2 text-sm">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Bosh sahifa</a>
-        <a href="mexanika.html" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white">Mexanika</a>
-        <a href="molekulyar.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Molekulyar</a>
-        <a href="elektr.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Elektr</a>
-        <a href="optika.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Optika</a>
-        <a href="atom.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Atom</a>
-        <a href="formulalar.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Formulalar</a>
-        <a href="biz-haqimizda.html" class="px-3 py-1.5 rounded-lg hover:bg-sky-500/15">Biz haqimizda</a>
+      <nav class="site-nav">
+        <a href="index.html" class="nav-link">Bosh sahifa</a>
+        <a href="mexanika.html" class="nav-link">Mexanika</a>
+        <a href="molekulyar.html" class="nav-link">Molekulyar</a>
+        <a href="elektr.html" class="nav-link">Elektr</a>
+        <a href="optika.html" class="nav-link">Optika</a>
+        <a href="atom.html" class="nav-link">Atom</a>
+        <a href="formulalar.html" class="nav-link">Formulalar</a>
+        <a href="biz-haqimizda.html" class="nav-link">Biz haqimizda</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 py-6">
-    <section class="mb-6">
-      <h1 class="text-2xl md:text-3xl font-bold mb-2">Mexanika bo‘yicha 30 ta interaktiv tajriba</h1>
-      <p class="opacity-85 max-w-3xl">
-        Chap ro‘yxatdan 1 dan 30 gacha bo‘lgan tajribani tanlang, kirish qiymatlarini o‘zgartiring va fizik kattalikni real vaqtda hisoblang.
+  <main class="lab-main">
+    <section class="lab-hero">
+      <h1>Mexanika bo‘yicha 30 ta interaktiv tajriba</h1>
+      <p>
+        Kinematika, dinamika, statika va gidrostatika, ish, quvvat va energiya hamda impuls va tebranishlar bo‘yicha 30 ta tajriba.
       </p>
     </section>
 
-    <section class="mb-5 flex flex-wrap items-center justify-between gap-3">
-      <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+    <section class="lab-toolbar">
+      <div id="categoryFilters" class="category-filters"></div>
       <input
         id="searchInput"
         type="text"
         placeholder="Tajriba yoki formula bo‘yicha qidirish..."
-        class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-500/40 bg-transparent text-sm outline-none focus:border-sky-500"
+        class="search-input"
       />
     </section>
 
     <div class="lab-shell">
-      <aside class="rounded-2xl border border-slate-500/30 p-3 max-h-[75vh] overflow-y-auto">
-        <div id="experimentList" class="space-y-2"></div>
+      <aside class="lab-sidebar">
+        <div id="experimentList" class="exp-list"></div>
       </aside>
 
-      <section id="workspace" class="rounded-2xl border border-slate-500/30 p-5 md:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span id="expBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/15 text-sky-400"></span>
-          <span id="expNumber" class="text-xs opacity-70"></span>
+      <section id="workspace" class="lab-workspace">
+        <div class="exp-top-row">
+          <span id="expBadge" class="exp-badge"></span>
+          <span id="expNumber" class="exp-counter"></span>
         </div>
 
-        <h2 id="expTitle" class="text-xl md:text-2xl font-bold mb-2"></h2>
-        <p id="expDesc" class="opacity-85 text-sm md:text-base mb-4"></p>
+        <h2 id="expTitle" class="exp-title"></h2>
+        <p id="expDesc" class="exp-desc"></p>
 
-        <div class="mb-5">
-          <div class="text-xs uppercase tracking-wider opacity-70 mb-1.5">Asosiy formula</div>
-          <div id="expFormula" class="formula-box"></div>
+        <div class="formula-label">Asosiy formula</div>
+        <div id="expFormula" class="formula-box"></div>
+
+        <div id="inputsGrid" class="inputs-grid"></div>
+
+        <div class="actions-row">
+          <button id="calcBtn" type="button" class="btn-primary">Hisoblash</button>
+          <button id="resetBtn" type="button" class="btn-secondary">Standart qiymatlar</button>
         </div>
 
-        <div id="inputsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5"></div>
-
-        <div class="flex flex-wrap gap-3 mb-6">
-          <button
-            id="calcBtn"
-            type="button"
-            class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-medium text-sm cursor-pointer"
-          >
-            Hisoblash
-          </button>
-          <button
-            id="resetBtn"
-            type="button"
-            class="px-4 py-2 rounded-xl border border-slate-500/40 hover:border-sky-500 text-sm cursor-pointer"
-          >
-            Standart qiymatlar
-          </button>
-        </div>
-
-        <div id="resultCard" class="rounded-2xl border border-sky-500/40 bg-sky-500/10 p-4 md:p-5">
-          <div class="text-xs uppercase tracking-wider opacity-75 mb-1">Hisoblangan natija</div>
-          <div id="resultMain" class="text-2xl font-bold text-sky-400 mb-2"></div>
-          <div id="resultSteps" class="text-sm opacity-90 space-y-1"></div>
+        <div id="resultCard" class="result-card">
+          <div class="result-label">Hisoblangan natija</div>
+          <div id="resultMain" class="result-main"></div>
+          <div id="resultSteps" class="result-steps"></div>
         </div>
       </section>
     </div>
   </main>
 
-  <script src="app.js"></script>
   <script>
-    const G = 9.81;
-    const BIG_G = 6.6743e-11;
+    (() => {
+      const G = 9.81;
+      const BIG_G = 6.6743e-11;
 
-    const experiments = [
-      // 1. KINEMATIKA (1-6)
-      {
-        id: 1, category: "Kinematika", title: "Tekis to‘g‘ri chiziqli harakatda yo‘l",
-        formula: "s = v · t",
-        description: "O‘zgarmas tezlik bilan harakatlanayotgan jismning ma’lum vaqt ichida bosib o‘tgan yo‘lini hisoblash.",
-        inputs: [
-          { key: "v", label: "Tezlik v (m/s)", value: 15, step: 0.1 },
-          { key: "t", label: "Vaqt t (s)", value: 12, step: 0.1 }
-        ],
-        calc: ({ v, t }) => {
-          const s = v * t;
-          return { main: `s = ${s.toFixed(3)} m`, steps: [`s = ${v} × ${t} = ${s.toFixed(3)} m`] };
-        }
-      },
-      {
-        id: 2, category: "Kinematika", title: "Tekis tezlanuvchan harakatda tezlik",
-        formula: "v = v₀ + a · t",
-        description: "Boshlang‘ich tezlik va o‘zgarmas tezlanish berilganda t vaqt oxiridagi tezlikni topish.",
-        inputs: [
-          { key: "v0", label: "Boshlang‘ich tezlik v₀ (m/s)", value: 4, step: 0.1 },
-          { key: "a", label: "Tezlanish a (m/s²)", value: 2.5, step: 0.1 },
-          { key: "t", label: "Vaqt t (s)", value: 6, step: 0.1 }
-        ],
-        calc: ({ v0, a, t }) => {
-          const v = v0 + a * t;
-          return { main: `v = ${v.toFixed(3)} m/s`, steps: [`v = ${v0} + (${a} × ${t}) = ${v.toFixed(3)} m/s`] };
-        }
-      },
-      {
-        id: 3, category: "Kinematika", title: "Tekis tezlanuvchan harakatda ko‘chish",
-        formula: "s = v₀·t + (a·t²) / 2",
-        description: "Tekis tezlanuvchan harakatlanuvchi jismning t vaqt davomidagi ko‘chishini hisoblash.",
-        inputs: [
-          { key: "v0", label: "Boshlang‘ich tezlik v₀ (m/s)", value: 5, step: 0.1 },
-          { key: "a", label: "Tezlanish a (m/s²)", value: 3, step: 0.1 },
-          { key: "t", label: "Vaqt t (s)", value: 4, step: 0.1 }
-        ],
-        calc: ({ v0, a, t }) => {
-          const s = v0 * t + 0.5 * a * t * t;
-          return { main: `s = ${s.toFixed(3)} m`, steps: [`s = ${v0}×${t} + 0.5×${a}×${t}² = ${s.toFixed(3)} m`] };
-        }
-      },
-      {
-        id: 4, category: "Kinematika", title: "Erkin tushish balandligi va tezligi",
-        formula: "h = (g · t²) / 2,   v = g · t",
-        description: "Boshlang‘ich tezliksiz erkin tushayotgan jism tushgan balandlik va yerga urilish tezligi.",
-        inputs: [
-          { key: "t", label: "Tushish vaqti t (s)", value: 3, step: 0.1 },
-          { key: "g", label: "Erkin tushish tezlanishi g (m/s²)", value: G, step: 0.01 }
-        ],
-        calc: ({ t, g }) => {
-          const h = 0.5 * g * t * t;
-          const v = g * t;
-          return { main: `h = ${h.toFixed(3)} m`, steps: [`h = 0.5 × ${g} × ${t}² = ${h.toFixed(3)} m`, `v = ${g} × ${t} = ${v.toFixed(3)} m/s`] };
-        }
-      },
-      {
-        id: 5, category: "Kinematika", title: "Burchak ostida otilgan jism parvoz uzoqligi",
-        formula: "R = (v₀² · sin(2α)) / g",
-        description: "Gorizontga α burchak ostida v₀ tezlik bilan otilgan jismning maksimal gorizontal masofasi.",
-        inputs: [
-          { key: "v0", label: "Boshlang‘ich tezlik v₀ (m/s)", value: 20, step: 0.5 },
-          { key: "deg", label: "Otilish burchagi α (gradus)", value: 45, step: 1 },
-          { key: "g", label: "Erkin tushish tezlanishi g (m/s²)", value: G, step: 0.01 }
-        ],
-        calc: ({ v0, deg, g }) => {
-          const rad = (deg * Math.PI) / 180;
-          const R = (v0 * v0 * Math.sin(2 * rad)) / g;
-          const hMax = (v0 * v0 * Math.pow(Math.sin(rad), 2)) / (2 * g);
-          return { main: `R = ${R.toFixed(3)} m`, steps: [`sin(2×${deg}°) = ${Math.sin(2 * rad).toFixed(4)}`, `R = ${R.toFixed(3)} m`, `Maksimal balandlik H_max = ${hMax.toFixed(3)} m`] };
-        }
-      },
-      {
-        id: 6, category: "Kinematika", title: "Aylanma harakatda chiziqli tezlik",
-        formula: "v = ω · r",
-        description: "Aylana bo‘ylab harakatlanayotgan nuqtaning burchak tezligi va radiusi bo‘yicha chiziqli tezligi.",
-        inputs: [
-          { key: "w", label: "Burchak tezlik ω (rad/s)", value: 6, step: 0.1 },
-          { key: "r", label: "Radius r (m)", value: 0.5, step: 0.05 }
-        ],
-        calc: ({ w, r }) => {
-          const v = w * r;
-          return { main: `v = ${v.toFixed(3)} m/s`, steps: [`v = ${w} × ${r} = ${v.toFixed(3)} m/s`] };
-        }
-      },
+      window.LAB_EXPERIMENTS = [
+        // 1. KINEMATIKA (1-6)
+        {
+          id: 1, category: "Kinematika", title: "Tekis to‘g‘ri chiziqli harakatda yo‘l",
+          formula: "s = v · t",
+          description: "O‘zgarmas tezlik bilan harakatlanayotgan jismning ma’lum vaqt ichida bosib o‘tgan yo‘lini hisoblash.",
+          inputs: [
+            { key: "v", label: "Tezlik v (m/s)", value: 15, step: 0.1 },
+            { key: "t", label: "Vaqt t (s)", value: 12, step: 0.1 }
+          ],
+          calc: ({ v, t }) => {
+            const s = v * t;
+            return { main: `s = ${s.toFixed(3)} m`, steps: [`s = ${v} × ${t} = ${s.toFixed(3)} m`] };
+          }
+        },
+        {
+          id: 2, category: "Kinematika", title: "Tekis tezlanuvchan harakatda tezlik",
+          formula: "v = v₀ + a · t",
+          description: "Boshlang‘ich tezlik va o‘zgarmas tezlanish berilganda t vaqt oxiridagi tezlikni topish.",
+          inputs: [
+            { key: "v0", label: "Boshlang‘ich tezlik v₀ (m/s)", value: 4, step: 0.1 },
+            { key: "a", label: "Tezlanish a (m/s²)", value: 2.5, step: 0.1 },
+            { key: "t", label: "Vaqt t (s)", value: 6, step: 0.1 }
+          ],
+          calc: ({ v0, a, t }) => {
+            const v = v0 + a * t;
+            return { main: `v = ${v.toFixed(3)} m/s`, steps: [`v = ${v0} + (${a} × ${t}) = ${v.toFixed(3)} m/s`] };
+          }
+        },
+        {
+          id: 3, category: "Kinematika", title: "Tekis tezlanuvchan harakatda ko‘chish",
+          formula: "s = v₀·t + (a·t²) / 2",
+          description: "Tekis tezlanuvchan harakatlanuvchi jismning t vaqt davomidagi ko‘chishini hisoblash.",
+          inputs: [
+            { key: "v0", label: "Boshlang‘ich tezlik v₀ (m/s)", value: 5, step: 0.1 },
+            { key: "a", label: "Tezlanish a (m/s²)", value: 3, step: 0.1 },
+            { key: "t", label: "Vaqt t (s)", value: 4, step: 0.1 }
+          ],
+          calc: ({ v0, a, t }) => {
+            const s = v0 * t + 0.5 * a * t * t;
+            return { main: `s = ${s.toFixed(3)} m`, steps: [`s = ${v0}×${t} + 0.5×${a}×${t}² = ${s.toFixed(3)} m`] };
+          }
+        },
+        {
+          id: 4, category: "Kinematika", title: "Erkin tushish balandligi va tezligi",
+          formula: "h = (g · t²) / 2,   v = g · t",
+          description: "Boshlang‘ich tezliksiz erkin tushayotgan jism tushgan balandlik va yerga urilish tezligi.",
+          inputs: [
+            { key: "t", label: "Tushish vaqti t (s)", value: 3, step: 0.1 },
+            { key: "g", label: "Erkin tushish tezlanishi g (m/s²)", value: G, step: 0.01 }
+          ],
+          calc: ({ t, g }) => {
+            const h = 0.5 * g * t * t;
+            const v = g * t;
+            return { main: `h = ${h.toFixed(3)} m`, steps: [`h = 0.5 × ${g} × ${t}² = ${h.toFixed(3)} m`, `v = ${g} × ${t} = ${v.toFixed(3)} m/s`] };
+          }
+        },
+        {
+          id: 5, category: "Kinematika", title: "Burchak ostida otilgan jism parvoz uzoqligi",
+          formula: "R = (v₀² · sin(2α)) / g",
+          description: "Gorizontga α burchak ostida v₀ tezlik bilan otilgan jismning maksimal gorizontal masofasi.",
+          inputs: [
+            { key: "v0", label: "Boshlang‘ich tezlik v₀ (m/s)", value: 20, step: 0.5 },
+            { key: "deg", label: "Otilish burchagi α (gradus)", value: 45, step: 1 },
+            { key: "g", label: "Erkin tushish tezlanishi g (m/s²)", value: G, step: 0.01 }
+          ],
+          calc: ({ v0, deg, g }) => {
+            const rad = (deg * Math.PI) / 180;
+            const R = (v0 * v0 * Math.sin(2 * rad)) / g;
+            const hMax = (v0 * v0 * Math.pow(Math.sin(rad), 2)) / (2 * g);
+            return { main: `R = ${R.toFixed(3)} m`, steps: [`sin(2×${deg}°) = ${Math.sin(2 * rad).toFixed(4)}`, `R = ${R.toFixed(3)} m`, `Maksimal balandlik H_max = ${hMax.toFixed(3)} m`] };
+          }
+        },
+        {
+          id: 6, category: "Kinematika", title: "Aylanma harakatda chiziqli tezlik",
+          formula: "v = ω · r",
+          description: "Aylana bo‘ylab harakatlanayotgan nuqtaning burchak tezligi va radiusi bo‘yicha chiziqli tezligi.",
+          inputs: [
+            { key: "w", label: "Burchak tezlik ω (rad/s)", value: 6, step: 0.1 },
+            { key: "r", label: "Radius r (m)", value: 0.5, step: 0.05 }
+          ],
+          calc: ({ w, r }) => {
+            const v = w * r;
+            return { main: `v = ${v.toFixed(3)} m/s`, steps: [`v = ${w} × ${r} = ${v.toFixed(3)} m/s`] };
+          }
+        },
 
-      // 2. DINAMIKA (7-12)
-      {
-        id: 7, category: "Dinamika", title: "Nyutonning II qonuni",
-        formula: "F = m · a",
-        description: "Jismga ta’sir etuvchi teng ta’sir etuvchi kuch, massa va tezlanish orasidagi bog‘lanish.",
-        inputs: [
-          { key: "m", label: "Massa m (kg)", value: 8, step: 0.1 },
-          { key: "a", label: "Tezlanish a (m/s²)", value: 3.5, step: 0.1 }
-        ],
-        calc: ({ m, a }) => {
-          const F = m * a;
-          return { main: `F = ${F.toFixed(3)} N`, steps: [`F = ${m} × ${a} = ${F.toFixed(3)} N`] };
-        }
-      },
-      {
-        id: 8, category: "Dinamika", title: "Og‘irlik kuchi",
-        formula: "P = m · g",
-        description: "Yerning tortishish kuchi ta’sirida jismning og‘irlik kuchini hisoblash.",
-        inputs: [
-          { key: "m", label: "Massa m (kg)", value: 12, step: 0.1 },
-          { key: "g", label: "Erkin tushish tezlanishi g (m/s²)", value: G, step: 0.01 }
-        ],
-        calc: ({ m, g }) => {
-          const P = m * g;
-          return { main: `P = ${P.toFixed(3)} N`, steps: [`P = ${m} × ${g} = ${P.toFixed(3)} N`] };
-        }
-      },
-      {
-        id: 9, category: "Dinamika", title: "Sirpanish ishqalanish kuchi",
-        formula: "F_ishq = μ · N",
-        description: "Ishqalanish koeffitsiyenti va tayanchning reaksiya kuchi bo‘yicha ishqalanish kuchini topish.",
-        inputs: [
-          { key: "mu", label: "Ishqalanish koeffitsiyenti μ", value: 0.25, step: 0.01 },
-          { key: "N", label: "Reaksiya kuchi N (N)", value: 100, step: 1 }
-        ],
-        calc: ({ mu, N }) => {
-          const f = mu * N;
-          return { main: `F_ishq = ${f.toFixed(3)} N`, steps: [`F_ishq = ${mu} × ${N} = ${f.toFixed(3)} N`] };
-        }
-      },
-      {
-        id: 10, category: "Dinamika", title: "Butun olam tortishish kuchi",
-        formula: "F = G · (m₁ · m₂) / r²",
-        description: "Ikki moddiy nuqta yoki sharsimon jism orasidagi gravitatsion tortishish kuchi.",
-        inputs: [
-          { key: "m1", label: "Birinchi massa m₁ (kg)", value: 500, step: 10 },
-          { key: "m2", label: "Ikkinchi massa m₂ (kg)", value: 800, step: 10 },
-          { key: "r", label: "Masofa r (m)", value: 10, step: 0.5 }
-        ],
-        calc: ({ m1, m2, r }) => {
-          const F = (BIG_G * m1 * m2) / (r * r);
-          return { main: `F = ${F.toExponential(3)} N`, steps: [`G ≈ 6.674×10⁻¹¹ N·m²/kg²`, `F = (6.674×10⁻¹¹ × ${m1} × ${m2}) / ${r}² = ${F.toExponential(3)} N`] };
-        }
-      },
-      {
-        id: 11, category: "Dinamika", title: "Markazga intilma tezlanish",
-        formula: "a_n = v² / r",
-        description: "Aylana bo‘ylab tekis harakatlanayotgan jismning markazga intilma tezlanishini hisoblash.",
-        inputs: [
-          { key: "v", label: "Chiziqli tezlik v (m/s)", value: 12, step: 0.2 },
-          { key: "r", label: "Radius r (m)", value: 4, step: 0.1 }
-        ],
-        calc: ({ v, r }) => {
-          const an = (v * v) / r;
-          return { main: `a_n = ${an.toFixed(3)} m/s²`, steps: [`a_n = ${v}² / ${r} = ${an.toFixed(3)} m/s²`] };
-        }
-      },
-      {
-        id: 12, category: "Dinamika", title: "Gorizontal sirtda ishqalanishli harakat tezlanishi",
-        formula: "a = (F - μ·m·g) / m",
-        description: "Gorizontal tortuvchi kuch va ishqalanish kuchi ta’siridagi jism tezlanishi.",
-        inputs: [
-          { key: "F", label: "Tortuvchi kuch F (N)", value: 60, step: 1 },
-          { key: "m", label: "Massa m (kg)", value: 10, step: 0.5 },
-          { key: "mu", label: "Ishqalanish koeffitsiyenti μ", value: 0.2, step: 0.01 }
-        ],
-        calc: ({ F, m, mu }) => {
-          const fIshq = mu * m * G;
-          const a = (F - fIshq) / m;
-          return { main: `a = ${a.toFixed(3)} m/s²`, steps: [`F_ishq = ${mu} × ${m} × ${G} = ${fIshq.toFixed(2)} N`, `a = (${F} - ${fIshq.toFixed(2)}) / ${m} = ${a.toFixed(3)} m/s²`] };
-        }
-      },
+        // 2. DINAMIKA (7-12)
+        {
+          id: 7, category: "Dinamika", title: "Nyutonning II qonuni",
+          formula: "F = m · a",
+          description: "Jismga ta’sir etuvchi teng ta’sir etuvchi kuch, massa va tezlanish orasidagi bog‘lanish.",
+          inputs: [
+            { key: "m", label: "Massa m (kg)", value: 8, step: 0.1 },
+            { key: "a", label: "Tezlanish a (m/s²)", value: 3.5, step: 0.1 }
+          ],
+          calc: ({ m, a }) => {
+            const F = m * a;
+            return { main: `F = ${F.toFixed(3)} N`, steps: [`F = ${m} × ${a} = ${F.toFixed(3)} N`] };
+          }
+        },
+        {
+          id: 8, category: "Dinamika", title: "Og‘irlik kuchi",
+          formula: "P = m · g",
+          description: "Yerning tortishish kuchi ta’sirida jismning og‘irlik kuchini hisoblash.",
+          inputs: [
+            { key: "m", label: "Massa m (kg)", value: 12, step: 0.1 },
+            { key: "g", label: "Erkin tushish tezlanishi g (m/s²)", value: G, step: 0.01 }
+          ],
+          calc: ({ m, g }) => {
+            const P = m * g;
+            return { main: `P = ${P.toFixed(3)} N`, steps: [`P = ${m} × ${g} = ${P.toFixed(3)} N`] };
+          }
+        },
+        {
+          id: 9, category: "Dinamika", title: "Sirpanish ishqalanish kuchi",
+          formula: "F_ishq = μ · N",
+          description: "Ishqalanish koeffitsiyenti va tayanchning reaksiya kuchi bo‘yicha ishqalanish kuchini topish.",
+          inputs: [
+            { key: "mu", label: "Ishqalanish koeffitsiyenti μ", value: 0.25, step: 0.01 },
+            { key: "N", label: "Reaksiya kuchi N (N)", value: 100, step: 1 }
+          ],
+          calc: ({ mu, N }) => {
+            const f = mu * N;
+            return { main: `F_ishq = ${f.toFixed(3)} N`, steps: [`F_ishq = ${mu} × ${N} = ${f.toFixed(3)} N`] };
+          }
+        },
+        {
+          id: 10, category: "Dinamika", title: "Butun olam tortishish kuchi",
+          formula: "F = G · (m₁ · m₂) / r²",
+          description: "Ikki moddiy nuqta yoki sharsimon jism orasidagi gravitatsion tortishish kuchi.",
+          inputs: [
+            { key: "m1", label: "Birinchi massa m₁ (kg)", value: 500, step: 10 },
+            { key: "m2", label: "Ikkinchi massa m₂ (kg)", value: 800, step: 10 },
+            { key: "r", label: "Masofa r (m)", value: 10, step: 0.5 }
+          ],
+          calc: ({ m1, m2, r }) => {
+            const F = (BIG_G * m1 * m2) / (r * r);
+            return { main: `F = ${F.toExponential(3)} N`, steps: [`G ≈ 6.674×10⁻¹¹ N·m²/kg²`, `F = (6.674×10⁻¹¹ × ${m1} × ${m2}) / ${r}² = ${F.toExponential(3)} N`] };
+          }
+        },
+        {
+          id: 11, category: "Dinamika", title: "Markazga intilma tezlanish",
+          formula: "a_n = v² / r",
+          description: "Aylana bo‘ylab tekis harakatlanayotgan jismning markazga intilma tezlanishini hisoblash.",
+          inputs: [
+            { key: "v", label: "Chiziqli tezlik v (m/s)", value: 12, step: 0.2 },
+            { key: "r", label: "Radius r (m)", value: 4, step: 0.1 }
+          ],
+          calc: ({ v, r }) => {
+            const an = (v * v) / r;
+            return { main: `a_n = ${an.toFixed(3)} m/s²`, steps: [`a_n = ${v}² / ${r} = ${an.toFixed(3)} m/s²`] };
+          }
+        },
+        {
+          id: 12, category: "Dinamika", title: "Gorizontal sirtda ishqalanishli harakat tezlanishi",
+          formula: "a = (F - μ·m·g) / m",
+          description: "Gorizontal tortuvchi kuch va ishqalanish kuchi ta’siridagi jism tezlanishi.",
+          inputs: [
+            { key: "F", label: "Tortuvchi kuch F (N)", value: 60, step: 1 },
+            { key: "m", label: "Massa m (kg)", value: 10, step: 0.5 },
+            { key: "mu", label: "Ishqalanish koeffitsiyenti μ", value: 0.2, step: 0.01 }
+          ],
+          calc: ({ F, m, mu }) => {
+            const fIshq = mu * m * G;
+            const a = (F - fIshq) / m;
+            return { main: `a = ${a.toFixed(3)} m/s²`, steps: [`F_ishq = ${mu} × ${m} × ${G} = ${fIshq.toFixed(2)} N`, `a = (${F} - ${fIshq.toFixed(2)}) / ${m} = ${a.toFixed(3)} m/s²`] };
+          }
+        },
 
-      // 3. STATIKA VA GIDROSTATIKA (13-18)
-      {
-        id: 13, category: "Statika va gidrostatika", title: "Kuch momenti",
-        formula: "M = F · d",
-        description: "Kuch va uning aylanish o‘qigacha bo‘lgan yelkasi ko‘paytmasi.",
-        inputs: [
-          { key: "F", label: "Kuch F (N)", value: 45, step: 0.5 },
-          { key: "d", label: "Yelka d (m)", value: 0.8, step: 0.05 }
-        ],
-        calc: ({ F, d }) => {
-          const M = F * d;
-          return { main: `M = ${M.toFixed(3)} N·m`, steps: [`M = ${F} × ${d} = ${M.toFixed(3)} N·m`] };
-        }
-      },
-      {
-        id: 14, category: "Statika va gidrostatika", title: "Richag muvozanati (kuchni topish)",
-        formula: "F₂ = (F₁ · l₁) / l₂",
-        description: "Muvozanatdagi richagning ikkinchi yelkasiga ta’sir etuvchi kuchni aniqlash.",
-        inputs: [
-          { key: "F1", label: "Birinchi kuch F₁ (N)", value: 30, step: 1 },
-          { key: "l1", label: "Birinchi yelka l₁ (m)", value: 0.6, step: 0.05 },
-          { key: "l2", label: "Ikkinchi yelka l₂ (m)", value: 0.3, step: 0.05 }
-        ],
-        calc: ({ F1, l1, l2 }) => {
-          const F2 = (F1 * l1) / l2;
-          return { main: `F₂ = ${F2.toFixed(3)} N`, steps: [`F₂ = (${F1} × ${l1}) / ${l2} = ${F2.toFixed(3)} N`] };
-        }
-      },
-      {
-        id: 15, category: "Statika va gidrostatika", title: "Qattiq jism bosimi",
-        formula: "p = F / S",
-        description: "Yuzaga tik ta’sir etuvchi kuchning tayanch yuzasiga nisbati.",
-        inputs: [
-          { key: "F", label: "Kuch F (N)", value: 500, step: 5 },
-          { key: "S", label: "Yuza S (m²)", value: 0.25, step: 0.01 }
-        ],
-        calc: ({ F, S }) => {
-          const p = F / S;
-          return { main: `p = ${p.toFixed(2)} Pa`, steps: [`p = ${F} / ${S} = ${p.toFixed(2)} Pa (${(p / 1000).toFixed(2)} kPa)`] };
-        }
-      },
-      {
-        id: 16, category: "Statika va gidrostatika", title: "Gidrostatik bosim",
-        formula: "p = ρ · g · h",
-        description: "Suyuqlik ustuni chuqurligidagi bosimni hisoblash.",
-        inputs: [
-          { key: "rho", label: "Suyuqlik zichligi ρ (kg/m³)", value: 1000, step: 10 },
-          { key: "h", label: "Chuqurlik h (m)", value: 5, step: 0.1 }
-        ],
-        calc: ({ rho, h }) => {
-          const p = rho * G * h;
-          return { main: `p = ${p.toFixed(1)} Pa`, steps: [`p = ${rho} × ${G} × ${h} = ${p.toFixed(1)} Pa (${(p / 1000).toFixed(2)} kPa)`] };
-        }
-      },
-      {
-        id: 17, category: "Statika va gidrostatika", title: "Arximed kuchi",
-        formula: "F_A = ρ · g · V",
-        description: "Suyuqlikka botirilgan jismni itarib chiqaruvchi kuch.",
-        inputs: [
-          { key: "rho", label: "Suyuqlik zichligi ρ (kg/m³)", value: 1000, step: 10 },
-          { key: "V", label: "Botgan qism hajmi V (m³)", value: 0.02, step: 0.001 }
-        ],
-        calc: ({ rho, V }) => {
-          const FA = rho * G * V;
-          return { main: `F_A = ${FA.toFixed(3)} N`, steps: [`F_A = ${rho} × ${G} × ${V} = ${FA.toFixed(3)} N`] };
-        }
-      },
-      {
-        id: 18, category: "Statika va gidrostatika", title: "Suyuqlikdagi jismning ko‘rinmas og‘irligi",
-        formula: "P_suy = m·g - F_A",
-        description: "Suyuqlik ichida turgan jismning og‘irligi Arximed kuchiga kamayadi.",
-        inputs: [
-          { key: "m", label: "Jism massasi m (kg)", value: 15, step: 0.5 },
-          { key: "FA", label: "Arximed kuchi F_A (N)", value: 50, step: 1 }
-        ],
-        calc: ({ m, FA }) => {
-          const P0 = m * G;
-          const Psuy = P0 - FA;
-          return { main: `P_suy = ${Psuy.toFixed(2)} N`, steps: [`Havodagi og‘irlik P₀ = ${P0.toFixed(2)} N`, `P_suy = ${P0.toFixed(2)} - ${FA} = ${Psuy.toFixed(2)} N`] };
-        }
-      },
+        // 3. STATIKA VA GIDROSTATIKA (13-18)
+        {
+          id: 13, category: "Statika va gidrostatika", title: "Kuch momenti",
+          formula: "M = F · d",
+          description: "Kuch va uning aylanish o‘qigacha bo‘lgan yelkasi ko‘paytmasi.",
+          inputs: [
+            { key: "F", label: "Kuch F (N)", value: 45, step: 0.5 },
+            { key: "d", label: "Yelka d (m)", value: 0.8, step: 0.05 }
+          ],
+          calc: ({ F, d }) => {
+            const M = F * d;
+            return { main: `M = ${M.toFixed(3)} N·m`, steps: [`M = ${F} × ${d} = ${M.toFixed(3)} N·m`] };
+          }
+        },
+        {
+          id: 14, category: "Statika va gidrostatika", title: "Richag muvozanati (kuchni topish)",
+          formula: "F₂ = (F₁ · l₁) / l₂",
+          description: "Muvozanatdagi richagning ikkinchi yelkasiga ta’sir etuvchi kuchni aniqlash.",
+          inputs: [
+            { key: "F1", label: "Birinchi kuch F₁ (N)", value: 30, step: 1 },
+            { key: "l1", label: "Birinchi yelka l₁ (m)", value: 0.6, step: 0.05 },
+            { key: "l2", label: "Ikkinchi yelka l₂ (m)", value: 0.3, step: 0.05 }
+          ],
+          calc: ({ F1, l1, l2 }) => {
+            const F2 = (F1 * l1) / l2;
+            return { main: `F₂ = ${F2.toFixed(3)} N`, steps: [`F₂ = (${F1} × ${l1}) / ${l2} = ${F2.toFixed(3)} N`] };
+          }
+        },
+        {
+          id: 15, category: "Statika va gidrostatika", title: "Qattiq jism bosimi",
+          formula: "p = F / S",
+          description: "Yuzaga tik ta’sir etuvchi kuchning tayanch yuzasiga nisbati.",
+          inputs: [
+            { key: "F", label: "Kuch F (N)", value: 500, step: 5 },
+            { key: "S", label: "Yuza S (m²)", value: 0.25, step: 0.01 }
+          ],
+          calc: ({ F, S }) => {
+            const p = F / S;
+            return { main: `p = ${p.toFixed(2)} Pa`, steps: [`p = ${F} / ${S} = ${p.toFixed(2)} Pa (${(p / 1000).toFixed(2)} kPa)`] };
+          }
+        },
+        {
+          id: 16, category: "Statika va gidrostatika", title: "Gidrostatik bosim",
+          formula: "p = ρ · g · h",
+          description: "Suyuqlik ustuni chuqurligidagi bosimni hisoblash.",
+          inputs: [
+            { key: "rho", label: "Suyuqlik zichligi ρ (kg/m³)", value: 1000, step: 10 },
+            { key: "h", label: "Chuqurlik h (m)", value: 5, step: 0.1 }
+          ],
+          calc: ({ rho, h }) => {
+            const p = rho * G * h;
+            return { main: `p = ${p.toFixed(1)} Pa`, steps: [`p = ${rho} × ${G} × ${h} = ${p.toFixed(1)} Pa (${(p / 1000).toFixed(2)} kPa)`] };
+          }
+        },
+        {
+          id: 17, category: "Statika va gidrostatika", title: "Arximed kuchi",
+          formula: "F_A = ρ · g · V",
+          description: "Suyuqlikka botirilgan jismni itarib chiqaruvchi kuch.",
+          inputs: [
+            { key: "rho", label: "Suyuqlik zichligi ρ (kg/m³)", value: 1000, step: 10 },
+            { key: "V", label: "Botgan qism hajmi V (m³)", value: 0.02, step: 0.001 }
+          ],
+          calc: ({ rho, V }) => {
+            const FA = rho * G * V;
+            return { main: `F_A = ${FA.toFixed(3)} N`, steps: [`F_A = ${rho} × ${G} × ${V} = ${FA.toFixed(3)} N`] };
+          }
+        },
+        {
+          id: 18, category: "Statika va gidrostatika", title: "Suyuqlikdagi jismning ko‘rinmas og‘irligi",
+          formula: "P_suy = m·g - F_A",
+          description: "Suyuqlik ichida turgan jismning og‘irligi Arximed kuchiga kamayadi.",
+          inputs: [
+            { key: "m", label: "Jism massasi m (kg)", value: 15, step: 0.5 },
+            { key: "FA", label: "Arximed kuchi F_A (N)", value: 50, step: 1 }
+          ],
+          calc: ({ m, FA }) => {
+            const P0 = m * G;
+            const Psuy = P0 - FA;
+            return { main: `P_suy = ${Psuy.toFixed(2)} N`, steps: [`Havodagi og‘irlik P₀ = ${P0.toFixed(2)} N`, `P_suy = ${P0.toFixed(2)} - ${FA} = ${Psuy.toFixed(2)} N`] };
+          }
+        },
 
-      // 4. ISH, QUVVAT VA ENERGIYA (19-24)
-      {
-        id: 19, category: "Ish, quvvat va energiya", title: "Mexanik ish",
-        formula: "A = F · s · cos(α)",
-        description: "Kuch, ko‘chish va ular orasidagi burchak bo‘yicha bajarilgan mexanik ish.",
-        inputs: [
-          { key: "F", label: "Kuch F (N)", value: 80, step: 1 },
-          { key: "s", label: "Ko‘chish s (m)", value: 10, step: 0.5 },
-          { key: "deg", label: "Kuch va ko‘chish burchagi α (°)", value: 0, step: 5 }
-        ],
-        calc: ({ F, s, deg }) => {
-          const cosA = Math.cos((deg * Math.PI) / 180);
-          const A = F * s * cosA;
-          return { main: `A = ${A.toFixed(2)} J`, steps: [`cos(${deg}°) = ${cosA.toFixed(4)}`, `A = ${F} × ${s} × ${cosA.toFixed(4)} = ${A.toFixed(2)} J`] };
+        // 4. ISH, QUVVAT VA ENERGIYA (19-24)
+        {
+          id: 19, category: "Ish, quvvat va energiya", title: "Mexanik ish",
+          formula: "A = F · s · cos(α)",
+          description: "Kuch, ko‘chish va ular orasidagi burchak bo‘yicha bajarilgan mexanik ish.",
+          inputs: [
+            { key: "F", label: "Kuch F (N)", value: 80, step: 1 },
+            { key: "s", label: "Ko‘chish s (m)", value: 10, step: 0.5 },
+            { key: "deg", label: "Kuch va ko‘chish burchagi α (°)", value: 0, step: 5 }
+          ],
+          calc: ({ F, s, deg }) => {
+            const cosA = Math.cos((deg * Math.PI) / 180);
+            const A = F * s * cosA;
+            return { main: `A = ${A.toFixed(2)} J`, steps: [`cos(${deg}°) = ${cosA.toFixed(4)}`, `A = ${F} × ${s} × ${cosA.toFixed(4)} = ${A.toFixed(2)} J`] };
+          }
+        },
+        {
+          id: 20, category: "Ish, quvvat va energiya", title: "Mexanik quvvat",
+          formula: "N = A / t",
+          description: "Bajarilgan ishning shu ish bajarilgan vaqtga nisbati.",
+          inputs: [
+            { key: "A", label: "Ish A (J)", value: 2400, step: 50 },
+            { key: "t", label: "Vaqt t (s)", value: 12, step: 0.5 }
+          ],
+          calc: ({ A, t }) => {
+            const N = A / t;
+            return { main: `N = ${N.toFixed(2)} W`, steps: [`N = ${A} / ${t} = ${N.toFixed(2)} W (${(N / 1000).toFixed(3)} kW)`] };
+          }
+        },
+        {
+          id: 21, category: "Ish, quvvat va energiya", title: "Kinetik energiya",
+          formula: "E_k = (m · v²) / 2",
+          description: "Harakatlanayotgan jismning kinetik energiyasini hisoblash.",
+          inputs: [
+            { key: "m", label: "Massa m (kg)", value: 6, step: 0.2 },
+            { key: "v", label: "Tezlik v (m/s)", value: 10, step: 0.5 }
+          ],
+          calc: ({ m, v }) => {
+            const Ek = 0.5 * m * v * v;
+            return { main: `E_k = ${Ek.toFixed(2)} J`, steps: [`E_k = 0.5 × ${m} × ${v}² = ${Ek.toFixed(2)} J`] };
+          }
+        },
+        {
+          id: 22, category: "Ish, quvvat va energiya", title: "Potensial energiya",
+          formula: "E_p = m · g · h",
+          description: "Yer sirtidan h balandlikdagi jismning potensial energiyasi.",
+          inputs: [
+            { key: "m", label: "Massa m (kg)", value: 5, step: 0.2 },
+            { key: "h", label: "Balandlik h (m)", value: 8, step: 0.2 }
+          ],
+          calc: ({ m, h }) => {
+            const Ep = m * G * h;
+            return { main: `E_p = ${Ep.toFixed(2)} J`, steps: [`E_p = ${m} × ${G} × ${h} = ${Ep.toFixed(2)} J`] };
+          }
+        },
+        {
+          id: 23, category: "Ish, quvvat va energiya", title: "Prujina elastiklik potensial energiyasi",
+          formula: "E_pr = (k · x²) / 2",
+          description: "Bikrligi k bo‘lgan prujinaning x deformatsiyasidagi potensial energiyasi.",
+          inputs: [
+            { key: "k", label: "Prujina bikrligi k (N/m)", value: 400, step: 10 },
+            { key: "x", label: "Deformatsiya x (m)", value: 0.15, step: 0.01 }
+          ],
+          calc: ({ k, x }) => {
+            const Epr = 0.5 * k * x * x;
+            return { main: `E_pr = ${Epr.toFixed(3)} J`, steps: [`E_pr = 0.5 × ${k} × ${x}² = ${Epr.toFixed(3)} J`] };
+          }
+        },
+        {
+          id: 24, category: "Ish, quvvat va energiya", title: "Foydali ish koeffitsiyenti (FIK)",
+          formula: "η = (A_f / A_t) · 100%",
+          description: "Foydali ishning to‘liq sarflangan ishga foiz nisbati.",
+          inputs: [
+            { key: "Af", label: "Foydali ish A_f (J)", value: 900, step: 10 },
+            { key: "At", label: "To‘liq ish A_t (J)", value: 1200, step: 10 }
+          ],
+          calc: ({ Af, At }) => {
+            const eta = (Af / At) * 100;
+            return { main: `η = ${eta.toFixed(1)} %`, steps: [`η = (${Af} / ${At}) × 100% = ${eta.toFixed(1)} %`] };
+          }
+        },
+
+        // 5. IMPULS VA TEBRANISHLAR (25-30)
+        {
+          id: 25, category: "Impuls va tebranishlar", title: "Jism impulsi",
+          formula: "p = m · v",
+          description: "Jism massasi va tezligi ko‘paytmasi.",
+          inputs: [
+            { key: "m", label: "Massa m (kg)", value: 4, step: 0.1 },
+            { key: "v", label: "Tezlik v (m/s)", value: 12, step: 0.2 }
+          ],
+          calc: ({ m, v }) => {
+            const p = m * v;
+            return { main: `p = ${p.toFixed(2)} kg·m/s`, steps: [`p = ${m} × ${v} = ${p.toFixed(2)} kg·m/s`] };
+          }
+        },
+        {
+          id: 26, category: "Impuls va tebranishlar", title: "Kuch impulsi",
+          formula: "F · Δt = Δp",
+          description: "Kuchning ta’sir vaqtiga ko‘paytmasi (impuls o‘zgarishi).",
+          inputs: [
+            { key: "F", label: "Kuch F (N)", value: 50, step: 1 },
+            { key: "dt", label: "Ta’sir vaqti Δt (s)", value: 0.4, step: 0.05 }
+          ],
+          calc: ({ F, dt }) => {
+            const dp = F * dt;
+            return { main: `Δp = ${dp.toFixed(2)} N·s`, steps: [`Δp = ${F} × ${dt} = ${dp.toFixed(2)} N·s`] };
+          }
+        },
+        {
+          id: 27, category: "Impuls va tebranishlar", title: "Noelastik to‘qnashuv tezligi",
+          formula: "u = (m₁·v₁ + m₂·v₂) / (m₁ + m₂)",
+          description: "Bir o‘q bo‘ylab markaziy noelastik to‘qnashgan ikki jismning birgalikdagi tezligi.",
+          inputs: [
+            { key: "m1", label: "Massa m₁ (kg)", value: 3, step: 0.5 },
+            { key: "v1", label: "Tezlik v₁ (m/s)", value: 8, step: 0.5 },
+            { key: "m2", label: "Massa m₂ (kg)", value: 5, step: 0.5 },
+            { key: "v2", label: "Tezlik v₂ (m/s)", value: 0, step: 0.5 }
+          ],
+          calc: ({ m1, v1, m2, v2 }) => {
+            const u = (m1 * v1 + m2 * v2) / (m1 + m2);
+            return { main: `u = ${u.toFixed(3)} m/s`, steps: [`u = (${m1}×${v1} + ${m2}×${v2}) / (${m1} + ${m2}) = ${u.toFixed(3)} m/s`] };
+          }
+        },
+        {
+          id: 28, category: "Impuls va tebranishlar", title: "Prujinali mayatnik davri",
+          formula: "T = 2π · √(m / k)",
+          description: "Prujinaga osilgan yukning erkin tebranish davri.",
+          inputs: [
+            { key: "m", label: "Massa m (kg)", value: 0.5, step: 0.05 },
+            { key: "k", label: "Bikrlik k (N/m)", value: 200, step: 5 }
+          ],
+          calc: ({ m, k }) => {
+            const T = 2 * Math.PI * Math.sqrt(m / k);
+            return { main: `T = ${T.toFixed(3)} s`, steps: [`T = 2π × √(${m} / ${k}) = ${T.toFixed(3)} s`, `Chastota ν = ${(1 / T).toFixed(3)} Hz`] };
+          }
+        },
+        {
+          id: 29, category: "Impuls va tebranishlar", title: "Matematik mayatnik davri",
+          formula: "T = 2π · √(l / g)",
+          description: "Uzunligi l bo‘lgan ipga osilgan mayatnikning tebranish davri.",
+          inputs: [
+            { key: "l", label: "Ip uzunligi l (m)", value: 1, step: 0.05 },
+            { key: "g", label: "Erkin tushish tezlanishi g (m/s²)", value: G, step: 0.01 }
+          ],
+          calc: ({ l, g }) => {
+            const T = 2 * Math.PI * Math.sqrt(l / g);
+            return { main: `T = ${T.toFixed(3)} s`, steps: [`T = 2π × √(${l} / ${g}) = ${T.toFixed(3)} s`] };
+          }
+        },
+        {
+          id: 30, category: "Impuls va tebranishlar", title: "Tebranish chastotasi va davri",
+          formula: "ν = 1 / T,   ω = 2π · ν",
+          description: "Tebranish davri bo‘yicha chastota va davriy burchak tezlikni hisoblash.",
+          inputs: [
+            { key: "T", label: "Tebranish davri T (s)", value: 0.5, step: 0.01 }
+          ],
+          calc: ({ T }) => {
+            const nu = 1 / T;
+            const omega = 2 * Math.PI * nu;
+            return { main: `ν = ${nu.toFixed(3)} Hz`, steps: [`ν = 1 / ${T} = ${nu.toFixed(3)} Hz`, `ω = 2π × ${nu.toFixed(3)} = ${omega.toFixed(3)} rad/s`] };
+          }
         }
-      },
-      {
-        id: 20, category: "Ish, quvvat va energiya", title: "Mexanik quvvat",
-        formula: "N = A / t",
-        description: "Bajarilgan ishning shu ish bajarilgan vaqtga nisbati.",
-        inputs: [
-          { key: "A", label: "Ish A (J)", value: 2400, step: 50 },
-          { key: "t", label: "Vaqt t (s)", value: 12, step: 0.5 }
-        ],
-        calc: ({ A, t }) => {
-          const N = A / t;
-          return { main: `N = ${N.toFixed(2)} W`, steps: [`N = ${A} / ${t} = ${N.toFixed(2)} W (${(N / 1000).toFixed(3)} kW)`] };
-        }
-      },
-      {
-        id: 21, category: "Ish, quvvat va energiya", title: "Kinetik energiya",
-        formula: "E_k = (m · v²) / 2",
-        description: "Harakatlanayotgan jismning kinetik energiyasini hisoblash.",
-        inputs: [
-          { key: "m", label: "Massa m (kg)", value: 6, step: 0.2 },
-          { key: "v", label: "Tezlik v (m/s)", value: 10, step: 0.5 }
-        ],
-        calc: ({ m, v }) => {
-          const Ek = 0.5 * m * v * v;
-          return { main: `E_k = ${Ek.toFixed(2)} J`, steps: [`E_k = 0.5 × ${m} × ${v}² = ${Ek.toFixed(2)} J`] };
-        }
-      },
-      {
-        id: 22, category: "Ish, quvvat va energiya", title: "Potensial energiya",
-        formula: "E_p = m · g · h",
-        description: "Yer sirtidan h balandlikdagi jismning potensial energiyasi.",
-        inputs: [
-          { key: "m", label: "Massa m (kg)", value: 5, step: 0.2 },
-          { key: "h", label: "Balandlik h (m)", value: 8, step: 0.2 }
-        ],
-        calc: ({ m, h }) => {
-          const Ep = m * G * h;
-          return { main: `E_p = ${Ep.toFixed(2)} J`, steps: [`E_p = ${m} × ${G} × ${h} = ${Ep.toFixed(2)} J`] };
-        }
-      },
-      {
-        id: 23, category: "Ish, quvvat va energiya", title: "Prujina elastiklik potensial energiyasi",
-        formula: "E_pr = (k · x²) / 2",
-        description: "Bikrligi k bo‘lgan prujinaning x deformatsiyasidagi potensial energiyasi.",
-        inputs: [
-          { key: "k", label: "Prujina bikrligi k (N/m)", value: 400, step: 10 },
-          { key: "x", label: "Deformatsiya x (m)", value: 0.15, step: 0.01 }
-        ],
-        calc: ({ k, x }) => {
-          const Epr = 0.5 * k * x * x;
-          return { main: `E_pr = ${Epr.toFixed(3)} J`, steps: [`E_pr = 0.5 × ${k} × ${x}² = ${Epr.toFixed(3)} J`] };
-        }
-      },
-      {
-        id: 24, category: "Ish, quvvat va energiya", title: "Foydali ish koeffitsiyenti (FIK)",
-        formula: "η = (A_f / A_t) · 100%",
-        description: "Foydali ishning to‘liq sarflangan ishga foiz nisbati.",
-        inputs: [
-          { key: "Af", label: "Foydali ish A_f (J)", value: 900, step: 10 },
-          { key: "At", label: "To‘liq ish A_t (J)", value: 1200, step: 10 }
-        ],
-        calc: ({ Af, At }) => {
-          const eta = (Af / At) * 100;
-          return { main: `η = ${eta.toFixed(1)} %`, steps: [`η = (${Af} / ${At}) × 100% = ${eta.toFixed(1)} %`] };
-        }
-      },
-
-      // 5. IMPULS VA TEBRANISHLAR (25-30)
-      {
-        id: 25, category: "Impuls va tebranishlar", title: "Jism impulsi",
-        formula: "p = m · v",
-        description: "Jism massasi va tezligi ko‘paytmasi.",
-        inputs: [
-          { key: "m", label: "Massa m (kg)", value: 4, step: 0.1 },
-          { key: "v", label: "Tezlik v (m/s)", value: 12, step: 0.2 }
-        ],
-        calc: ({ m, v }) => {
-          const p = m * v;
-          return { main: `p = ${p.toFixed(2)} kg·m/s`, steps: [`p = ${m} × ${v} = ${p.toFixed(2)} kg·m/s`] };
-        }
-      },
-      {
-        id: 26, category: "Impuls va tebranishlar", title: "Kuch impulsi",
-        formula: "F · Δt = Δp",
-        description: "Kuchning ta’sir vaqtiga ko‘paytmasi (impuls o‘zgarishi).",
-        inputs: [
-          { key: "F", label: "Kuch F (N)", value: 50, step: 1 },
-          { key: "dt", label: "Ta’sir vaqti Δt (s)", value: 0.4, step: 0.05 }
-        ],
-        calc: ({ F, dt }) => {
-          const dp = F * dt;
-          return { main: `Δp = ${dp.toFixed(2)} N·s`, steps: [`Δp = ${F} × ${dt} = ${dp.toFixed(2)} N·s`] };
-        }
-      },
-      {
-        id: 27, category: "Impuls va tebranishlar", title: "Noelastik to‘qnashuv tezligi",
-        formula: "u = (m₁·v₁ + m₂·v₂) / (m₁ + m₂)",
-        description: "Bir o‘q bo‘ylab markaziy noelastik to‘qnashgan ikki jismning birgalikdagi tezligi.",
-        inputs: [
-          { key: "m1", label: "Massa m₁ (kg)", value: 3, step: 0.5 },
-          { key: "v1", label: "Tezlik v₁ (m/s)", value: 8, step: 0.5 },
-          { key: "m2", label: "Massa m₂ (kg)", value: 5, step: 0.5 },
-          { key: "v2", label: "Tezlik v₂ (m/s)", value: 0, step: 0.5 }
-        ],
-        calc: ({ m1, v1, m2, v2 }) => {
-          const u = (m1 * v1 + m2 * v2) / (m1 + m2);
-          return { main: `u = ${u.toFixed(3)} m/s`, steps: [`u = (${m1}×${v1} + ${m2}×${v2}) / (${m1} + ${m2}) = ${u.toFixed(3)} m/s`] };
-        }
-      },
-      {
-        id: 28, category: "Impuls va tebranishlar", title: "Prujinali mayatnik davri",
-        formula: "T = 2π · √(m / k)",
-        description: "Prujinaga osilgan yukning erkin tebranish davri.",
-        inputs: [
-          { key: "m", label: "Massa m (kg)", value: 0.5, step: 0.05 },
-          { key: "k", label: "Bikrlik k (N/m)", value: 200, step: 5 }
-        ],
-        calc: ({ m, k }) => {
-          const T = 2 * Math.PI * Math.sqrt(m / k);
-          return { main: `T = ${T.toFixed(3)} s`, steps: [`T = 2π × √(${m} / ${k}) = ${T.toFixed(3)} s`, `Chastota ν = ${(1 / T).toFixed(3)} Hz`] };
-        }
-      },
-      {
-        id: 29, category: "Impuls va tebranishlar", title: "Matematik mayatnik davri",
-        formula: "T = 2π · √(l / g)",
-        description: "Uzunligi l bo‘lgan ipga osilgan mayatnikning tebranish davri.",
-        inputs: [
-          { key: "l", label: "Ip uzunligi l (m)", value: 1, step: 0.05 },
-          { key: "g", label: "Erkin tushish tezlanishi g (m/s²)", value: G, step: 0.01 }
-        ],
-        calc: ({ l, g }) => {
-          const T = 2 * Math.PI * Math.sqrt(l / g);
-          return { main: `T = ${T.toFixed(3)} s`, steps: [`T = 2π × √(${l} / ${g}) = ${T.toFixed(3)} s`] };
-        }
-      },
-      {
-        id: 30, category: "Impuls va tebranishlar", title: "Tebranish chastotasi va davri",
-        formula: "ν = 1 / T,   ω = 2π · ν",
-        description: "Tebranish davri bo‘yicha chastota va davriy burchak tezlikni hisoblash.",
-        inputs: [
-          { key: "T", label: "Tebranish davri T (s)", value: 0.5, step: 0.01 }
-        ],
-        calc: ({ T }) => {
-          const nu = 1 / T;
-          const omega = 2 * Math.PI * nu;
-          return { main: `ν = ${nu.toFixed(3)} Hz`, steps: [`ν = 1 / ${T} = ${nu.toFixed(3)} Hz`, `ω = 2π × ${nu.toFixed(3)} = ${omega.toFixed(3)} rad/s`] };
-        }
-      }
-    ];
-
-    const categories = ["Barchasi", ...new Set(experiments.map((e) => e.category))];
-    let selectedCategory = "Barchasi";
-    let activeExpId = experiments[0].id;
-
-    const categoryFiltersEl = document.getElementById("categoryFilters");
-    const experimentListEl = document.getElementById("experimentList");
-    const searchInputEl = document.getElementById("searchInput");
-
-    function renderFilters() {
-      categoryFiltersEl.innerHTML = "";
-      categories.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = cat;
-        btn.className = `filter-btn ${selectedCategory === cat ? "active" : ""}`;
-        btn.addEventListener("click", () => {
-          selectedCategory = cat;
-          renderFilters();
-          renderList();
-        });
-        categoryFiltersEl.appendChild(btn);
-      });
-    }
-
-    function getFilteredExperiments() {
-      const q = searchInputEl.value.trim().toLowerCase();
-      return experiments.filter((exp) => {
-        const matchCat = selectedCategory === "Barchasi" || exp.category === selectedCategory;
-        const matchQuery =
-          !q ||
-          exp.title.toLowerCase().includes(q) ||
-          exp.formula.toLowerCase().includes(q) ||
-          exp.category.toLowerCase().includes(q) ||
-          String(exp.id) === q;
-        return matchCat && matchQuery;
-      });
-    }
-
-    function renderList() {
-      const list = getFilteredExperiments();
-      experimentListEl.innerHTML = "";
-      if (!list.length) {
-        experimentListEl.innerHTML = '<div class="p-4 text-sm opacity-75">Mos tajriba topilmadi.</div>';
-        return;
-      }
-      if (!list.some((e) => e.id === activeExpId)) {
-        activeExpId = list[0].id;
-      }
-      list.forEach((exp) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `exp-item ${exp.id === activeExpId ? "active" : ""}`;
-        btn.innerHTML = `
-          <div class="text-xs opacity-70">${exp.id}-tajriba · ${exp.category}</div>
-          <div class="font-semibold text-sm mt-0.5">${exp.title}</div>
-          <div class="text-xs opacity-75 mt-1">${exp.formula}</div>
-        `;
-        btn.addEventListener("click", () => {
-          activeExpId = exp.id;
-          renderList();
-          renderWorkspace();
-        });
-        experimentListEl.appendChild(btn);
-      });
-    }
-
-    function getInputValues(exp) {
-      const vals = {};
-      exp.inputs.forEach((inp) => {
-        const el = document.getElementById(`inp_${inp.key}`);
-        vals[inp.key] = el ? parseFloat(el.value) || 0 : inp.value;
-      });
-      return vals;
-    }
-
-    function renderResult(exp) {
-      const vals = getInputValues(exp);
-      const res = exp.calc(vals);
-      document.getElementById("resultMain").textContent = res.main;
-      document.getElementById("resultSteps").innerHTML = res.steps
-        .map((line) => `<div>• ${line}</div>`)
-        .join("");
-    }
-
-    function renderWorkspace() {
-      const exp = experiments.find((e) => e.id === activeExpId) || experiments[0];
-      document.getElementById("expBadge").textContent = exp.category;
-      document.getElementById("expNumber").textContent = `${exp.id} / ${experiments.length} tajriba`;
-      document.getElementById("expTitle").textContent = exp.title;
-      document.getElementById("expDesc").textContent = exp.description;
-      document.getElementById("expFormula").textContent = exp.formula;
-
-      const inputsGrid = document.getElementById("inputsGrid");
-      inputsGrid.innerHTML = "";
-      exp.inputs.forEach((inp) => {
-        const wrap = document.createElement("div");
-        wrap.innerHTML = `
-          <label for="inp_${inp.key}" class="block text-sm font-medium mb-1">${inp.label}</label>
-          <input
-            id="inp_${inp.key}"
-            type="number"
-            step="${inp.step}"
-            value="${inp.value}"
-            class="w-full px-3.5 py-2 rounded-xl border border-slate-500/40 bg-transparent text-sm outline-none focus:border-sky-500"
-          />
-        `;
-        inputsGrid.appendChild(wrap);
-        wrap.querySelector("input").addEventListener("input", () => renderResult(exp));
-      });
-
-      document.getElementById("calcBtn").onclick = () => renderResult(exp);
-      document.getElementById("resetBtn").onclick = () => {
-        exp.inputs.forEach((inp) => {
-          const el = document.getElementById(`inp_${inp.key}`);
-          if (el) el.value = inp.value;
-        });
-        renderResult(exp);
-      };
-
-      renderResult(exp);
-    }
-
-    searchInputEl.addEventListener("input", () => {
-      renderList();
-      renderWorkspace();
-    });
-
-    renderFilters();
-    renderList();
-    renderWorkspace();
-  </script>
-  <script>
-    window.LAB_EXPERIMENTS = [
-      // shu bo'limdagi 30 ta tajriba massivi
-    ];
+      ];
+    })();
   </script>
   <script src="app.js"></script>
 </body>
