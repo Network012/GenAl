@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atom va Yadro fizikasi — GenAl (Generation Alpha)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="atomic" class="min-h-screen flex flex-col">
+
+  <!-- Yuqori navigatsiya paneli -->
+  <header class="bg-slate-950/95 border-b border-slate-800 sticky top-0 z-30 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg shadow-sky-500/20">
+          GA
+        </div>
+        <div>
+          <span class="font-extrabold text-xl text-white">GenAl</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 ml-1">Generation Alpha</span>
+          <p class="text-[11px] text-slate-400">05-Bo‘lim • Atom Tuzilishi, Radioaktivlik va Yadro Fizikasi</p>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800 overflow-x-auto no-scrollbar text-xs">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Bosh sahifa</a>
+        <a href="mexanika.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Mexanika</a>
+        <a href="molekulyar.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Molekulyar & Termo</a>
+        <a href="elektr.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Elektr & Magnetizm</a>
+        <a href="optika.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Optika</a>
+        <a href="atom.html" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold whitespace-nowrap">Atom & Yadro</a>
+        <a href="formulalar.html" class="px-3 py-1.5 rounded-lg text-amber-400 hover:bg-slate-800 font-semibold whitespace-nowrap transition">📘 Formulalar</a>
+        <a href="biz-haqimizda.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Biz haqimizda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Chap tomon: Simulyatsiya + Batafsil Nazariya -->
+    <div class="lg:col-span-8 space-y-6">
+
+      <!-- Interaktiv Canvas Simulyator -->
+      <div class="relative bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
+        <div id="live-stats" class="absolute top-3 left-3 right-3 flex flex-wrap gap-2 pointer-events-none z-10"></div>
+        <canvas id="simCanvas" class="w-full h-[440px] block"></canvas>
+
+        <div class="bg-slate-900/95 border-t border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="initAtoms()"
+              class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-lg shadow-emerald-500/20">
+              ⚛️ Yangi izotoplar olish
+            </button>
+            <button id="btn-pause" onclick="togglePause()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition">
+              ⏸ Pauza
+            </button>
+          </div>
+          <span class="text-xs text-slate-400">Yashil — yemirilmagan yadrolar, kulrang — barqaror mahsulot yadrolar</span>
+        </div>
+      </div>
+
+      <!-- To'liq va chuqur nazariy qism -->
+      <article class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+        <div class="border-b border-slate-800 pb-4">
+          <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Nazariy asoslar</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            5. Atom va Yadro fizikasi: Radioaktiv yemirilish va Yadro energiyasi
+          </h1>
+        </div>
+
+        <p class="text-sm text-slate-300 leading-relaxed">
+          <strong>Atom va yadro fizikasi</strong> moddaning eng kichik tarkibiy qismlari — atomning tuzilishi, undagi elektron qobiqlarning kvantlanishi, atom yadrosining tarkibi, radioaktivlik hodisasi hamda yadro reaksiyalari jarayonida ajralib chiqadigan energiya qonuniyatlarini o‘rganadi. Rezerford tajribalari atom markazida musbat zaryadli, o‘ta zich <strong>yadro</strong> joylashganini isbotladi.
+        </p>
+
+        <div class="space-y-2.5">
+          <h2 class="text-base sm:text-lg font-bold text-emerald-400">Yadro tarkibi, Izotoplar va Radioaktivlik</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Atom yadrosi musbat zaryadli <strong>protonlar (Z)</strong> va elektr zaryadiga ega bo‘lmagan <strong>neytronlar (N)</strong> dan tashkil topgan (ular umumiy holda <em>nuklonlar</em> deb ataladi). Zaryad soni <strong>Z</strong> yadrodagi protonlar sonini (Mendeleyev davriy jadvalidagi tartib raqami), massa soni <strong>A = Z + N</strong> esa nuklonlarning umumiy sonini bildiradi.
+          </p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Bir xil tartib raqamiga (protonlar soniga) ega bo‘lib, neytronlar soni bilan farq qiluvchi yadrolar <strong>izotoplar</strong> deyiladi. Og‘ir yoki ortiqcha neytron/protonli yadrolar beqaror bo‘lib, o‘z-o‘zidan boshqa yadrolarga aylanish xususiyatiga ega — bu hodisa <strong>tabiiy radioaktivlik</strong> deb ataladi.
+          </p>
+        </div>
+
+        <ul class="list-disc list-inside text-sm text-slate-300 space-y-2 bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
+          <li>
+            <strong>Yarim yemirilish davri (T₁/₂):</strong> Dastlabki radioaktiv atomlar sonining (<strong>N₀</strong>) teng yarmi yemirilishi uchun ketadigan vaqt oralig‘i. Bu kattalik har bir radioaktiv izotop uchun o‘ziga xos bo‘lib, tashqi bosim, harorat yoki kimyoviy birikma turiga bog‘liq emas.
+          </li>
+          <li>
+            <strong>Radioaktiv yemirilish qonuni:</strong> Vaqt <strong>t</strong> o‘tganda yemirilmay qolgan yadrolar soni <code class="text-emerald-300">N(t) = N₀ · 2^(-t / T₁/₂)</code> formula bilan aniqlanadi. Masalan, 1 ta yarim yemirilish davridan so‘ng N₀/2 ta, 2 ta davrdan so‘ng esa N₀/4 ta yadro qoladi.
+          </li>
+          <li>
+            <strong>α, β va γ nurlanishlar:</strong> α-yemirilishda yadrodan geliy yadrosi (⁴₂He) chiqadi; β⁻-yemirilishda neytron proton, elektron va antineytrinoga aylanadi; γ-nurlanish esa qo‘zg‘algan yadroning pastroq energetik holatga o‘tishida chiqadigan yuqori chastotali elektromagnit to‘lqindir.
+          </li>
+          <li>
+            <strong>Massa defekti va Bog‘lanish energiyasi:</strong> Yadro massasi uni tashkil etuvchi erkin nuklonlar massalari yig‘indisidan kichik bo‘ladi (massa defekti <code class="text-sky-300">Δm</code>). Eynshteynning massa va energiya ekvivalentligi qonuniga ko‘ra: <code class="text-amber-300">E = Δm · c²</code>.
+          </li>
+        </ul>
+
+        <!-- Asosiy formulalar kartochkalari -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-emerald-300">
+          <div class="formula-pill">
+            N = N₀ · 2^(-t / T₁/₂)
+            <div class="text-slate-400 text-[11px] font-sans mt-1">Radioaktiv yemirilish qonuni</div>
+          </div>
+          <div class="formula-pill">
+            E = h · ν = (h · c) / λ
+            <div class="text-slate-400 text-[11px] font-sans mt-1">Foton energiyasi (Plank formulasi)</div>
+          </div>
+          <div class="formula-pill">
+            E_bog' = Δm · c²
+            <div class="text-slate-400 text-[11px] font-sans mt-1">Yadro bog‘lanish energiyasi</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- O'ng panel: Parametrlar + Mini-Kalkulyator + Nazorat savoli -->
+    <aside class="lg:col-span-4 space-y-5">
+
+      <!-- Izotop parametrlari -->
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <h2 class="text-sm font-bold text-white flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Izotop parametrlari
+        </h2>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">Yarim yemirilish davri (T₁/₂)</span>
+            <strong class="text-emerald-400" id="lbl-hl">4.0 s</strong>
+          </div>
+          <input type="range" min="1.5" max="10" step="0.5" value="4.0" class="w-full"
+            oninput="atomState.halfLife=+this.value; document.getElementById('lbl-hl').textContent=(+this.value).toFixed(1)+' s'; initAtoms();">
+        </div>
+      </div>
+
+      <!-- Mini-Kalkulyator -->
+      <div class="glass-card rounded-2xl p-5 border-sky-500/40 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">🧮 GenAl Mini-Kalkulyator</h2>
+          <div class="flex bg-slate-800 p-0.5 rounded-lg text-[11px]">
+            <button id="calc-mode-phys" onclick="switchCalcMode('physics')" class="px-2.5 py-1 rounded-md bg-sky-500 text-slate-950 font-bold">Formula</button>
+            <button id="calc-mode-std" onclick="switchCalcMode('standard')" class="px-2.5 py-1 rounded-md text-slate-300">Oddiy</button>
+          </div>
+        </div>
+
+        <!-- Formula kalkulyatori -->
+        <div id="calc-physics-box" class="space-y-2.5 text-xs">
+          <p class="text-slate-400">Qolgan yadrolar soni (N = N₀ · 2^(-t / T₁/₂)):</p>
+          <div class="grid grid-cols-3 gap-1.5">
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">N₀ (ta)</label>
+              <input id="c-n0" type="number" value="1000" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Vaqt t (s)</label>
+              <input id="c-t" type="number" value="8" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">T₁/₂ (s)</label>
+              <input id="c-hl" type="number" value="4" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
+            </div>
+          </div>
+          <button onclick="const n0=+document.getElementById('c-n0').value, t=+document.getElementById('c-t').value, hl=+document.getElementById('c-hl').value; document.getElementById('c-at-out').textContent='N = '+(n0*Math.pow(2,-t/hl)).toFixed(1)+' ta atom';"
+            class="w-full py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition">
+            Qolgan atomlarni hisoblash
+          </button>
+          <div id="c-at-out" class="bg-slate-950 p-2.5 rounded-lg text-center font-mono text-emerald-400 font-bold">
+            N = 250.0 ta atom
+          </div>
+        </div>
+
+        <!-- Oddiy kalkulyator -->
+        <div id="calc-standard-box" class="hidden space-y-2">
+          <input id="std-calc-display" type="text" readonly value="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-right font-mono text-sky-400 font-bold" />
+          <div class="grid grid-cols-4 gap-1 text-xs font-bold">
+            <button onclick="stdCalcInput('C')" class="p-2 rounded bg-rose-500/20 text-rose-400">C</button>
+            <button onclick="stdCalcInput('(')" class="p-2 rounded bg-slate-800">(</button>
+            <button onclick="stdCalcInput(')')" class="p-2 rounded bg-slate-800">)</button>
+            <button onclick="stdCalcInput('/')" class="p-2 rounded bg-sky-500/20 text-sky-400">÷</button>
+            <button onclick="stdCalcInput('7')" class="p-2 rounded bg-slate-800">7</button>
+            <button onclick="stdCalcInput('8')" class="p-2 rounded bg-slate-800">8</button>
+            <button onclick="stdCalcInput('9')" class="p-2 rounded bg-slate-800">9</button>
+            <button onclick="stdCalcInput('*')" class="p-2 rounded bg-sky-500/20 text-sky-400">×</button>
+            <button onclick="stdCalcInput('4')" class="p-2 rounded bg-slate-800">4</button>
+            <button onclick="stdCalcInput('5')" class="p-2 rounded bg-slate-800">5</button>
+            <button onclick="stdCalcInput('6')" class="p-2 rounded bg-slate-800">6</button>
+            <button onclick="stdCalcInput('-')" class="p-2 rounded bg-sky-500/20 text-sky-400">−</button>
+            <button onclick="stdCalcInput('1')" class="p-2 rounded bg-slate-800">1</button>
+            <button onclick="stdCalcInput('2')" class="p-2 rounded bg-slate-800">2</button>
+            <button onclick="stdCalcInput('3')" class="p-2 rounded bg-slate-800">3</button>
+            <button onclick="stdCalcInput('+')" class="p-2 rounded bg-sky-500/20 text-sky-400">+</button>
+            <button onclick="stdCalcInput('0')" class="col-span-2 p-2 rounded bg-slate-800">0</button>
+            <button onclick="stdCalcInput('.')" class="p-2 rounded bg-slate-800">.</button>
+            <button onclick="stdCalcInput('=')" class="p-2 rounded bg-emerald-500 text-slate-950">=</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mustaqil tekshiruv savoli -->
+      <div class="glass-card rounded-2xl p-5 space-y-3">
+        <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider">🧠 Bilimni tekshirish</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Boshlang‘ich holatda 1200 ta radioaktiv yadro bor. 3 ta yarim yemirilish davri o‘tgach nechta yadro yemirilmay qoladi?
+        </p>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <button onclick="document.getElementById('q-ans-at').textContent='Noto‘g‘ri. 1-davrda 600, 2-davrda 300, 3-davrda yana yarmi qoladi.'; document.getElementById('q-ans-at').className='text-xs text-rose-400';" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">300 ta</button>
+          <button onclick="document.getElementById('q-ans-at').textContent='To‘g‘ri! 1200 / 2³ = 1200 / 8 = 150 ta yadro qoladi.'; document.getElementById('q-ans-at').className='text-xs text-emerald-400 font-semibold';" class="py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/40 border border-slate-700">150 ta</button>
+          <button onclick="document.getElementById('q-ans-at').textContent='Noto‘g‘ri. Barcha yadrolar birdaniga yemirilmaydi.'; document.getElementById('q-ans-at').className='text-xs text-rose-400';" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">0 ta</button>
+        </div>
+        <p id="q-ans-at" class="text-xs text-slate-400 min-h-[16px]"></p>
+      </div>
+
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
