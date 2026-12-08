@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenAl (Generation Alpha) — Interaktiv Virtual Fizika Laboratoriyasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home" class="min-h-screen flex flex-col">
+
+  <!-- Yuqori navigatsiya paneli -->
+  <header class="bg-slate-950/95 border-b border-slate-800 sticky top-0 z-30 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400 via-cyan-500 to-indigo-600 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg shadow-sky-500/25 group-hover:scale-105 transition">
+          GA
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-xl tracking-tight text-white">GenAl</span>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/30">Generation Alpha</span>
+          </div>
+          <p class="text-[11px] text-slate-400">Raqamli avlod uchun interaktiv virtual fizika laboratoriyasi</p>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800 overflow-x-auto no-scrollbar text-xs">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold whitespace-nowrap">Bosh sahifa</a>
+        <a href="mexanika.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Mexanika</a>
+        <a href="molekulyar.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Molekulyar & Termo</a>
+        <a href="elektr.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Elektr & Magnetizm</a>
+        <a href="optika.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Optika</a>
+        <a href="atom.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Atom & Yadro</a>
+        <a href="formulalar.html" class="px-3 py-1.5 rounded-lg text-amber-400 hover:bg-slate-800 font-semibold whitespace-nowrap transition">📘 Formulalar</a>
+        <a href="biz-haqimizda.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap transition">Biz haqimizda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-10 space-y-14">
+
+    <!-- Asosiy kirish (Hero) qismi -->
+    <section class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/80 border border-slate-800 p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+      <div class="max-w-3xl space-y-5 relative z-10">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+          🚀 Generation Alpha • Zamonaviy STEM Ta'lim Platformasi
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+          Fizikani <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">GenAl</span> virtual laboratoriyasida ko‘rib, hisoblab va tushunib o‘rganing!
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          <strong>GenAl (Generation Alpha)</strong> — maktab o‘quvchilari, abituriyentlar va talabalar uchun yaratilgan keng qamrovli virtual fizika laboratoriyasidir. An’anaviy darsliklarda faqat matn va rasmlar ko‘rinishida beriladigan fizik jarayonlar bu yerda jonli simulyatsiya, batafsil nazariy sharh, formulalar ma’lumotnomasi va ichki mini-kalkulyator bilan uyg‘unlashtirilgan.
+        </p>
+        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+          Siz har bir bo‘limda parametrlarni erkin o‘zgartirishingiz, tajriba natijalarini real vaqt rejimida kuzatishingiz, formula yoki oddiy kalkulyator orqali masalalarni mustaqil tekshirishingiz mumkin.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-3">
+          <a href="mexanika.html" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-sky-500/25">
+            🔬 Amaliy mashg‘ulotni boshlash
+          </a>
+          <a href="formulalar.html" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-semibold text-sm border border-slate-700 transition">
+            📘 Formulalar ma’lumotnomasi
+          </a>
+          <a href="biz-haqimizda.html" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold text-sm border border-slate-800 transition">
+            ℹ️ Loyiha haqida
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GenAl platformasining asosiy afzalliklari -->
+    <section class="space-y-6">
+      <div>
+        <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">Platforma imkoniyatlari</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Nima uchun aynan GenAl?</h2>
+        <p class="text-sm text-slate-400 mt-1 max-w-2xl">
+          Biz o‘quvchilarning murakkab mavzularni tez va mustahkam o‘zlashtirishi uchun barcha zarur vositalarni bitta muhitga jamladik.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl">🧪</div>
+          <h3 class="font-bold text-white text-base">Jonli Simulyatsiyalar</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Tezlik, burchak, harorat, hajm, kuchlanish, qarshilik, fokus masofasi va yarim yemirilish davrini o‘zgartirib, jarayonning qanday kechishini bevosita kuzatasiz.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl">🧮</div>
+          <h3 class="font-bold text-white text-base">Ikki Rejimli Mini-Kalkulyator</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Har bir bo‘lim yonida maxsus <strong>Formula kalkulyatori</strong> va <strong>Oddiy arifmetik kalkulyator</strong> mavjud — tajriba hisob-kitoblarini darhol tekshirish imkonini beradi.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl">📖</div>
+          <h3 class="font-bold text-white text-base">Batafsil Nazariy Bazalar</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Har bir sahifada mavzu yuzaki emas, balki fizik mohiyati, qonuniyatlari, cheklovlari va asosiy formulalari bilan keng va tushunarli yoritilgan.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl">📘</div>
+          <h3 class="font-bold text-white text-base">Formulalar Ma’lumotnomasi</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Alohida ma’lumotnoma sahifasida SI tizimidagi fundamental fizik doimiylar va barcha bo‘limlarning asosiy formulalari tartibli ro‘yxat ko‘rinishida berilgan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 ta asosiy fizika bo'limi -->
+    <section class="space-y-6">
+      <div>
+        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">O‘quv dasturi bo‘limlari</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Virtual laboratoriya bo‘limlari</h2>
+        <p class="text-sm text-slate-400 mt-1 max-w-2xl">
+          Kerakli bo‘limni tanlang va amaliy tajriba, nazariy tushuntirish hamda mini-kalkulyator bilan ishlang.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1. Mexanika -->
+        <a href="mexanika.html" class="glass-card p-6 rounded-2xl hover:border-sky-500 transition flex flex-col justify-between group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-sky-400">01 / BO‘LIM</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-300">Kinematika & Dinamika</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-sky-400 transition">Mexanika</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Gorizontga burchak ostida otilgan jismning parabolik harakati, harakatning OX va OY o‘qlari bo‘yicha mustaqilligi, uchish uzoqligi, maksimal ko‘tarilish balandligi va nishonga aniq tushirish tajribasi.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-sky-400">
+            <span>Simulyatsiyani ochish</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- 2. Molekulyar fizika va Termodinamika -->
+        <a href="molekulyar.html" class="glass-card p-6 rounded-2xl hover:border-rose-500 transition flex flex-col justify-between group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-rose-400">02 / BO‘LIM</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-300">MKN & Gaz qonunlari</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-rose-400 transition">Molekulyar fizika va Termodinamika</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Ideal gaz molekulalarining issiqlik harakati, mutlaq harorat (Kelvin) va hajm o‘zgarganda porshenli idishdagi bosimning o‘zgarishi, Mendeleyev — Klapeyron tenglamasi va izojarayonlar tahlili.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-rose-400">
+            <span>Simulyatsiyani ochish</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- 3. Elektr va Magnetizm -->
+        <a href="elektr.html" class="glass-card p-6 rounded-2xl hover:border-amber-500 transition flex flex-col justify-between group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-400">03 / BO‘LIM</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300">O‘zgarmas tok & Om qonuni</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-amber-400 transition">Elektr va Magnetizm</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Elektr zanjirida zaryadlangan zarralar harakati, kuchlanish (U), qarshilik (R) va tok kuchi (I) orasidagi bog‘liqlik, lampochka yorqinligining o‘zgarishi, elektr quvvati va Joul — Lens issiqlik ta’siri.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span>Simulyatsiyani ochish</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- 4. Optika -->
+        <a href="optika.html" class="glass-card p-6 rounded-2xl hover:border-purple-500 transition flex flex-col justify-between group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-purple-400">04 / BO‘LIM</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-purple-500/10 text-purple-300">Geometrik optika</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-purple-400 transition">Optika</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Yig‘uvchi va sochuvchi linzalarda yorug‘lik nurlarining yo‘li, fokus masofasi (F), buyum masofasi (d) va tasvir masofasi (f) bog‘liqligi, haqiqiy hamda mavhum tasvirlar hosil bo‘lish shartlari.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-purple-400">
+            <span>Simulyatsiyani ochish</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- 5. Atom va Yadro fizikasi -->
+        <a href="atom.html" class="glass-card p-6 rounded-2xl hover:border-emerald-500 transition flex flex-col justify-between group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-400">05 / BO‘LIM</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300">Radioaktivlik & Kvant</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition">Atom va Yadro fizikasi</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Radioaktiv izotoplarning yemirilish jarayoni, yarim yemirilish davri (T₁/₂) ning statistik xususiyati, yemirilmagan yadrolar sonining vaqt bo‘yicha kamayishi va yadro energiyasi tushunchalari.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-emerald-400">
+            <span>Simulyatsiyani ochish</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- 6. Formulalar ma'lumotnomasi -->
+        <a href="formulalar.html" class="glass-card p-6 rounded-2xl hover:border-amber-400 transition flex flex-col justify-between group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-400">MA’LUMOTNOMA</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300">SI Doimiylar & Formulalar</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-amber-400 transition">Formulalar Ma’lumotnomasi</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Masala yechish va laboratoriya hisobotlarini tayyorlashda asqatadigan asosiy fizik formulalar to‘plami hamda fundamental fizik doimiylar jadvali bitta sahifada.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span>Ma’lumotnomani ochish</span>
+            <span>→</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Amaliy mashg'ulotdan samarali foydalanish bo'yicha yo'riqnoma -->
+    <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+      <h2 class="text-xl font-bold text-white">🧭 Virtual laboratoriyadan qanday foydalanish kerak?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs sm:text-sm text-slate-300">
+        <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800 space-y-1.5">
+          <div class="font-bold text-sky-400">1-qadam: Nazariyani o‘qing</div>
+          <p class="text-xs text-slate-400 leading-relaxed">Tajribani boshlashdan oldin sahifa pastidagi nazariy tushuntirish va formulalar bilan tanishib chiqing.</p>
+        </div>
+        <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800 space-y-1.5">
+          <div class="font-bold text-emerald-400">2-qadam: Tajriba o‘tkazing</div>
+          <p class="text-xs text-slate-400 leading-relaxed">Parametr slayderlarini siljitib, bitta kattalik o‘zgarganda boshqasi qanday o‘zgarishini solishtiring.</p>
+        </div>
+        <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800 space-y-1.5">
+          <div class="font-bold text-amber-400">3-qadam: Kalkulyator bilan tekshiring</div>
+          <p class="text-xs text-slate-400 leading-relaxed">Simulyatsiyada ko‘rgan natijangizni o‘ng paneldagi mini-kalkulyator yordamida formula bo‘yicha hisoblab tekshiring.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-slate-950 border-t border-slate-800/80 py-6 px-4 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div><strong class="text-white">GenAl (Generation Alpha)</strong> — Interaktiv Virtual Fizika Laboratoriyasi</div>
+      <div class="flex items-center gap-4">
+        <a href="formulalar.html" class="hover:text-amber-400 transition">Formulalar</a>
+        <a href="biz-haqimizda.html" class="hover:text-sky-400 transition">Biz haqimizda</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
